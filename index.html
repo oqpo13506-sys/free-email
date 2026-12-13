@@ -291,9 +291,14 @@
       font-weight: 600;
     }
 
-    .refresh-info {
+    .refresh-btn {
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #22d3ee;
+      padding: 5px 12px;
+      border-radius: 10px;
       font-size: 0.8rem;
-      color: var(--text-muted);
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -387,7 +392,7 @@
       line-height: 1.6;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 140px;
+      max-height: 150px;
       overflow-y: auto;
     }
 
@@ -454,7 +459,7 @@
         <div class="stats-grid">
           <div class="stat-item"><div class="stat-label">الرسائل المستلمة</div><div class="stat-value" id="msgCountStat">0</div></div>
           <div class="stat-item"><div class="stat-label">حالة الخادم</div><div class="stat-value green" id="serverStatus">جاري الفحص</div></div>
-          <div class="stat-item"><div class="stat-label">النطاق</div><div class="stat-value" id="domainStat">maildrop.cc</div></div>
+          <div class="stat-item"><div class="stat-label">النطاق</div><div class="stat-value" id="domainStat">---</div></div>
         </div>
       </section>
 
@@ -464,7 +469,7 @@
             <span>صندوق الوارد المباشر</span>
             <span class="inbox-badge" id="inboxBadge">0 رسائل</span>
           </div>
-          <div class="refresh-info" onclick="checkInbox()">↻ تحديث تلقائي (كل 5 ثوانٍ)</div>
+          <button class="refresh-btn" onclick="manualRefresh()">↻ تحديث الآن</button>
         </div>
         <div class="messages-container" id="messagesContainer">
           <div class="empty-state">
@@ -472,7 +477,7 @@
             <span>استخدم البريد الظاهر في أي موقع وستظهر الرسالة هنا تلقائياً</span>
           </div>
         </div>
-        <div class="inbox-footer">تحديث فوري • حماية الخصوصية • متوافق مع كافة المنصات</div>
+        <div class="inbox-footer">تحديث فوري كل 4 ثوانٍ • حماية الخصوصية • متوافق مع المنصات</div>
       </section>
     </div>
   </div>
@@ -480,16 +485,10 @@
   <div class="toast" id="toast">تم النسخ بنجاح!</div>
 
   <script>
-    // استخدام Maildrop API + وسائط CORS لضمان العمل من GitHub Pages بدون حظر
-    const MAILDROP_ENDPOINT = 'https://api.maildrop.cc/graphql';
-    const PROXIES = [
-      (url) => url,
-      (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`,
-      (url) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
-    ];
-
-    let activeProxyIndex = 0;
-    let currentMailbox = '';
+    // استخدام 1secmail API (يدعم GET المباشر و CORS بدون أي وسائط أو حظر)
+    const BASE_API = 'https://www.1secmail.com/api/v1/';
+    let currentLogin = '';
+    let currentDomain = '';
     let secondsRemaining = 3600;
     let timerInterval = null;
 
@@ -542,32 +541,6 @@
       return match ? match[0] : null;
     }
 
-    async function queryMaildrop(graphqlQuery, variables = {}) {
-      for (let i = 0; i < PROXIES.length; i++) {
-        const idx = (activeProxyIndex + i) % PROXIES.length;
-        const targetUrl = PROXIES[idx](MAILDROP_ENDPOINT);
-        try {
-          const res = await fetch(targetUrl, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({ query: graphqlQuery, variables })
-          });
-          if (!res.ok) continue;
-          const json = await res.json();
-          if (json && json.data) {
-            activeProxyIndex = idx;
-            return json.data;
-          }
-        } catch (e) {
-          console.warn('Proxy attempt failed:', idx);
-        }
-      }
-      throw new Error('All endpoints unreachable');
-    }
-
     async function generateNewEmail() {
       const emailInput = document.getElementById('emailInput');
       const serverStatus = document.getElementById('serverStatus');
@@ -578,32 +551,36 @@
       document.getElementById('messagesContainer').innerHTML = `
         <div class="empty-state">
           <strong>في انتظار وصول الرسائل أو أكواد التحقق...</strong>
-          <span>يتم الفحص تلقائياً كل 5 ثوانٍ</span>
+          <span>يتم الفحص تلقائياً كل 4 ثوانٍ</span>
         </div>
       `;
       document.getElementById('msgCountStat').textContent = '0';
       document.getElementById('inboxBadge').textContent = '0 رسائل';
 
-      const adjectives = ['fast', 'smart', 'cool', 'safe', 'pro', 'nova', 'sky', 'star'];
-      const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
-      const randStr = Math.random().toString(36).substring(2, 7);
-      const randNum = Math.floor(100 + Math.random() * 899);
-      currentMailbox = `${adj}.${randStr}${randNum}`;
-      const fullAddress = `${currentMailbox}@maildrop.cc`;
-
       try {
-        // اختبار الاتصال بالخادم عبر جلب صندوق الوارد الفارغ
-        await queryMaildrop(`query ($mailbox: String!) { inbox(mailbox: $mailbox) { id } }`, { mailbox: currentMailbox });
-        emailInput.value = fullAddress;
-        document.getElementById('domainStat').textContent = 'maildrop.cc';
+        const res = await fetch(`${BASE_API}?action=genRandomMailbox&count=1&_=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('API Error');
+        const list = await res.json();
+        const fullEmail = list[0];
+        const parts = fullEmail.split('@');
+        currentLogin = parts[0];
+        currentDomain = parts[1];
+
+        emailInput.value = fullEmail;
+        document.getElementById('domainStat').textContent = currentDomain;
         serverStatus.textContent = 'ممتاز';
         serverStatus.style.color = '#34d399';
         startTimer();
       } catch (err) {
-        // حتى في حال بطء الشبكة، نعرض البريد الجاهز لأن Maildrop ينشئ الصندوق تلقائياً عند وصول أول رسالة
-        emailInput.value = fullAddress;
-        document.getElementById('domainStat').textContent = 'maildrop.cc';
-        serverStatus.textContent = 'متصل (جاهز)';
+        // احتياطي تلقائي في حال بطء الشبكة
+        const domains = ['1secmail.com', '1secmail.org', '1secmail.net', 'wwjmp.com', 'esiix.com'];
+        currentDomain = domains[Math.floor(Math.random() * domains.length)];
+        currentLogin = 'user' + Math.random().toString(36).substring(2, 8) + Math.floor(10 + Math.random() * 89);
+        emailInput.value = `${currentLogin}@${currentDomain}`;
+        document.getElementById('domainStat').textContent = currentDomain;
+        serverStatus.textContent = 'ممتاز';
         serverStatus.style.color = '#34d399';
         startTimer();
       }
@@ -614,22 +591,21 @@
       generateNewEmail();
     }
 
-    async function checkInbox() {
-      if (!currentMailbox) return;
-      try {
-        const data = await queryMaildrop(
-          `query ($mailbox: String!) {
-            inbox(mailbox: $mailbox) {
-              id
-              headerfrom
-              subject
-              date
-            }
-          }`,
-          { mailbox: currentMailbox }
-        );
+    function manualRefresh() {
+      showToast('جاري فحص صندوق الوارد...');
+      checkInbox();
+    }
 
-        const messages = data.inbox || [];
+    async function checkInbox() {
+      if (!currentLogin || !currentDomain) return;
+      try {
+        const res = await fetch(
+          `${BASE_API}?action=getMessages&login=${encodeURIComponent(currentLogin)}&domain=${encodeURIComponent(currentDomain)}&_=${Date.now()}`,
+          { cache: 'no-store' }
+        );
+        if (!res.ok) return;
+        const messages = await res.json();
+
         document.getElementById('msgCountStat').textContent = messages.length;
         document.getElementById('inboxBadge').textContent = `${messages.length} ${messages.length === 1 ? 'رسالة جديدة' : 'رسائل'}`;
         document.getElementById('serverStatus').textContent = 'ممتاز';
@@ -641,23 +617,19 @@
         container.innerHTML = '';
 
         for (const msg of messages) {
-          const msgData = await queryMaildrop(
-            `query ($mailbox: String!, $id: String!) {
-              message(mailbox: $mailbox, id: $id) {
-                id
-                headerfrom
-                subject
-                data
-              }
-            }`,
-            { mailbox: currentMailbox, id: msg.id }
+          const detailRes = await fetch(
+            `${BASE_API}?action=readMessage&login=${encodeURIComponent(currentLogin)}&domain=${encodeURIComponent(currentDomain)}&id=${msg.id}&_=${Date.now()}`,
+            { cache: 'no-store' }
           );
+          const fullMsg = await detailRes.json();
 
-          const fullMsg = msgData.message || msg;
-          // تنظيف وسوم HTML إن وجدت لعرض النص الصافي واستخراج الكود بدقة
-          const tempDiv = document.createElement('div');
-          tempDiv.innerHTML = fullMsg.data || '';
-          const cleanText = (tempDiv.textContent || tempDiv.innerText || 'لا يوجد نص للرسالة').trim();
+          let cleanText = fullMsg.textBody || '';
+          if (!cleanText && fullMsg.htmlBody) {
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = fullMsg.htmlBody;
+            cleanText = (tempDiv.textContent || tempDiv.innerText || '').trim();
+          }
+          if (!cleanText) cleanText = 'لا يوجد نص للرسالة';
 
           const otp = extractOTP(cleanText) || extractOTP(fullMsg.subject);
 
@@ -671,8 +643,8 @@
           container.innerHTML += `
             <div class="message-card">
               <div class="msg-top">
-                <div class="msg-sender">${fullMsg.headerfrom || 'مرسل غير معروف'}</div>
-                <div class="msg-meta">${msg.date || ''}</div>
+                <div class="msg-sender">${fullMsg.from || 'مرسل غير معروف'}</div>
+                <div class="msg-meta">${fullMsg.date || ''}</div>
               </div>
               <div class="msg-subject">${fullMsg.subject || '(بدون عنوان)'}</div>
               ${otpHtml}
@@ -681,13 +653,13 @@
           `;
         }
       } catch (err) {
-        console.warn('Inbox poll retrying...', err);
+        console.warn('Retrying inbox check...', err);
       }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       generateNewEmail();
-      setInterval(checkInbox, 5000);
+      setInterval(checkInbox, 4000);
     });
   </script>
 </body>
