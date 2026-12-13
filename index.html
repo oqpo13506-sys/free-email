@@ -449,7 +449,7 @@
         <input type="text" id="emailInput" class="email-input" readonly value="جاري إنشاء بريد..." />
         <div class="actions-row">
           <button class="btn btn-cyan" onclick="copyEmail()">📋 نسخ البريد</button>
-          <button class="btn btn-purple" onclick="generateNewEmail()">🔄 توليد بريد جديد</button>
+          <button class="btn btn-purple" onclick="generateNewEmail(true)">🔄 توليد بريد جديد</button>
           <button class="btn btn-red" onclick="deleteCurrentEmail()">🗑️ حذف</button>
         </div>
         <div class="timer-box">
@@ -477,7 +477,7 @@
             <span>استخدم البريد الظاهر في أي موقع وستظهر الرسالة هنا تلقائياً</span>
           </div>
         </div>
-        <div class="inbox-footer">تحديث فوري كل 4 ثوانٍ • حماية الخصوصية • متوافق مع المنصات</div>
+        <div class="inbox-footer">تحديث فوري كل 4 ثوانٍ • البريد محفوظ تلقائياً عند تحديث الصفحة</div>
       </section>
     </div>
   </div>
@@ -485,11 +485,14 @@
   <div class="toast" id="toast">تم النسخ بنجاح!</div>
 
   <script>
-    // استخدام 1secmail API (يدعم GET المباشر و CORS بدون أي وسائط أو حظر)
-    const BASE_API = 'https://www.1secmail.com/api/v1/';
-    let currentLogin = '';
-    let currentDomain = '';
-    let secondsRemaining = 3600;
+    const PROVIDERS = ['https://api.mail.tm', 'https://api.mail.gw'];
+    const STORAGE_KEY = 'saved_temp_email_session_v1';
+
+    let activeApi = PROVIDERS[0];
+    let currentAddress = '';
+    let currentToken = '';
+    let currentAccountId = '';
+    let expireTimestamp = 0;
     let timerInterval = null;
 
     function showToast(text) {
@@ -522,17 +525,42 @@
       copyText(document.getElementById('emailInput').value, 'تم نسخ البريد الإلكتروني!');
     }
 
-    function startTimer() {
-      clearInterval(timerInterval);
-      secondsRemaining = 3600;
-      timerInterval = setInterval(() => {
-        if (secondsRemaining > 0) {
-          secondsRemaining--;
-          const mins = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
-          const secs = String(secondsRemaining % 60).padStart(2, '0');
-          document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    function saveSession() {
+      const data = {
+        activeApi,
+        currentAddress,
+        currentToken,
+        currentAccountId,
+        expireTimestamp
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function loadSavedSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (data && data.currentAddress && data.currentToken && data.expireTimestamp > Date.now()) {
+          return data;
         }
-      }, 1000);
+      } catch (e) {}
+      return null;
+    }
+
+    function startTimer(targetTime) {
+      clearInterval(timerInterval);
+      expireTimestamp = targetTime || (Date.now() + 3600 * 1000);
+      saveSession();
+
+      function updateClock() {
+        const diff = Math.max(0, Math.floor((expireTimestamp - Date.now()) / 1000));
+        const mins = String(Math.floor(diff / 60)).padStart(2, '0');
+        const secs = String(diff % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+      }
+      updateClock();
+      timerInterval = setInterval(updateClock, 1000);
     }
 
     function extractOTP(text) {
@@ -541,7 +569,67 @@
       return match ? match[0] : null;
     }
 
-    async function generateNewEmail() {
+    async function createAccountOnProvider(apiUrl) {
+      const domainRes = await fetch(`${apiUrl}/domains`, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!domainRes.ok) throw new Error('Domain fetch failed');
+      const domainData = await domainRes.json();
+      const members = domainData['hydra:member'] || domainData;
+      if (!members || members.length === 0) throw new Error('No domains');
+      const domain = members[0].domain;
+
+      const randomStr = Math.random().toString(36).substring(2, 8);
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const address = `user.${randomStr}_${randomNum}@${domain}`;
+      const password = 'TempPass#2026!';
+
+      const accRes = await fetch(`${apiUrl}/accounts`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ address, password })
+      });
+      if (!accRes.ok) throw new Error('Account failed');
+      const accData = await accRes.json();
+
+      const tokenRes = await fetch(`${apiUrl}/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ address, password })
+      });
+      if (!tokenRes.ok) throw new Error('Token failed');
+      const tokenData = await tokenRes.json();
+
+      return {
+        apiUrl,
+        address,
+        domain,
+        accountId: accData.id,
+        token: tokenData.token
+      };
+    }
+
+    async function generateNewEmail(isManualClick = false) {
+      // إذا لم يكن ضغطاً يدوياً على الزر، تحقق من وجود بريد محفوظ مسبقاً
+      if (!isManualClick) {
+        const saved = loadSavedSession();
+        if (saved) {
+          activeApi = saved.activeApi;
+          currentAddress = saved.currentAddress;
+          currentToken = saved.currentToken;
+          currentAccountId = saved.currentAccountId;
+
+          document.getElementById('emailInput').value = currentAddress;
+          document.getElementById('domainStat').textContent = currentAddress.split('@')[1] || 'mail.tm';
+          document.getElementById('serverStatus').textContent = 'ممتاز';
+          document.getElementById('serverStatus').style.color = '#34d399';
+          startTimer(saved.expireTimestamp);
+          checkInbox();
+          return;
+        }
+      }
+
       const emailInput = document.getElementById('emailInput');
       const serverStatus = document.getElementById('serverStatus');
       emailInput.value = 'جاري إنشاء بريد جديد...';
@@ -557,38 +645,45 @@
       document.getElementById('msgCountStat').textContent = '0';
       document.getElementById('inboxBadge').textContent = '0 رسائل';
 
-      try {
-        const res = await fetch(`${BASE_API}?action=genRandomMailbox&count=1&_=${Date.now()}`, {
-          cache: 'no-store'
-        });
-        if (!res.ok) throw new Error('API Error');
-        const list = await res.json();
-        const fullEmail = list[0];
-        const parts = fullEmail.split('@');
-        currentLogin = parts[0];
-        currentDomain = parts[1];
+      let result = null;
+      for (const provider of PROVIDERS) {
+        try {
+          result = await createAccountOnProvider(provider);
+          if (result) break;
+        } catch (e) {}
+      }
 
-        emailInput.value = fullEmail;
-        document.getElementById('domainStat').textContent = currentDomain;
+      if (result) {
+        activeApi = result.apiUrl;
+        currentAddress = result.address;
+        currentAccountId = result.accountId;
+        currentToken = result.token;
+
+        emailInput.value = currentAddress;
+        document.getElementById('domainStat').textContent = result.domain;
         serverStatus.textContent = 'ممتاز';
         serverStatus.style.color = '#34d399';
         startTimer();
-      } catch (err) {
-        // احتياطي تلقائي في حال بطء الشبكة
-        const domains = ['1secmail.com', '1secmail.org', '1secmail.net', 'wwjmp.com', 'esiix.com'];
-        currentDomain = domains[Math.floor(Math.random() * domains.length)];
-        currentLogin = 'user' + Math.random().toString(36).substring(2, 8) + Math.floor(10 + Math.random() * 89);
-        emailInput.value = `${currentLogin}@${currentDomain}`;
-        document.getElementById('domainStat').textContent = currentDomain;
-        serverStatus.textContent = 'ممتاز';
-        serverStatus.style.color = '#34d399';
-        startTimer();
+        if (isManualClick) showToast('تم توليد بريد إلكتروني جديد!');
+      } else {
+        emailInput.value = 'تعذر الاتصال، اضغط توليد بريد جديد';
+        serverStatus.textContent = 'غير متصل';
+        serverStatus.style.color = '#f87171';
       }
     }
 
-    function deleteCurrentEmail() {
+    async function deleteCurrentEmail() {
+      if (currentToken && currentAccountId) {
+        try {
+          await fetch(`${activeApi}/accounts/${currentAccountId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${currentToken}` }
+          });
+        } catch (e) {}
+      }
+      localStorage.removeItem(STORAGE_KEY);
       showToast('تم حذف البريد وتوليد عنوان جديد');
-      generateNewEmail();
+      generateNewEmail(true);
     }
 
     function manualRefresh() {
@@ -597,14 +692,18 @@
     }
 
     async function checkInbox() {
-      if (!currentLogin || !currentDomain) return;
+      if (!currentToken) return;
       try {
-        const res = await fetch(
-          `${BASE_API}?action=getMessages&login=${encodeURIComponent(currentLogin)}&domain=${encodeURIComponent(currentDomain)}&_=${Date.now()}`,
-          { cache: 'no-store' }
-        );
+        const res = await fetch(`${activeApi}/messages`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${currentToken}`,
+            'Accept': 'application/json'
+          }
+        });
         if (!res.ok) return;
-        const messages = await res.json();
+        const data = await res.json();
+        const messages = data['hydra:member'] || data || [];
 
         document.getElementById('msgCountStat').textContent = messages.length;
         document.getElementById('inboxBadge').textContent = `${messages.length} ${messages.length === 1 ? 'رسالة جديدة' : 'رسائل'}`;
@@ -617,21 +716,24 @@
         container.innerHTML = '';
 
         for (const msg of messages) {
-          const detailRes = await fetch(
-            `${BASE_API}?action=readMessage&login=${encodeURIComponent(currentLogin)}&domain=${encodeURIComponent(currentDomain)}&id=${msg.id}&_=${Date.now()}`,
-            { cache: 'no-store' }
-          );
-          const fullMsg = await detailRes.json();
+          const detailRes = await fetch(`${activeApi}/messages/${msg.id}`, {
+            method: 'GET',
+            headers: {
+              'Authorization': `Bearer ${currentToken}`,
+              'Accept': 'application/json'
+            }
+          });
+          const detail = await detailRes.json();
 
-          let cleanText = fullMsg.textBody || '';
-          if (!cleanText && fullMsg.htmlBody) {
+          let cleanText = detail.text || '';
+          if (!cleanText && detail.html && detail.html.length > 0) {
             const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = fullMsg.htmlBody;
+            tempDiv.innerHTML = detail.html[0];
             cleanText = (tempDiv.textContent || tempDiv.innerText || '').trim();
           }
-          if (!cleanText) cleanText = 'لا يوجد نص للرسالة';
+          if (!cleanText) cleanText = msg.intro || 'لا يوجد نص للرسالة';
 
-          const otp = extractOTP(cleanText) || extractOTP(fullMsg.subject);
+          const otp = extractOTP(cleanText) || extractOTP(detail.subject || msg.subject);
 
           const otpHtml = otp ? `
             <div class="otp-box">
@@ -640,25 +742,26 @@
             </div>
           ` : '';
 
+          const senderName = (msg.from && (msg.from.name || msg.from.address)) || 'مرسل غير معروف';
+          const senderAddr = (msg.from && msg.from.address) || '';
+
           container.innerHTML += `
             <div class="message-card">
               <div class="msg-top">
-                <div class="msg-sender">${fullMsg.from || 'مرسل غير معروف'}</div>
-                <div class="msg-meta">${fullMsg.date || ''}</div>
+                <div class="msg-sender">${senderName}</div>
+                <div class="msg-meta">${senderAddr}</div>
               </div>
-              <div class="msg-subject">${fullMsg.subject || '(بدون عنوان)'}</div>
+              <div class="msg-subject">${msg.subject || '(بدون عنوان)'}</div>
               ${otpHtml}
               <div class="msg-body">${cleanText}</div>
             </div>
           `;
         }
-      } catch (err) {
-        console.warn('Retrying inbox check...', err);
-      }
+      } catch (err) {}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      generateNewEmail();
+      generateNewEmail(false);
       setInterval(checkInbox, 4000);
     });
   </script>
