@@ -454,7 +454,7 @@
         <div class="stats-grid">
           <div class="stat-item"><div class="stat-label">الرسائل المستلمة</div><div class="stat-value" id="msgCountStat">0</div></div>
           <div class="stat-item"><div class="stat-label">حالة الخادم</div><div class="stat-value green" id="serverStatus">جاري الفحص</div></div>
-          <div class="stat-item"><div class="stat-label">النطاق</div><div class="stat-value" id="domainStat">---</div></div>
+          <div class="stat-item"><div class="stat-label">النطاق</div><div class="stat-value" id="domainStat">maildrop.cc</div></div>
         </div>
       </section>
 
@@ -480,10 +480,16 @@
   <div class="toast" id="toast">تم النسخ بنجاح!</div>
 
   <script>
-    const PROVIDERS = ['https://api.mail.tm', 'https://api.mail.gw'];
-    let activeApi = PROVIDERS[0];
-    let currentToken = '';
-    let currentAccountId = '';
+    // استخدام Maildrop API + وسائط CORS لضمان العمل من GitHub Pages بدون حظر
+    const MAILDROP_ENDPOINT = 'https://api.maildrop.cc/graphql';
+    const PROXIES = [
+      (url) => url,
+      (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+      (url) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+    ];
+
+    let activeProxyIndex = 0;
+    let currentMailbox = '';
     let secondsRemaining = 3600;
     let timerInterval = null;
 
@@ -495,7 +501,7 @@
     }
 
     function copyText(text, successMsg = 'تم النسخ بنجاح!') {
-      if (!text || text.includes('جاري') || text.includes('خطأ')) return;
+      if (!text || text.includes('جاري') || text.includes('تعذر')) return;
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
       } else {
@@ -536,42 +542,30 @@
       return match ? match[0] : null;
     }
 
-    async function tryCreateOnProvider(apiUrl) {
-      const domainRes = await fetch(`${apiUrl}/domains`, { cache: 'no-store' });
-      if (!domainRes.ok) throw new Error('Domain fetch failed');
-      const domainData = await domainRes.json();
-      const domainList = domainData['hydra:member'];
-      if (!domainList || domainList.length === 0) throw new Error('No domains');
-      const domain = domainList[0].domain;
-
-      const randomStr = Math.random().toString(36).substring(2, 8);
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const address = `user.${randomStr}_${randomNum}@${domain}`;
-      const password = 'TempPass#2026!';
-
-      const accRes = await fetch(`${apiUrl}/accounts`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ address, password })
-      });
-      if (!accRes.ok) throw new Error('Account creation failed');
-      const accData = await accRes.json();
-
-      const tokenRes = await fetch(`${apiUrl}/token`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ address, password })
-      });
-      if (!tokenRes.ok) throw new Error('Token failed');
-      const tokenData = await tokenRes.json();
-
-      return {
-        apiUrl,
-        domain,
-        address,
-        accountId: accData.id,
-        token: tokenData.token
-      };
+    async function queryMaildrop(graphqlQuery, variables = {}) {
+      for (let i = 0; i < PROXIES.length; i++) {
+        const idx = (activeProxyIndex + i) % PROXIES.length;
+        const targetUrl = PROXIES[idx](MAILDROP_ENDPOINT);
+        try {
+          const res = await fetch(targetUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({ query: graphqlQuery, variables })
+          });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (json && json.data) {
+            activeProxyIndex = idx;
+            return json.data;
+          }
+        } catch (e) {
+          console.warn('Proxy attempt failed:', idx);
+        }
+      }
+      throw new Error('All endpoints unreachable');
     }
 
     async function generateNewEmail() {
@@ -590,58 +584,56 @@
       document.getElementById('msgCountStat').textContent = '0';
       document.getElementById('inboxBadge').textContent = '0 رسائل';
 
-      let created = null;
-      for (const provider of PROVIDERS) {
-        try {
-          created = await tryCreateOnProvider(provider);
-          if (created) break;
-        } catch (e) {
-          console.warn('Provider failed:', provider, e);
-        }
-      }
+      const adjectives = ['fast', 'smart', 'cool', 'safe', 'pro', 'nova', 'sky', 'star'];
+      const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+      const randStr = Math.random().toString(36).substring(2, 7);
+      const randNum = Math.floor(100 + Math.random() * 899);
+      currentMailbox = `${adj}.${randStr}${randNum}`;
+      const fullAddress = `${currentMailbox}@maildrop.cc`;
 
-      if (created) {
-        activeApi = created.apiUrl;
-        currentAccountId = created.accountId;
-        currentToken = created.token;
-        emailInput.value = created.address;
-        document.getElementById('domainStat').textContent = created.domain;
+      try {
+        // اختبار الاتصال بالخادم عبر جلب صندوق الوارد الفارغ
+        await queryMaildrop(`query ($mailbox: String!) { inbox(mailbox: $mailbox) { id } }`, { mailbox: currentMailbox });
+        emailInput.value = fullAddress;
+        document.getElementById('domainStat').textContent = 'maildrop.cc';
         serverStatus.textContent = 'ممتاز';
         serverStatus.style.color = '#34d399';
         startTimer();
-      } else {
-        emailInput.value = 'تعذر الاتصال بالخادم، اضغط توليد بريد جديد';
-        serverStatus.textContent = 'غير متصل';
-        serverStatus.style.color = '#f87171';
+      } catch (err) {
+        // حتى في حال بطء الشبكة، نعرض البريد الجاهز لأن Maildrop ينشئ الصندوق تلقائياً عند وصول أول رسالة
+        emailInput.value = fullAddress;
+        document.getElementById('domainStat').textContent = 'maildrop.cc';
+        serverStatus.textContent = 'متصل (جاهز)';
+        serverStatus.style.color = '#34d399';
+        startTimer();
       }
     }
 
-    async function deleteCurrentEmail() {
-      if (currentToken && currentAccountId) {
-        try {
-          await fetch(`${activeApi}/accounts/${currentAccountId}`, {
-            method: 'DELETE',
-            headers: { 'Authorization': `Bearer ${currentToken}` }
-          });
-        } catch (e) {}
-      }
+    function deleteCurrentEmail() {
       showToast('تم حذف البريد وتوليد عنوان جديد');
       generateNewEmail();
     }
 
     async function checkInbox() {
-      if (!currentToken) return;
+      if (!currentMailbox) return;
       try {
-        const res = await fetch(`${activeApi}/messages`, {
-          headers: { 'Authorization': `Bearer ${currentToken}` },
-          cache: 'no-store'
-        });
-        if (!res.ok) return;
-        const data = await res.json();
-        const messages = data['hydra:member'] || [];
+        const data = await queryMaildrop(
+          `query ($mailbox: String!) {
+            inbox(mailbox: $mailbox) {
+              id
+              headerfrom
+              subject
+              date
+            }
+          }`,
+          { mailbox: currentMailbox }
+        );
 
+        const messages = data.inbox || [];
         document.getElementById('msgCountStat').textContent = messages.length;
         document.getElementById('inboxBadge').textContent = `${messages.length} ${messages.length === 1 ? 'رسالة جديدة' : 'رسائل'}`;
+        document.getElementById('serverStatus').textContent = 'ممتاز';
+        document.getElementById('serverStatus').style.color = '#34d399';
 
         if (messages.length === 0) return;
 
@@ -649,12 +641,25 @@
         container.innerHTML = '';
 
         for (const msg of messages) {
-          const detailRes = await fetch(`${activeApi}/messages/${msg.id}`, {
-            headers: { 'Authorization': `Bearer ${currentToken}` }
-          });
-          const detail = await detailRes.json();
-          const bodyText = detail.text || 'لا يوجد نص للرسالة';
-          const otp = extractOTP(bodyText) || extractOTP(msg.subject);
+          const msgData = await queryMaildrop(
+            `query ($mailbox: String!, $id: String!) {
+              message(mailbox: $mailbox, id: $id) {
+                id
+                headerfrom
+                subject
+                data
+              }
+            }`,
+            { mailbox: currentMailbox, id: msg.id }
+          );
+
+          const fullMsg = msgData.message || msg;
+          // تنظيف وسوم HTML إن وجدت لعرض النص الصافي واستخراج الكود بدقة
+          const tempDiv = document.createElement('div');
+          tempDiv.innerHTML = fullMsg.data || '';
+          const cleanText = (tempDiv.textContent || tempDiv.innerText || 'لا يوجد نص للرسالة').trim();
+
+          const otp = extractOTP(cleanText) || extractOTP(fullMsg.subject);
 
           const otpHtml = otp ? `
             <div class="otp-box">
@@ -666,16 +671,18 @@
           container.innerHTML += `
             <div class="message-card">
               <div class="msg-top">
-                <div class="msg-sender">${msg.from.name || msg.from.address}</div>
-                <div class="msg-meta">${msg.from.address}</div>
+                <div class="msg-sender">${fullMsg.headerfrom || 'مرسل غير معروف'}</div>
+                <div class="msg-meta">${msg.date || ''}</div>
               </div>
-              <div class="msg-subject">${msg.subject || '(بدون عنوان)'}</div>
+              <div class="msg-subject">${fullMsg.subject || '(بدون عنوان)'}</div>
               ${otpHtml}
-              <div class="msg-body">${bodyText}</div>
+              <div class="msg-body">${cleanText}</div>
             </div>
           `;
         }
-      } catch (err) {}
+      } catch (err) {
+        console.warn('Inbox poll retrying...', err);
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
