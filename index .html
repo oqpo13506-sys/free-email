@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بريد مؤقت | توليد بريد إلكتروني فوري</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-gradient: radial-gradient(circle at top right, #162238 0%, #0b0f19 55%, #070a12 100%);
+      --card-bg: rgba(21, 28, 44, 0.85);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --input-bg: #0f1422;
+      --cyan: #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.35);
+      --purple: #6366f1;
+      --purple-glow: rgba(99, 102, 241, 0.35);
+      --red: #ef4444;
+      --green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1150px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--cyan-glow);
+      font-size: 1.5rem;
+    }
+
+    .brand-text h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .chip-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .title-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .email-display-wrapper {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .email-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1.5px solid rgba(99, 102, 241, 0.45);
+      border-radius: 14px;
+      padding: 16px 20px;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      outline: none;
+      box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.4), 0 0 15px rgba(99, 102, 241, 0.15);
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.85fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 500px) {
+      .actions-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      box-shadow: 0 4px 16px var(--cyan-glow);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      box-shadow: 0 4px 16px var(--purple-glow);
+    }
+
+    .btn-red {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+
+    .btn-red:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .timer-box {
+      background: rgba(15, 20, 34, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .timer-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 4px solid rgba(6, 182, 212, 0.25);
+      border-top-color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.2);
+    }
+
+    .timer-label {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-item {
+      background: rgba(15, 20, 34, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .stat-value.green {
+      color: #34d399;
+    }
+
+    .inbox-badge {
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      color: #22d3ee;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .refresh-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .refresh-info:hover {
+      color: #fff;
+    }
+
+    .messages-container {
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      background: rgba(15, 20, 34, 0.5);
+      border: 1px dashed var(--card-border);
+      border-radius: 16px;
+      padding: 30px;
+      gap: 8px;
+    }
+
+    .message-card {
+      background: rgba(15, 20, 34, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .msg-sender {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .msg-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .msg-subject {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .otp-box {
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .otp-code {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #fff;
+      direction: ltr;
+    }
+
+    .copy-otp-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .copy-otp-btn:hover {
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .msg-body {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    .inbox-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #10b981;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+      transition: transform 0.3s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">✉️</div>
+        <div class="brand-text">
+          <h1>بريد مؤقت</h1>
+          <p>توليد بريد إلكتروني فوري واستقبال الأكواد</p>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>متصل وآمن</span>
+        </div>
+        <button class="chip-btn" onclick="copyEmail()">نسخ سريع</button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="title-dot"></span>
+            <span>عنوان بريدك المؤقت النشط</span>
+          </div>
+        </div>
+
+        <div class="email-display-wrapper">
+          <input type="text" id="emailInput" class="email-input" readonly value="جاري التوليد..." />
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-cyan" onclick="copyEmail()">نسخ البريد</button>
+          <button class="btn btn-purple" onclick="generateNewEmail()">توليد بريد جديد</button>
+          <button class="btn btn-red" onclick="deleteCurrentEmail()">حذف البريد</button>
+        </div>
+
+        <div class="timer-box">
+          <div class="timer-circle" id="timerDisplay">60:00</div>
+          <div class="timer-label">الوقت المتبقي للصلاحية</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label">الرسائل المستلمة:</div>
+            <div class="stat-value" id="msgCountStat">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">حالة الخادم:</div>
+            <div class="stat-value green" id="serverStatus">ممتاز</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">النطاق:</div>
+            <div class="stat-value" id="domainStat">mail.tm</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>صندوق الوارد المباشر</span>
+            <span class="inbox-badge" id="inboxBadge">0 رسائل</span>
+          </div>
+          <div class="refresh-info" onclick="checkInbox()">
+            <span>↻ تحديث تلقائي (كل 5 ثوانٍ)</span>
+          </div>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+          <div class="empty-state">
+            <strong>في انتظار وصول الرسائل أو أكواد التحقق...</strong>
+            <span>استخدم البريد الظاهر في أي موقع وستظهر الرسالة هنا تلقائياً</span>
+          </div>
+        </div>
+
+        <div class="inbox-footer">
+          تحديث فوري &bull; حماية الخصوصية &bull; متوافق مع كافة المنصات
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ بنجاح!</div>
+
+  <script>
+    const API_BASE = 'https://api.mail.tm';
+    let currentToken = '';
+    let currentAccountId = '';
+    let secondsRemaining = 3600;
+    let timerInterval = null;
+    let pollInterval = null;
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function copyText(text, successMsg = 'تم النسخ بنجاح!') {
+      if (!text || text.includes('جاري')) return;
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+    }
+
+    function copyEmail() {
+      const email = document.getElementById('emailInput').value;
+      copyText(email, 'تم نسخ البريد الإلكتروني!');
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      secondsRemaining = 3600;
+      timerInterval = setInterval(() => {
+        if (secondsRemaining > 0) {
+          secondsRemaining--;
+          const mins = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
+          const secs = String(secondsRemaining % 60).padStart(2, '0');
+          document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+        }
+      }, 1000);
+    }
+
+    function extractOTP(text) {
+      if (!text) return null;
+      const match = text.match(/\b\d{4,8}\b/);
+      return match ? match[0] : null;
+    }
+
+    async function generateNewEmail() {
+      const emailInput = document.getElementById('emailInput');
+      const serverStatus = document.getElementById('serverStatus');
+      emailInput.value = 'جاري إنشاء بريد جديد...';
+
+      document.getElementById('messagesContainer').innerHTML = `
+        <div class="empty-state">
+          <strong>في انتظار وصول الرسائل أو أكواد التحقق...</strong>
+          <span>يتم الفحص تلقائياً كل 5 ثوانٍ</span>
+        </div>
+      `;
+      document.getElementById('msgCountStat').textContent = '0';
+      document.getElementById('inboxBadge').textContent = '0 رسائل';
+
+      try {
+        const domainRes = await fetch(`${API_BASE}/domains`);
+        const domainData = await domainRes.json();
+        const domain = domainData['hydra:member'][0].domain;
+        document.getElementById('domainStat').textContent = domain;
+
+        const randomStr = Math.random().toString(36).substring(2, 8);
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        const address = `user.${randomStr}_${randomNum}@${domain}`;
+        const password = 'TempPass#2026!';
+
+        const accRes = await fetch(`${API_BASE}/accounts`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ address, password })
+        });
+        const accData = await accRes.json();
+        currentAccountId = accData.id;
+
+        const tokenRes = await fetch(`${API_BASE}/token`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ address, password })
+        });
+        const tokenData = await tokenRes.json();
+        currentToken = tokenData.token;
+
+        emailInput.value = address;
+        serverStatus.textContent = 'ممتاز';
+        serverStatus.style.color = '#34d399';
+        startTimer();
+      } catch (error) {
+        emailInput.value = 'حدث خطأ في الاتصال، أعد المحاولة';
+        serverStatus.textContent = 'غير متصل';
+        serverStatus.style.color = '#f87171';
+      }
+    }
+
+    async function deleteCurrentEmail() {
+      if (currentToken && currentAccountId) {
+        try {
+          await fetch(`${API_BASE}/accounts/${currentAccountId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${currentToken}` }
+          });
+        } catch (e) {}
+      }
+      showToast('تم حذف البريد وتوليد عنوان جديد');
+      generateNewEmail();
+    }
+
+    async function checkInbox() {
+      if (!currentToken) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/messages`, {
+          headers: { 'Authorization': `Bearer ${currentToken}` }
+        });
+        const data = await res.json();
+        const messages = data['hydra:member'] || [];
+
+        document.getElementById('msgCountStat').textContent = messages.length;
+        document.getElementById('inboxBadge').textContent = `${messages.length} ${messages.length === 1 ? 'رسالة جديدة' : 'رسائل'}`;
+
+        if (messages.length === 0) return;
+
+        const container = document.getElementById('messagesContainer');
+        container.innerHTML = '';
+
+        for (const msg of messages) {
+          const detailRes = await fetch(`${API_BASE}/messages/${msg.id}`, {
+            headers: { 'Authorization': `Bearer ${currentToken}` }
+          });
+          const detail = await detailRes.json();
+          const bodyText = detail.text || 'لا يوجد نص للرسالة';
+          const otp = extractOTP(bodyText) || extractOTP(msg.subject);
+
+          const otpHtml = otp ? `
+            <div class="otp-box">
+              <span class="otp-code">${otp}</span>
+              <button class="copy-otp-btn" onclick="copyText('${otp}', 'تم نسخ رمز التحقق!')">نسخ الرمز</button>
+            </div>
+          ` : '';
+
+          container.innerHTML += `
+            <div class="message-card">
+              <div class="msg-top">
+                <div class="msg-sender">${msg.from.name || msg.from.address}</div>
+                <div class="msg-meta">${msg.from.address}</div>
+              </div>
+              <div class="msg-subject">${msg.subject || '(بدون عنوان)'}</div>
+              ${otpHtml}
+              <div class="msg-body">${bodyText}</div>
+            </div>
+          `;
+        }
+      } catch (err) {
+        console.error('Error fetching messages:', err);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      generateNewEmail();
+      pollInterval = setInterval(checkInbox, 5000);
+    });
+  </script>
+</body>
+</html>
