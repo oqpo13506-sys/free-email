@@ -485,13 +485,12 @@
   <div class="toast" id="toast">تم النسخ بنجاح!</div>
 
   <script>
-    const PROVIDERS = ['https://api.mail.tm', 'https://api.mail.gw'];
-    const STORAGE_KEY = 'saved_temp_email_session_v1';
+    // استخدام GuerrillaMail API (يدعم GET المباشر و JSONP و CORS من المتصفح دون حظر)
+    const GUERRILLA_API = 'https://api.guerrillamail.com/ajax.php';
+    const STORAGE_KEY = 'saved_gm_session_v1';
 
-    let activeApi = PROVIDERS[0];
     let currentAddress = '';
-    let currentToken = '';
-    let currentAccountId = '';
+    let sidToken = '';
     let expireTimestamp = 0;
     let timerInterval = null;
 
@@ -527,10 +526,8 @@
 
     function saveSession() {
       const data = {
-        activeApi,
         currentAddress,
-        currentToken,
-        currentAccountId,
+        sidToken,
         expireTimestamp
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -541,7 +538,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return null;
         const data = JSON.parse(raw);
-        if (data && data.currentAddress && data.currentToken && data.expireTimestamp > Date.now()) {
+        if (data && data.currentAddress && data.sidToken && data.expireTimestamp > Date.now()) {
           return data;
         }
       } catch (e) {}
@@ -569,59 +566,25 @@
       return match ? match[0] : null;
     }
 
-    async function createAccountOnProvider(apiUrl) {
-      const domainRes = await fetch(`${apiUrl}/domains`, {
-        method: 'GET',
-        headers: { 'Accept': 'application/json' }
-      });
-      if (!domainRes.ok) throw new Error('Domain fetch failed');
-      const domainData = await domainRes.json();
-      const members = domainData['hydra:member'] || domainData;
-      if (!members || members.length === 0) throw new Error('No domains');
-      const domain = members[0].domain;
+    async function callGuerrilla(paramsObj) {
+      const url = new URL(GUERRILLA_API);
+      Object.keys(paramsObj).forEach(k => url.searchParams.append(k, paramsObj[k]));
+      url.searchParams.append('_', Date.now());
 
-      const randomStr = Math.random().toString(36).substring(2, 8);
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const address = `user.${randomStr}_${randomNum}@${domain}`;
-      const password = 'TempPass#2026!';
-
-      const accRes = await fetch(`${apiUrl}/accounts`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ address, password })
-      });
-      if (!accRes.ok) throw new Error('Account failed');
-      const accData = await accRes.json();
-
-      const tokenRes = await fetch(`${apiUrl}/token`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ address, password })
-      });
-      if (!tokenRes.ok) throw new Error('Token failed');
-      const tokenData = await tokenRes.json();
-
-      return {
-        apiUrl,
-        address,
-        domain,
-        accountId: accData.id,
-        token: tokenData.token
-      };
+      const res = await fetch(url.toString(), { method: 'GET' });
+      if (!res.ok) throw new Error('Network error');
+      return await res.json();
     }
 
     async function generateNewEmail(isManualClick = false) {
-      // إذا لم يكن ضغطاً يدوياً على الزر، تحقق من وجود بريد محفوظ مسبقاً
       if (!isManualClick) {
         const saved = loadSavedSession();
         if (saved) {
-          activeApi = saved.activeApi;
           currentAddress = saved.currentAddress;
-          currentToken = saved.currentToken;
-          currentAccountId = saved.currentAccountId;
+          sidToken = saved.sidToken;
 
           document.getElementById('emailInput').value = currentAddress;
-          document.getElementById('domainStat').textContent = currentAddress.split('@')[1] || 'mail.tm';
+          document.getElementById('domainStat').textContent = currentAddress.split('@')[1] || 'guerrillamail.com';
           document.getElementById('serverStatus').textContent = 'ممتاز';
           document.getElementById('serverStatus').style.color = '#34d399';
           startTimer(saved.expireTimestamp);
@@ -645,42 +608,45 @@
       document.getElementById('msgCountStat').textContent = '0';
       document.getElementById('inboxBadge').textContent = '0 رسائل';
 
-      let result = null;
-      for (const provider of PROVIDERS) {
-        try {
-          result = await createAccountOnProvider(provider);
-          if (result) break;
-        } catch (e) {}
-      }
+      try {
+        // إذا كان ضغطاً يدوياً ننشئ جلسة جديدة كلياً
+        const data = await callGuerrilla({ f: 'get_email_address', lang: 'en' });
+        if (data && data.email_addr) {
+          currentAddress = data.email_addr;
+          sidToken = data.sid_token;
 
-      if (result) {
-        activeApi = result.apiUrl;
-        currentAddress = result.address;
-        currentAccountId = result.accountId;
-        currentToken = result.token;
+          // تغيير اسم المستخدم عشوائياً عند الضغط على توليد بريد جديد لضمان عدم تكرار نفس الجلسة
+          if (isManualClick) {
+            const randUser = 'user' + Math.random().toString(36).substring(2, 8) + Math.floor(100 + Math.random() * 899);
+            const setRes = await callGuerrilla({
+              f: 'set_email_user',
+              email_user: randUser,
+              lang: 'en',
+              sid_token: sidToken
+            });
+            if (setRes && setRes.email_addr) {
+              currentAddress = setRes.email_addr;
+              sidToken = setRes.sid_token || sidToken;
+            }
+          }
 
-        emailInput.value = currentAddress;
-        document.getElementById('domainStat').textContent = result.domain;
-        serverStatus.textContent = 'ممتاز';
-        serverStatus.style.color = '#34d399';
-        startTimer();
-        if (isManualClick) showToast('تم توليد بريد إلكتروني جديد!');
-      } else {
-        emailInput.value = 'تعذر الاتصال، اضغط توليد بريد جديد';
+          emailInput.value = currentAddress;
+          document.getElementById('domainStat').textContent = currentAddress.split('@')[1] || 'guerrillamail.com';
+          serverStatus.textContent = 'ممتاز';
+          serverStatus.style.color = '#34d399';
+          startTimer();
+          if (isManualClick) showToast('تم توليد بريد إلكتروني جديد!');
+        } else {
+          throw new Error('Invalid response');
+        }
+      } catch (err) {
+        emailInput.value = 'تعذر الاتصال بالخادم، أعد المحاولة';
         serverStatus.textContent = 'غير متصل';
         serverStatus.style.color = '#f87171';
       }
     }
 
-    async function deleteCurrentEmail() {
-      if (currentToken && currentAccountId) {
-        try {
-          await fetch(`${activeApi}/accounts/${currentAccountId}`, {
-            method: 'DELETE',
-            headers: { 'Authorization': `Bearer ${currentToken}` }
-          });
-        } catch (e) {}
-      }
+    function deleteCurrentEmail() {
       localStorage.removeItem(STORAGE_KEY);
       showToast('تم حذف البريد وتوليد عنوان جديد');
       generateNewEmail(true);
@@ -692,48 +658,41 @@
     }
 
     async function checkInbox() {
-      if (!currentToken) return;
+      if (!sidToken) return;
       try {
-        const res = await fetch(`${activeApi}/messages`, {
-          method: 'GET',
-          headers: {
-            'Authorization': `Bearer ${currentToken}`,
-            'Accept': 'application/json'
-          }
+        const data = await callGuerrilla({
+          f: 'check_email',
+          seq: '0',
+          sid_token: sidToken
         });
-        if (!res.ok) return;
-        const data = await res.json();
-        const messages = data['hydra:member'] || data || [];
 
-        document.getElementById('msgCountStat').textContent = messages.length;
-        document.getElementById('inboxBadge').textContent = `${messages.length} ${messages.length === 1 ? 'رسالة جديدة' : 'رسائل'}`;
+        const list = (data && data.list) || [];
+        // تصفية رسالة الترحيب التلقائية من GuerrillaMail
+        const realMessages = list.filter(m => !String(m.mail_from).includes('no-reply@guerrillamail.com'));
+
+        document.getElementById('msgCountStat').textContent = realMessages.length;
+        document.getElementById('inboxBadge').textContent = `${realMessages.length} ${realMessages.length === 1 ? 'رسالة جديدة' : 'رسائل'}`;
         document.getElementById('serverStatus').textContent = 'ممتاز';
         document.getElementById('serverStatus').style.color = '#34d399';
 
-        if (messages.length === 0) return;
+        if (realMessages.length === 0) return;
 
         const container = document.getElementById('messagesContainer');
         container.innerHTML = '';
 
-        for (const msg of messages) {
-          const detailRes = await fetch(`${activeApi}/messages/${msg.id}`, {
-            method: 'GET',
-            headers: {
-              'Authorization': `Bearer ${currentToken}`,
-              'Accept': 'application/json'
-            }
+        for (const msg of realMessages) {
+          const fullMsg = await callGuerrilla({
+            f: 'fetch_email',
+            email_id: msg.mail_id,
+            sid_token: sidToken
           });
-          const detail = await detailRes.json();
 
-          let cleanText = detail.text || '';
-          if (!cleanText && detail.html && detail.html.length > 0) {
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = detail.html[0];
-            cleanText = (tempDiv.textContent || tempDiv.innerText || '').trim();
-          }
-          if (!cleanText) cleanText = msg.intro || 'لا يوجد نص للرسالة';
+          const tempDiv = document.createElement('div');
+          tempDiv.innerHTML = fullMsg.mail_body || msg.mail_excerpt || '';
+          const cleanText = (tempDiv.textContent || tempDiv.innerText || 'لا يوجد نص للرسالة').trim();
 
-          const otp = extractOTP(cleanText) || extractOTP(detail.subject || msg.subject);
+          const subject = fullMsg.mail_subject || msg.mail_subject || '(بدون عنوان)';
+          const otp = extractOTP(cleanText) || extractOTP(subject);
 
           const otpHtml = otp ? `
             <div class="otp-box">
@@ -742,16 +701,13 @@
             </div>
           ` : '';
 
-          const senderName = (msg.from && (msg.from.name || msg.from.address)) || 'مرسل غير معروف';
-          const senderAddr = (msg.from && msg.from.address) || '';
-
           container.innerHTML += `
             <div class="message-card">
               <div class="msg-top">
-                <div class="msg-sender">${senderName}</div>
-                <div class="msg-meta">${senderAddr}</div>
+                <div class="msg-sender">${fullMsg.mail_from || msg.mail_from || 'مرسل غير معروف'}</div>
+                <div class="msg-meta">${fullMsg.mail_date || msg.mail_date || ''}</div>
               </div>
-              <div class="msg-subject">${msg.subject || '(بدون عنوان)'}</div>
+              <div class="msg-subject">${subject}</div>
               ${otpHtml}
               <div class="msg-body">${cleanText}</div>
             </div>
