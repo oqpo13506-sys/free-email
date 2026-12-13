@@ -453,8 +453,8 @@
         </div>
         <div class="stats-grid">
           <div class="stat-item"><div class="stat-label">الرسائل المستلمة</div><div class="stat-value" id="msgCountStat">0</div></div>
-          <div class="stat-item"><div class="stat-label">حالة الخادم</div><div class="stat-value green" id="serverStatus">ممتاز</div></div>
-          <div class="stat-item"><div class="stat-label">النطاق</div><div class="stat-value" id="domainStat">mail.tm</div></div>
+          <div class="stat-item"><div class="stat-label">حالة الخادم</div><div class="stat-value green" id="serverStatus">جاري الفحص</div></div>
+          <div class="stat-item"><div class="stat-label">النطاق</div><div class="stat-value" id="domainStat">---</div></div>
         </div>
       </section>
 
@@ -480,7 +480,8 @@
   <div class="toast" id="toast">تم النسخ بنجاح!</div>
 
   <script>
-    const API_BASE = 'https://api.mail.tm';
+    const PROVIDERS = ['https://api.mail.tm', 'https://api.mail.gw'];
+    let activeApi = PROVIDERS[0];
     let currentToken = '';
     let currentAccountId = '';
     let secondsRemaining = 3600;
@@ -494,8 +495,22 @@
     }
 
     function copyText(text, successMsg = 'تم النسخ بنجاح!') {
-      if (!text || text.includes('جاري')) return;
-      navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+      if (!text || text.includes('جاري') || text.includes('خطأ')) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast(successMsg);
     }
 
     function copyEmail() {
@@ -521,10 +536,50 @@
       return match ? match[0] : null;
     }
 
+    async function tryCreateOnProvider(apiUrl) {
+      const domainRes = await fetch(`${apiUrl}/domains`, { cache: 'no-store' });
+      if (!domainRes.ok) throw new Error('Domain fetch failed');
+      const domainData = await domainRes.json();
+      const domainList = domainData['hydra:member'];
+      if (!domainList || domainList.length === 0) throw new Error('No domains');
+      const domain = domainList[0].domain;
+
+      const randomStr = Math.random().toString(36).substring(2, 8);
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const address = `user.${randomStr}_${randomNum}@${domain}`;
+      const password = 'TempPass#2026!';
+
+      const accRes = await fetch(`${apiUrl}/accounts`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ address, password })
+      });
+      if (!accRes.ok) throw new Error('Account creation failed');
+      const accData = await accRes.json();
+
+      const tokenRes = await fetch(`${apiUrl}/token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ address, password })
+      });
+      if (!tokenRes.ok) throw new Error('Token failed');
+      const tokenData = await tokenRes.json();
+
+      return {
+        apiUrl,
+        domain,
+        address,
+        accountId: accData.id,
+        token: tokenData.token
+      };
+    }
+
     async function generateNewEmail() {
       const emailInput = document.getElementById('emailInput');
       const serverStatus = document.getElementById('serverStatus');
       emailInput.value = 'جاري إنشاء بريد جديد...';
+      serverStatus.textContent = 'جاري الاتصال...';
+      serverStatus.style.color = '#fbbf24';
 
       document.getElementById('messagesContainer').innerHTML = `
         <div class="empty-state">
@@ -535,39 +590,27 @@
       document.getElementById('msgCountStat').textContent = '0';
       document.getElementById('inboxBadge').textContent = '0 رسائل';
 
-      try {
-        const domainRes = await fetch(`${API_BASE}/domains`);
-        const domainData = await domainRes.json();
-        const domain = domainData['hydra:member'][0].domain;
-        document.getElementById('domainStat').textContent = domain;
+      let created = null;
+      for (const provider of PROVIDERS) {
+        try {
+          created = await tryCreateOnProvider(provider);
+          if (created) break;
+        } catch (e) {
+          console.warn('Provider failed:', provider, e);
+        }
+      }
 
-        const randomStr = Math.random().toString(36).substring(2, 8);
-        const randomNum = Math.floor(1000 + Math.random() * 9000);
-        const address = `user.${randomStr}_${randomNum}@${domain}`;
-        const password = 'TempPass#2026!';
-
-        const accRes = await fetch(`${API_BASE}/accounts`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ address, password })
-        });
-        const accData = await accRes.json();
-        currentAccountId = accData.id;
-
-        const tokenRes = await fetch(`${API_BASE}/token`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ address, password })
-        });
-        const tokenData = await tokenRes.json();
-        currentToken = tokenData.token;
-
-        emailInput.value = address;
+      if (created) {
+        activeApi = created.apiUrl;
+        currentAccountId = created.accountId;
+        currentToken = created.token;
+        emailInput.value = created.address;
+        document.getElementById('domainStat').textContent = created.domain;
         serverStatus.textContent = 'ممتاز';
         serverStatus.style.color = '#34d399';
         startTimer();
-      } catch (error) {
-        emailInput.value = 'حدث خطأ في الاتصال، أعد المحاولة';
+      } else {
+        emailInput.value = 'تعذر الاتصال بالخادم، اضغط توليد بريد جديد';
         serverStatus.textContent = 'غير متصل';
         serverStatus.style.color = '#f87171';
       }
@@ -576,7 +619,7 @@
     async function deleteCurrentEmail() {
       if (currentToken && currentAccountId) {
         try {
-          await fetch(`${API_BASE}/accounts/${currentAccountId}`, {
+          await fetch(`${activeApi}/accounts/${currentAccountId}`, {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${currentToken}` }
           });
@@ -589,9 +632,11 @@
     async function checkInbox() {
       if (!currentToken) return;
       try {
-        const res = await fetch(`${API_BASE}/messages`, {
-          headers: { 'Authorization': `Bearer ${currentToken}` }
+        const res = await fetch(`${activeApi}/messages`, {
+          headers: { 'Authorization': `Bearer ${currentToken}` },
+          cache: 'no-store'
         });
+        if (!res.ok) return;
         const data = await res.json();
         const messages = data['hydra:member'] || [];
 
@@ -604,7 +649,7 @@
         container.innerHTML = '';
 
         for (const msg of messages) {
-          const detailRes = await fetch(`${API_BASE}/messages/${msg.id}`, {
+          const detailRes = await fetch(`${activeApi}/messages/${msg.id}`, {
             headers: { 'Authorization': `Bearer ${currentToken}` }
           });
           const detail = await detailRes.json();
