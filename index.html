@@ -3,31 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>صانع فيديوهات يوتيوب شورتس بالذكاء الاصطناعي</title>
+    <title>صانع فيديوهات وقصص الأطفال - YouTube Shorts</title>
     <style>
         :root {
-            --primary: #ff0033;
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --accent: #ffe66d;
+            --bg: #f0f9ff;
+            --card: #ffffff;
+            --text: #1e293b;
         }
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body {
-            background-color: var(--bg);
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
             color: var(--text);
             margin: 0;
             padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-height: 100vh;
         }
         .container {
-            max-width: 900px;
+            max-width: 920px;
             width: 100%;
             display: grid;
             grid-template-columns: 1fr 340px;
             gap: 24px;
-            margin-top: 20px;
+            margin-top: 10px;
         }
         @media (max-width: 768px) {
             .container { grid-template-columns: 1fr; }
@@ -35,79 +38,86 @@
         .controls {
             background: var(--card);
             padding: 24px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border: 3px solid #bae6fd;
         }
-        h1 { margin: 0 0 10px 0; font-size: 1.5rem; color: #fff; }
-        p.subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.95rem; }
+        h1 { margin: 0 0 8px 0; font-size: 1.6rem; color: #0284c7; }
+        p.subtitle { color: #64748b; font-size: 0.95rem; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.95rem; color: #334155; }
         textarea {
             width: 100%;
             height: 150px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            color: #fff;
-            padding: 12px;
-            font-size: 1rem;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            color: #1e293b;
+            padding: 14px;
+            font-size: 1.05rem;
             resize: vertical;
             margin-bottom: 16px;
             line-height: 1.6;
         }
+        textarea:focus { outline: none; border-color: #38bdf8; background: #fff; }
         .options-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
             margin-bottom: 20px;
         }
-        select, input[type="color"] {
+        select {
             width: 100%;
-            padding: 10px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            color: #fff;
+            padding: 12px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            color: #1e293b;
             font-size: 0.95rem;
-        }
-        input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
-        .btn-group { display: flex; flex-direction: column; gap: 10px; }
-        button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.2s;
         }
-        .btn-preview { background: #3b82f6; color: white; }
-        .btn-preview:hover { background: #2563eb; }
-        .btn-export { background: var(--primary); color: white; }
-        .btn-export:hover { background: #cc0029; }
-        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-group { display: flex; flex-direction: column; gap: 12px; }
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        button:active { transform: scale(0.98); }
+        .btn-preview { background: #38bdf8; color: white; box-shadow: 0 4px 0 #0284c7; }
+        .btn-preview:hover { background: #0ea5e9; }
+        .btn-export { background: #ff6b6b; color: white; box-shadow: 0 4px 0 #e11d48; }
+        .btn-export:hover { background: #f43f5e; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
         
         .preview-box {
             display: flex;
             flex-direction: column;
             align-items: center;
             background: var(--card);
-            padding: 16px;
-            border-radius: 16px;
+            padding: 18px;
+            border-radius: 24px;
+            border: 3px solid #fde047;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
         }
         canvas {
             width: 270px;
             height: 480px;
-            border-radius: 12px;
-            background: #000;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            border-radius: 18px;
+            background: #38bdf8;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
         }
         .status {
-            margin-top: 12px;
-            font-size: 0.9rem;
-            color: #38bdf8;
+            margin-top: 14px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #0284c7;
             text-align: center;
-            min-height: 20px;
+            min-height: 22px;
         }
     </style>
 </head>
@@ -115,50 +125,59 @@
 
     <div class="container">
         <div class="controls">
-            <h1>🎬 مولّد فيديوهات YouTube Shorts</h1>
-            <p class="subtitle">اكتب النص مقسماً إلى جمل (كل جملة في سطر)، وسيتم تحويله إلى فيديو عمودي جاهز للنشر.</p>
+            <h1>🧸 صانع فيديوهات وقصص الأطفال</h1>
+            <p class="subtitle">اكتب قصة قصيرة أو معلومة مفيدة للأطفال (كل جملة في سطر)، وسيتم تحويلها إلى فيديو كرتوني مبهج!</p>
             
-            <label for="scriptInput">النص التسويقي (السكربت):</label>
-            <textarea id="scriptInput" placeholder="اكتب كل مشهد في سطر جديد...">هل تبحث عن أفضل سماعة عازلة للضوضاء؟
-هذه السماعة توفر بطارية تدوم 40 ساعة متواصلة!
-والآن عليها خصم حصري لفترة محدودة.
-اطلبها الآن من الرابط في أول تعليق!</textarea>
+            <label for="scriptInput">نص القصة أو الدرس التعليمي:</label>
+            <textarea id="scriptInput" placeholder="اكتب كل مشهد في سطر جديد...">كان يا مكان، أرنب صغير يحب أكل الجزر الطازج! 🐰🥕
+في كل صباح، يخرج الأرنب ليلعب مع الفراشات الملونة. 🦋🌸
+تعلم الأرنب أن مساعدة الأصدقاء تجعل الجميع سعداء! 🌟❤️
+هل تحبون مساعدة أصدقائكم يا أبطال؟ 👏😊</textarea>
 
             <div class="options-grid">
                 <div>
-                    <label for="bgColor">لون الخلفية الأساسي:</label>
-                    <input type="color" id="bgColor" value="#1e1b4b">
-                </div>
-                <div>
-                    <label for="accentColor">لون التمييز:</label>
-                    <input type="color" id="accentColor" value="#ff0033">
-                </div>
-                <div>
-                    <label for="durationSelect">مدة كل مشهد (بالثواني):</label>
-                    <select id="durationSelect">
-                        <option value="2.5">2.5 ثانية (سريع)</option>
-                        <option value="3.5" selected>3.5 ثانية (متوسط)</option>
-                        <option value="5">5 ثواني (بطيء)</option>
+                    <label for="themeSelect">عالم القصة (الخلفية):</label>
+                    <select id="themeSelect">
+                        <option value="sky" selected>☀️ السماء والغيوم المرحة</option>
+                        <option value="forest">🌳 الغابة السعيدة</option>
+                        <option value="space">🚀 الفضاء والنجوم</option>
+                        <option value="ocean">🐠 أعماق البحار</option>
                     </select>
                 </div>
                 <div>
-                    <label for="voiceSelect">التعليق الصوتي التلقائي:</label>
+                    <label for="durationSelect">مدة كل مشهد:</label>
+                    <select id="durationSelect">
+                        <option value="3">3 ثواني (سريع)</option>
+                        <option value="4" selected>4 ثواني (مناسب للأطفال)</option>
+                        <option value="5.5">5.5 ثواني (هادئ)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="voiceSelect">الراوي الصوتي:</label>
                     <select id="voiceSelect">
-                        <option value="yes" selected>مُفعّل (قراءة النص)</option>
-                        <option value="no">صامت (نص فقط)</option>
+                        <option value="yes" selected>🗣️ مُفعّل (قراءة القصة)</option>
+                        <option value="no">🔇 صامت (نص ورسوم فقط)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="presetSelect">قصة جاهزة للتجربة:</label>
+                    <select id="presetSelect" onchange="loadPreset()">
+                        <option value="rabbit">قصة الأرنب الصغير</option>
+                        <option value="colors">تعلم الألوان والفواكه</option>
+                        <option value="space">رحلة إلى القمر</option>
                     </select>
                 </div>
             </div>
 
             <div class="btn-group">
-                <button class="btn-preview" id="previewBtn" onclick="startVideo(false)">▶️ معاينة الفيديو</button>
-                <button class="btn-export" id="exportBtn" onclick="startVideo(true)">⬇️ توليد وتحميل الفيديو (Shorts)</button>
+                <button class="btn-preview" id="previewBtn" onclick="startVideo(false)">▶️ مشاهدة القصة (معاينة)</button>
+                <button class="btn-export" id="exportBtn" onclick="startVideo(true)">🎁 حفظ الفيديو للنشر على يوتيوب</button>
             </div>
         </div>
 
         <div class="preview-box">
             <canvas id="videoCanvas" width="720" height="1280"></canvas>
-            <div class="status" id="statusText">جاهز للتوليد</div>
+            <div class="status" id="statusText">جاهز لصنع قصة ممتعة! ✨</div>
         </div>
     </div>
 
@@ -169,13 +188,33 @@
         const previewBtn = document.getElementById('previewBtn');
         const exportBtn = document.getElementById('exportBtn');
 
+        const presets = {
+            rabbit: "كان يا مكان، أرنب صغير يحب أكل الجزر الطازج! 🐰🥕\nفي كل صباح، يخرج الأرنب ليلعب مع الفراشات الملونة. 🦋🌸\nتعلم الأرنب أن مساعدة الأصدقاء تجعل الجميع سعداء! 🌟❤️\nهل تحبون مساعدة أصدقائكم يا أبطال؟ 👏😊",
+            colors: "مرحباً يا أصدقاء! هيا نتعلم ألوان الفواكه اللذيذة! 🍎🍌\nالتفاحة لونها أحمر ومفيدة جداً لصحتنا! 🍎❤️\nالموز لونه أصفر ويعطينا طاقة للعب والنشاط! 🍌⚡\nما هي فاكهتكم المفضلة يا حلوين؟ 🍓🍇",
+            space: "هيا نركب الصاروخ وننطلق في رحلة إلى الفضاء! 🚀✨\nانظروا! هذا هو القمر المضيء يبتسم لنا في الليل! 🌕😊\nوهذه النجوم اللامعة تزين السماء الجميلة! ⭐💫\nإلى اللقاء في مغامرة فضائية جديدة! 👋🛸"
+        };
+
+        function loadPreset() {
+            const val = document.getElementById('presetSelect').value;
+            document.getElementById('scriptInput').value = presets[val];
+        }
+
+        const themes = {
+            sky: { top: '#38bdf8', bottom: '#bae6fd', emojis: ['☁️', '☀️', '🎈', '🦋', '🌈'], cardBg: 'rgba(255, 255, 255, 0.92)', textCol: '#0369a1', borderCol: '#facc15' },
+            forest: { top: '#4ade80', bottom: '#fef08a', emojis: ['🌳', '🌻', '🐰', '🐝', '🍓'], cardBg: 'rgba(255, 255, 255, 0.92)', textCol: '#15803d', borderCol: '#fb923c' },
+            space: { top: '#1e1b4b', bottom: '#4c1d95', emojis: ['⭐', '🚀', '🌕', '🪐', '✨'], cardBg: 'rgba(30, 27, 75, 0.88)', textCol: '#fde047', borderCol: '#38bdf8' },
+            ocean: { top: '#0284c7', bottom: '#2dd4bf', emojis: ['🐠', '🐙', '🫧', '🐢', '🐳'], cardBg: 'rgba(255, 255, 255, 0.92)', textCol: '#0f766e', borderCol: '#f472b6' }
+        };
+
         function drawInitialScreen() {
-            ctx.fillStyle = '#0f172a';
+            ctx.fillStyle = '#38bdf8';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = 'bold 36px Tahoma';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 42px Tahoma';
             ctx.textAlign = 'center';
-            ctx.fillText('معاينة الفيديو (9:16)', canvas.width / 2, canvas.height / 2);
+            ctx.fillText('🎨 شاشة عرض القصة', canvas.width / 2, canvas.height / 2 - 20);
+            ctx.font = '32px Tahoma';
+            ctx.fillText('اضغط مشاهدة القصة للبدء!', canvas.width / 2, canvas.height / 2 + 40);
         }
         drawInitialScreen();
 
@@ -205,9 +244,11 @@
         function speakText(text) {
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
+                const cleanText = text.replace(/[^\u0600-\u06FFa-zA-Z0-9\s؟!،.]/g, '');
+                const utterance = new SpeechSynthesisUtterance(cleanText);
                 utterance.lang = 'ar-SA';
-                utterance.rate = 1.05;
+                utterance.pitch = 1.25;
+                utterance.rate = 0.95;
                 window.speechSynthesis.speak(utterance);
             }
         }
@@ -215,13 +256,13 @@
         async function startVideo(isExporting) {
             const rawText = document.getElementById('scriptInput').value.trim();
             if (!rawText) {
-                alert('يرجى إدخال نص أولاً!');
+                alert('يرجى كتابة قصة أولاً!');
                 return;
             }
 
             const scenes = rawText.split('\n').map(s => s.trim()).filter(s => s.length > 0);
-            const bgColor = document.getElementById('bgColor').value;
-            const accentColor = document.getElementById('accentColor').value;
+            const themeKey = document.getElementById('themeSelect').value;
+            const theme = themes[themeKey];
             const sceneDuration = parseFloat(document.getElementById('durationSelect').value) * 1000;
             const useVoice = document.getElementById('voiceSelect').value === 'yes';
 
@@ -232,7 +273,7 @@
             let recordedChunks = [];
 
             if (isExporting) {
-                statusText.innerText = 'جاري تسجيل وتوليد الفيديو... يرجى الانتظار';
+                statusText.innerText = '🎬 جاري تجهيز فيديو الأطفال... انتظر قليلاً';
                 const stream = canvas.captureStream(30);
                 mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
                 mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
@@ -241,32 +282,32 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'youtube-short-' + Date.now() + '.webm';
+                    a.download = 'kids-story-short-' + Date.now() + '.webm';
                     a.click();
-                    statusText.innerText = '✅ تم تحميل الفيديو بنجاح!';
+                    statusText.innerText = '🎉 تم حفظ فيديو القصة بنجاح!';
                     previewBtn.disabled = false;
                     exportBtn.disabled = false;
                 };
                 mediaRecorder.start();
             } else {
-                statusText.innerText = 'جاري تشغيل المعاينة...';
+                statusText.innerText = '▶️ جاري عرض القصة...';
             }
 
             for (let i = 0; i < scenes.length; i++) {
                 if (useVoice) speakText(scenes[i]);
-                await renderScene(scenes[i], i + 1, scenes.length, bgColor, accentColor, sceneDuration);
+                await renderScene(scenes[i], i + 1, scenes.length, theme, sceneDuration);
             }
 
             if (isExporting && mediaRecorder.state !== 'inactive') {
                 mediaRecorder.stop();
             } else {
-                statusText.innerText = 'انتهت المعاينة';
+                statusText.innerText = '✨ انتهت القصة!';
                 previewBtn.disabled = false;
                 exportBtn.disabled = false;
             }
         }
 
-        function renderScene(text, sceneNum, totalScenes, bgColor, accentColor, duration) {
+        function renderScene(text, sceneNum, totalScenes, theme, duration) {
             return new Promise(resolve => {
                 const startTime = performance.now();
 
@@ -274,40 +315,48 @@
                     const elapsed = currentTime - startTime;
                     const progress = Math.min(elapsed / duration, 1);
 
-                    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-                    gradient.addColorStop(0, bgColor);
-                    gradient.addColorStop(1, '#090d16');
+                    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                    gradient.addColorStop(0, theme.top);
+                    gradient.addColorStop(1, theme.bottom);
                     ctx.fillStyle = gradient;
                     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                    ctx.beginPath();
-                    ctx.arc(canvas.width / 2, canvas.height / 2, 250 + Math.sin(progress * Math.PI) * 40, 0, Math.PI * 2);
-                    ctx.fillStyle = accentColor + '22';
+                    ctx.font = '85px Tahoma';
+                    ctx.textAlign = 'center';
+                    const floatY = Math.sin(progress * Math.PI * 2) * 25;
+                    ctx.fillText(theme.emojis[0], 140, 220 + floatY);
+                    ctx.fillText(theme.emojis[1], 580, 260 - floatY);
+                    ctx.fillText(theme.emojis[2], 150, 1080 - floatY);
+                    ctx.fillText(theme.emojis[3], 570, 1040 + floatY);
+
+                    ctx.fillStyle = 'rgba(255,255,255,0.4)';
+                    ctx.roundRect(50, 50, canvas.width - 100, 18, 9);
+                    ctx.fill();
+                    ctx.fillStyle = theme.borderCol;
+                    const totalProgress = ((sceneNum - 1) + progress) / totalScenes;
+                    ctx.roundRect(50, 50, (canvas.width - 100) * totalProgress, 18, 9);
                     ctx.fill();
 
-                    ctx.fillStyle = 'rgba(255,255,255,0.2)';
-                    ctx.fillRect(40, 50, canvas.width - 80, 10);
-                    ctx.fillStyle = accentColor;
-                    const totalProgress = ((sceneNum - 1) + progress) / totalScenes;
-                    ctx.fillRect(40, 50, (canvas.width - 80) * totalProgress, 10);
-
-                    ctx.fillStyle = accentColor;
-                    ctx.font = 'bold 28px Tahoma';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(`#Shorts  |  ${sceneNum} / ${totalScenes}`, canvas.width / 2, 120);
-
                     ctx.save();
-                    const scale = 0.9 + (0.1 * Math.min(progress * 4, 1));
+                    const bounce = Math.sin(Math.min(progress * 3, 1) * (Math.PI / 2));
+                    const scale = 0.8 + (0.2 * bounce);
                     ctx.translate(canvas.width / 2, canvas.height / 2);
                     ctx.scale(scale, scale);
 
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
-                    ctx.roundRect(-310, -200, 620, 400, 30);
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+                    ctx.roundRect(-315, -225, 630, 470, 45);
                     ctx.fill();
 
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 52px Tahoma';
-                    wrapText(ctx, text, 0, 0, 560, 75);
+                    ctx.fillStyle = theme.cardBg;
+                    ctx.roundRect(-320, -235, 640, 470, 45);
+                    ctx.fill();
+                    ctx.lineWidth = 10;
+                    ctx.strokeStyle = theme.borderCol;
+                    ctx.stroke();
+
+                    ctx.fillStyle = theme.textCol;
+                    ctx.font = 'bold 50px Tahoma';
+                    wrapText(ctx, text, 0, 0, 560, 78);
                     ctx.restore();
 
                     if (progress < 1) {
