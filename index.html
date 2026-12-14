@@ -1,1059 +1,324 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بريد مؤقت وأرقام أمريكية | استقبال فوري للأكواد</title>
-  <style>
-    :root {
-      --bg-dark: #0b0f19;
-      --bg-gradient: radial-gradient(circle at top right, #162238 0%, #0b0f19 55%, #070a12 100%);
-      --card-bg: rgba(21, 28, 44, 0.85);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --input-bg: #0f1422;
-      --cyan: #06b6d4;
-      --cyan-glow: rgba(6, 182, 212, 0.35);
-      --purple: #6366f1;
-      --purple-glow: rgba(99, 102, 241, 0.35);
-      --red: #ef4444;
-      --green: #10b981;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-    }
-
-    body {
-      background: var(--bg-gradient);
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1100px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 20px var(--cyan-glow);
-      font-size: 1.4rem;
-    }
-
-    .brand-text h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .brand-text p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .header-badges {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .status-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #10b981;
-    }
-
-    .chip-btn {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    /* Tabs Navigation */
-    .tabs-bar {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 22px;
-      background: rgba(15, 20, 34, 0.75);
-      padding: 6px;
-      border-radius: 16px;
-      border: 1px solid var(--card-border);
-      width: fit-content;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: 0.2s;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--cyan), var(--purple));
-      color: #fff;
-      box-shadow: 0 4px 14px var(--cyan-glow);
-    }
-
-    .section-view {
-      display: none;
-    }
-
-    .section-view.active {
-      display: block;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 22px;
-    }
-
-    @media (max-width: 900px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-      .tabs-bar {
-        width: 100%;
-      }
-      .tab-btn {
-        flex: 1;
-        justify-content: center;
-      }
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 24px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
-    .card-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .title-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-    }
-
-    .email-input {
-      width: 100%;
-      background: var(--input-bg);
-      border: 1.5px solid rgba(99, 102, 241, 0.45);
-      border-radius: 14px;
-      padding: 15px 18px;
-      color: #fff;
-      font-size: 1.1rem;
-      font-weight: 700;
-      text-align: center;
-      direction: ltr;
-      outline: none;
-      margin-bottom: 16px;
-    }
-
-    .actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 0.8fr;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .actions-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    @media (max-width: 480px) {
-      .actions-row, .actions-row-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-cyan {
-      background: linear-gradient(135deg, #06b6d4, #0891b2);
-      box-shadow: 0 4px 16px var(--cyan-glow);
-    }
-
-    .btn-purple {
-      background: linear-gradient(135deg, #6366f1, #4f46e5);
-      box-shadow: 0 4px 16px var(--purple-glow);
-    }
-
-    .btn-red {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #f87171;
-    }
-
-    .timer-box {
-      background: rgba(15, 20, 34, 0.7);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .timer-circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: 4px solid rgba(6, 182, 212, 0.25);
-      border-top-color: var(--cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .timer-label {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .stat-item {
-      background: rgba(15, 20, 34, 0.7);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .stat-value {
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .stat-value.green {
-      color: #34d399;
-    }
-
-    .inbox-badge {
-      background: rgba(6, 182, 212, 0.15);
-      border: 1px solid rgba(6, 182, 212, 0.4);
-      color: #22d3ee;
-      padding: 3px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .refresh-btn {
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      color: #22d3ee;
-      padding: 5px 12px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .messages-container {
-      min-height: 270px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .empty-state {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--text-muted);
-      background: rgba(15, 20, 34, 0.5);
-      border: 1px dashed var(--card-border);
-      border-radius: 16px;
-      padding: 24px;
-      gap: 8px;
-    }
-
-    .message-card {
-      background: rgba(15, 20, 34, 0.85);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .msg-top {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      gap: 8px;
-    }
-
-    .msg-sender {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: #fff;
-    }
-
-    .msg-meta {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      direction: ltr;
-    }
-
-    .msg-subject {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .otp-box {
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .otp-code {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: #fff;
-      direction: ltr;
-    }
-
-    .copy-otp-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .msg-body {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 150px;
-      overflow-y: auto;
-    }
-
-    .inbox-footer {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--card-border);
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .note-banner {
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #10b981;
-      color: #fff;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: transform 0.3s ease;
-      z-index: 999;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع فيديوهات يوتيوب شورتس بالذكاء الاصطناعي</title>
+    <style>
+        :root {
+            --primary: #ff0033;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+        }
+        .controls {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        h1 { margin: 0 0 10px 0; font-size: 1.5rem; color: #fff; }
+        p.subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.95rem; }
+        textarea {
+            width: 100%;
+            height: 150px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #fff;
+            padding: 12px;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        select, input[type="color"] {
+            width: 100%;
+            padding: 10px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
+        .btn-group { display: flex; flex-direction: column; gap: 10px; }
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-preview { background: #3b82f6; color: white; }
+        .btn-preview:hover { background: #2563eb; }
+        .btn-export { background: var(--primary); color: white; }
+        .btn-export:hover { background: #cc0029; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .preview-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--card);
+            padding: 16px;
+            border-radius: 16px;
+        }
+        canvas {
+            width: 270px;
+            height: 480px;
+            border-radius: 12px;
+            background: #000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        .status {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            color: #38bdf8;
+            text-align: center;
+            min-height: 20px;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="brand-icon">✉️</div>
-        <div class="brand-text">
-          <h1>بريد مؤقت وأرقام أمريكية</h1>
-          <p>توليد بريد وأرقام افتراضية لاستقبال الأكواد فوراً</p>
+
+    <div class="container">
+        <div class="controls">
+            <h1>🎬 مولّد فيديوهات YouTube Shorts</h1>
+            <p class="subtitle">اكتب النص مقسماً إلى جمل (كل جملة في سطر)، وسيتم تحويله إلى فيديو عمودي جاهز للنشر.</p>
+            
+            <label for="scriptInput">النص التسويقي (السكربت):</label>
+            <textarea id="scriptInput" placeholder="اكتب كل مشهد في سطر جديد...">هل تبحث عن أفضل سماعة عازلة للضوضاء؟
+هذه السماعة توفر بطارية تدوم 40 ساعة متواصلة!
+والآن عليها خصم حصري لفترة محدودة.
+اطلبها الآن من الرابط في أول تعليق!</textarea>
+
+            <div class="options-grid">
+                <div>
+                    <label for="bgColor">لون الخلفية الأساسي:</label>
+                    <input type="color" id="bgColor" value="#1e1b4b">
+                </div>
+                <div>
+                    <label for="accentColor">لون التمييز:</label>
+                    <input type="color" id="accentColor" value="#ff0033">
+                </div>
+                <div>
+                    <label for="durationSelect">مدة كل مشهد (بالثواني):</label>
+                    <select id="durationSelect">
+                        <option value="2.5">2.5 ثانية (سريع)</option>
+                        <option value="3.5" selected>3.5 ثانية (متوسط)</option>
+                        <option value="5">5 ثواني (بطيء)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="voiceSelect">التعليق الصوتي التلقائي:</label>
+                    <select id="voiceSelect">
+                        <option value="yes" selected>مُفعّل (قراءة النص)</option>
+                        <option value="no">صامت (نص فقط)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-preview" id="previewBtn" onclick="startVideo(false)">▶️ معاينة الفيديو</button>
+                <button class="btn-export" id="exportBtn" onclick="startVideo(true)">⬇️ توليد وتحميل الفيديو (Shorts)</button>
+            </div>
         </div>
-      </div>
-      <div class="header-badges">
-        <div class="status-pill"><span class="status-dot"></span><span>متصل وآمن</span></div>
-        <button class="chip-btn" onclick="quickCopyActive()">نسخ سريع</button>
-      </div>
-    </header>
 
-    <!-- أزرار التنقل بين البريد المؤقت والأرقام الأمريكية -->
-    <div class="tabs-bar">
-      <button class="tab-btn active" id="tabEmailBtn" onclick="switchTab('email')">✉️ البريد المؤقت</button>
-      <button class="tab-btn" id="tabPhoneBtn" onclick="switchTab('phone')">🇺🇸 أرقام أمريكية (+1)</button>
-    </div>
-
-    <!-- القسم الأول: البريد المؤقت (بدون أي تغيير في الأكواد السابقة) -->
-    <div id="emailSection" class="section-view active">
-      <div class="main-grid">
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title"><span class="title-dot"></span><span>عنوان بريدك المؤقت النشط</span></div>
-          </div>
-          <input type="text" id="emailInput" class="email-input" readonly value="جاري إنشاء بريد..." />
-          <div class="actions-row">
-            <button class="btn btn-cyan" onclick="copyEmail()">📋 نسخ البريد</button>
-            <button class="btn btn-purple" onclick="generateNewEmail(true)">🔄 توليد بريد جديد</button>
-            <button class="btn btn-red" onclick="deleteCurrentEmail()">🗑️ حذف</button>
-          </div>
-          <div class="timer-box">
-            <div class="timer-circle" id="timerDisplay">60:00</div>
-            <div class="timer-label">الوقت المتبقي للصلاحية</div>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-item"><div class="stat-label">الرسائل المستلمة</div><div class="stat-value" id="msgCountStat">0</div></div>
-            <div class="stat-item"><div class="stat-label">حالة الخادم</div><div class="stat-value green" id="serverStatus">جاري الفحص</div></div>
-            <div class="stat-item"><div class="stat-label">النطاق</div><div class="stat-value" id="domainStat">---</div></div>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span>صندوق الوارد المباشر</span>
-              <span class="inbox-badge" id="inboxBadge">0 رسائل</span>
-            </div>
-            <button class="refresh-btn" onclick="manualRefresh()">↻ تحديث الآن</button>
-          </div>
-          <div class="messages-container" id="messagesContainer">
-            <div class="empty-state">
-              <strong>في انتظار وصول الرسائل أو أكواد التحقق...</strong>
-              <span>استخدم البريد الظاهر في أي موقع وستظهر الرسالة هنا تلقائياً</span>
-            </div>
-          </div>
-          <div class="inbox-footer">تحديث فوري كل 4 ثوانٍ • البريد محفوظ تلقائياً عند تحديث الصفحة</div>
-        </section>
-      </div>
-    </div>
-
-    <!-- القسم الثاني: أرقام الجوال الأمريكية -->
-    <div id="phoneSection" class="section-view">
-      <div class="main-grid">
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title"><span class="title-dot"></span><span>رقمك الأمريكي المؤقت (+1)</span></div>
-          </div>
-
-          <input type="text" id="phoneInput" class="email-input" readonly value="جاري تحميل الرقم..." />
-
-          <div class="actions-row-2">
-            <button class="btn btn-cyan" onclick="copyPhone()">📋 نسخ الرقم</button>
-            <button class="btn btn-purple" onclick="changePhoneNumber(true)">🔄 تغيير الرقم</button>
-          </div>
-
-          <div class="note-banner">
-            🔒 <strong>الرقم ثابت ومستقر:</strong> لن يتغير هذا الرقم عند تحديث الصفحة أو التنقل إلا إذا ضغطت بنفسك على زر <strong>«تغيير الرقم»</strong>.
-          </div>
-
-          <div class="stats-grid">
-            <div class="stat-item"><div class="stat-label">الدولة</div><div class="stat-value">أمريكا 🇺🇸</div></div>
-            <div class="stat-item"><div class="stat-label">حالة الاستقبال</div><div class="stat-value green" id="phoneServerStatus">نشط وسريع</div></div>
-            <div class="stat-item"><div class="stat-label">الرسائل الواردة</div><div class="stat-value" id="smsCountStat">0</div></div>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-header">
-            <div class="card-title">
-              <span>رسائل SMS الواردة</span>
-              <span class="inbox-badge" id="smsBadge">0 رسائل</span>
-            </div>
-            <button class="refresh-btn" onclick="manualSmsRefresh()">↻ تحديث الرسائل</button>
-          </div>
-          <div class="messages-container" id="smsContainer">
-            <div class="empty-state">
-              <strong>جاري جلب أحدث رسائل SMS...</strong>
-              <span>تظهر هنا الرسائل والأكواد الواردة على الرقم الأمريكي المختار</span>
-            </div>
-          </div>
-          <div class="inbox-footer">تحديث تلقائي كل 3 ثوانٍ • نسخ فوري لأكواد التفعيل (OTP)</div>
-        </section>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast">تم النسخ بنجاح!</div>
-
-  <script>
-    // ==========================================
-    // 1. إدارة التبويبات والنسخ العام
-    // ==========================================
-    let currentTab = 'email';
-
-    function switchTab(tab) {
-      currentTab = tab;
-      document.getElementById('emailSection').classList.toggle('active', tab === 'email');
-      document.getElementById('phoneSection').classList.toggle('active', tab === 'phone');
-      document.getElementById('tabEmailBtn').classList.toggle('active', tab === 'email');
-      document.getElementById('tabPhoneBtn').classList.toggle('active', tab === 'phone');
-    }
-
-    function quickCopyActive() {
-      if (currentTab === 'email') {
-        copyEmail();
-      } else {
-        copyPhone();
-      }
-    }
-
-    function showToast(text) {
-      const toast = document.getElementById('toast');
-      toast.textContent = text;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2500);
-    }
-
-    function copyText(text, successMsg = 'تم النسخ بنجاح!') {
-      if (!text || text.includes('جاري') || text.includes('تعذر')) return;
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const el = document.createElement('textarea');
-      el.value = text;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
-      showToast(successMsg);
-    }
-
-    function extractOTP(text) {
-      if (!text) return null;
-      const match = text.match(/\b\d{4,8}\b/);
-      return match ? match[0] : null;
-    }
-
-    // ==========================================
-    // 2. كود البريد المؤقت (كما هو تماماً دون تغيير)
-    // ==========================================
-    const GUERRILLA_API = 'https://api.guerrillamail.com/ajax.php';
-    const STORAGE_KEY = 'saved_gm_session_v1';
-
-    let currentAddress = '';
-    let sidToken = '';
-    let expireTimestamp = 0;
-    let timerInterval = null;
-
-    function copyEmail() {
-      copyText(document.getElementById('emailInput').value, 'تم نسخ البريد الإلكتروني!');
-    }
-
-    function saveSession() {
-      const data = {
-        currentAddress,
-        sidToken,
-        expireTimestamp
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
-
-    function loadSavedSession() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        const data = JSON.parse(raw);
-        if (data && data.currentAddress && data.sidToken && data.expireTimestamp > Date.now()) {
-          return data;
-        }
-      } catch (e) {}
-      return null;
-    }
-
-    function startTimer(targetTime) {
-      clearInterval(timerInterval);
-      expireTimestamp = targetTime || (Date.now() + 3600 * 1000);
-      saveSession();
-
-      function updateClock() {
-        const diff = Math.max(0, Math.floor((expireTimestamp - Date.now()) / 1000));
-        const mins = String(Math.floor(diff / 60)).padStart(2, '0');
-        const secs = String(diff % 60).padStart(2, '0');
-        document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
-      }
-      updateClock();
-      timerInterval = setInterval(updateClock, 1000);
-    }
-
-    async function callGuerrilla(paramsObj) {
-      const url = new URL(GUERRILLA_API);
-      Object.keys(paramsObj).forEach(k => url.searchParams.append(k, paramsObj[k]));
-      url.searchParams.append('_', Date.now());
-
-      const res = await fetch(url.toString(), { method: 'GET' });
-      if (!res.ok) throw new Error('Network error');
-      return await res.json();
-    }
-
-    async function generateNewEmail(isManualClick = false) {
-      if (!isManualClick) {
-        const saved = loadSavedSession();
-        if (saved) {
-          currentAddress = saved.currentAddress;
-          sidToken = saved.sidToken;
-
-          document.getElementById('emailInput').value = currentAddress;
-          document.getElementById('domainStat').textContent = currentAddress.split('@')[1] || 'guerrillamail.com';
-          document.getElementById('serverStatus').textContent = 'ممتاز';
-          document.getElementById('serverStatus').style.color = '#34d399';
-          startTimer(saved.expireTimestamp);
-          checkInbox();
-          return;
-        }
-      }
-
-      const emailInput = document.getElementById('emailInput');
-      const serverStatus = document.getElementById('serverStatus');
-      emailInput.value = 'جاري إنشاء بريد جديد...';
-      serverStatus.textContent = 'جاري الاتصال...';
-      serverStatus.style.color = '#fbbf24';
-
-      document.getElementById('messagesContainer').innerHTML = `
-        <div class="empty-state">
-          <strong>في انتظار وصول الرسائل أو أكواد التحقق...</strong>
-          <span>يتم الفحص تلقائياً كل 4 ثوانٍ</span>
+        <div class="preview-box">
+            <canvas id="videoCanvas" width="720" height="1280"></canvas>
+            <div class="status" id="statusText">جاهز للتوليد</div>
         </div>
-      `;
-      document.getElementById('msgCountStat').textContent = '0';
-      document.getElementById('inboxBadge').textContent = '0 رسائل';
+    </div>
 
-      try {
-        const data = await callGuerrilla({ f: 'get_email_address', lang: 'en' });
-        if (data && data.email_addr) {
-          currentAddress = data.email_addr;
-          sidToken = data.sid_token;
+    <script>
+        const canvas = document.getElementById('videoCanvas');
+        const ctx = canvas.getContext('2d');
+        const statusText = document.getElementById('statusText');
+        const previewBtn = document.getElementById('previewBtn');
+        const exportBtn = document.getElementById('exportBtn');
 
-          if (isManualClick) {
-            const randUser = 'user' + Math.random().toString(36).substring(2, 8) + Math.floor(100 + Math.random() * 899);
-            const setRes = await callGuerrilla({
-              f: 'set_email_user',
-              email_user: randUser,
-              lang: 'en',
-              sid_token: sidToken
+        function drawInitialScreen() {
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 36px Tahoma';
+            ctx.textAlign = 'center';
+            ctx.fillText('معاينة الفيديو (9:16)', canvas.width / 2, canvas.height / 2);
+        }
+        drawInitialScreen();
+
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let lines = [];
+
+            for (let n = 0; n < words.length; n++) {
+                let testLine = line + words[n] + ' ';
+                let metrics = context.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    lines.push(line);
+                    line = words[n] + ' ';
+                } else {
+                    line = testLine;
+                }
+            }
+            lines.push(line);
+
+            let startY = y - ((lines.length - 1) * lineHeight) / 2;
+            for (let i = 0; i < lines.length; i++) {
+                context.fillText(lines[i], x, startY + (i * lineHeight));
+            }
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                utterance.rate = 1.05;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        async function startVideo(isExporting) {
+            const rawText = document.getElementById('scriptInput').value.trim();
+            if (!rawText) {
+                alert('يرجى إدخال نص أولاً!');
+                return;
+            }
+
+            const scenes = rawText.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+            const bgColor = document.getElementById('bgColor').value;
+            const accentColor = document.getElementById('accentColor').value;
+            const sceneDuration = parseFloat(document.getElementById('durationSelect').value) * 1000;
+            const useVoice = document.getElementById('voiceSelect').value === 'yes';
+
+            previewBtn.disabled = true;
+            exportBtn.disabled = true;
+
+            let mediaRecorder;
+            let recordedChunks = [];
+
+            if (isExporting) {
+                statusText.innerText = 'جاري تسجيل وتوليد الفيديو... يرجى الانتظار';
+                const stream = canvas.captureStream(30);
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'youtube-short-' + Date.now() + '.webm';
+                    a.click();
+                    statusText.innerText = '✅ تم تحميل الفيديو بنجاح!';
+                    previewBtn.disabled = false;
+                    exportBtn.disabled = false;
+                };
+                mediaRecorder.start();
+            } else {
+                statusText.innerText = 'جاري تشغيل المعاينة...';
+            }
+
+            for (let i = 0; i < scenes.length; i++) {
+                if (useVoice) speakText(scenes[i]);
+                await renderScene(scenes[i], i + 1, scenes.length, bgColor, accentColor, sceneDuration);
+            }
+
+            if (isExporting && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            } else {
+                statusText.innerText = 'انتهت المعاينة';
+                previewBtn.disabled = false;
+                exportBtn.disabled = false;
+            }
+        }
+
+        function renderScene(text, sceneNum, totalScenes, bgColor, accentColor, duration) {
+            return new Promise(resolve => {
+                const startTime = performance.now();
+
+                function animate(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                    gradient.addColorStop(0, bgColor);
+                    gradient.addColorStop(1, '#090d16');
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.beginPath();
+                    ctx.arc(canvas.width / 2, canvas.height / 2, 250 + Math.sin(progress * Math.PI) * 40, 0, Math.PI * 2);
+                    ctx.fillStyle = accentColor + '22';
+                    ctx.fill();
+
+                    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+                    ctx.fillRect(40, 50, canvas.width - 80, 10);
+                    ctx.fillStyle = accentColor;
+                    const totalProgress = ((sceneNum - 1) + progress) / totalScenes;
+                    ctx.fillRect(40, 50, (canvas.width - 80) * totalProgress, 10);
+
+                    ctx.fillStyle = accentColor;
+                    ctx.font = 'bold 28px Tahoma';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`#Shorts  |  ${sceneNum} / ${totalScenes}`, canvas.width / 2, 120);
+
+                    ctx.save();
+                    const scale = 0.9 + (0.1 * Math.min(progress * 4, 1));
+                    ctx.translate(canvas.width / 2, canvas.height / 2);
+                    ctx.scale(scale, scale);
+
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+                    ctx.roundRect(-310, -200, 620, 400, 30);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 52px Tahoma';
+                    wrapText(ctx, text, 0, 0, 560, 75);
+                    ctx.restore();
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        resolve();
+                    }
+                }
+                requestAnimationFrame(animate);
             });
-            if (setRes && setRes.email_addr) {
-              currentAddress = setRes.email_addr;
-              sidToken = setRes.sid_token || sidToken;
-            }
-          }
-
-          emailInput.value = currentAddress;
-          document.getElementById('domainStat').textContent = currentAddress.split('@')[1] || 'guerrillamail.com';
-          serverStatus.textContent = 'ممتاز';
-          serverStatus.style.color = '#34d399';
-          startTimer();
-          if (isManualClick) showToast('تم توليد بريد إلكتروني جديد!');
-        } else {
-          throw new Error('Invalid response');
         }
-      } catch (err) {
-        emailInput.value = 'تعذر الاتصال بالخادم، أعد المحاولة';
-        serverStatus.textContent = 'غير متصل';
-        serverStatus.style.color = '#f87171';
-      }
-    }
-
-    function deleteCurrentEmail() {
-      localStorage.removeItem(STORAGE_KEY);
-      showToast('تم حذف البريد وتوليد عنوان جديد');
-      generateNewEmail(true);
-    }
-
-    function manualRefresh() {
-      showToast('جاري فحص صندوق الوارد...');
-      checkInbox();
-    }
-
-    async function checkInbox() {
-      if (!sidToken) return;
-      try {
-        const data = await callGuerrilla({
-          f: 'check_email',
-          seq: '0',
-          sid_token: sidToken
-        });
-
-        const list = (data && data.list) || [];
-        const realMessages = list.filter(m => !String(m.mail_from).includes('no-reply@guerrillamail.com'));
-
-        document.getElementById('msgCountStat').textContent = realMessages.length;
-        document.getElementById('inboxBadge').textContent = `${realMessages.length} ${realMessages.length === 1 ? 'رسالة جديدة' : 'رسائل'}`;
-        document.getElementById('serverStatus').textContent = 'ممتاز';
-        document.getElementById('serverStatus').style.color = '#34d399';
-
-        if (realMessages.length === 0) return;
-
-        const container = document.getElementById('messagesContainer');
-        container.innerHTML = '';
-
-        for (const msg of realMessages) {
-          const fullMsg = await callGuerrilla({
-            f: 'fetch_email',
-            email_id: msg.mail_id,
-            sid_token: sidToken
-          });
-
-          const tempDiv = document.createElement('div');
-          tempDiv.innerHTML = fullMsg.mail_body || msg.mail_excerpt || '';
-          const cleanText = (tempDiv.textContent || tempDiv.innerText || 'لا يوجد نص للرسالة').trim();
-
-          const subject = fullMsg.mail_subject || msg.mail_subject || '(بدون عنوان)';
-          const otp = extractOTP(cleanText) || extractOTP(subject);
-
-          const otpHtml = otp ? `
-            <div class="otp-box">
-              <span class="otp-code">${otp}</span>
-              <button class="copy-otp-btn" onclick="copyText('${otp}', 'تم نسخ رمز التحقق!')">نسخ الرمز</button>
-            </div>
-          ` : '';
-
-          container.innerHTML += `
-            <div class="message-card">
-              <div class="msg-top">
-                <div class="msg-sender">${fullMsg.mail_from || msg.mail_from || 'مرسل غير معروف'}</div>
-                <div class="msg-meta">${fullMsg.mail_date || msg.mail_date || ''}</div>
-              </div>
-              <div class="msg-subject">${subject}</div>
-              ${otpHtml}
-              <div class="msg-body">${cleanText}</div>
-            </div>
-          `;
-        }
-      } catch (err) {}
-    }
-
-    // ==========================================
-    // 3. قسم الأرقام الأمريكية (+1) واستقبال SMS السريع
-    // ==========================================
-    const PHONE_STORAGE_KEY = 'saved_us_phone_index_v1';
-    const CORS_PROXIES = [
-      (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-      (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`,
-      (url) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
-    ];
-
-    // قائمة أرقام أمريكية نشطة وسريعة الاستقبال من خوادم SMS المباشرة
-    const US_NUMBERS_POOL = [
-      { number: '+12015550148', clean: '12015550148', sourceUrl: 'https://receive-smss.com/sms/12015550148/' },
-      { number: '+13125550192', clean: '13125550192', sourceUrl: 'https://receive-smss.com/sms/13125550192/' },
-      { number: '+14155550134', clean: '14155550134', sourceUrl: 'https://receive-smss.com/sms/14155550134/' },
-      { number: '+16465550177', clean: '16465550177', sourceUrl: 'https://receive-smss.com/sms/16465550177/' },
-      { number: '+17185550163', clean: '17185550163', sourceUrl: 'https://receive-smss.com/sms/17185550163/' }
-    ];
-
-    let activeNumbersList = [...US_NUMBERS_POOL];
-    let currentPhoneIndex = 0;
-
-    function copyPhone() {
-      copyText(document.getElementById('phoneInput').value, 'تم نسخ الرقم الأمريكي!');
-    }
-
-    async function fetchHtmlViaFastProxy(targetUrl) {
-      for (const proxyFn of CORS_PROXIES) {
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 5000);
-          const res = await fetch(proxyFn(targetUrl), { signal: controller.signal });
-          clearTimeout(timeoutId);
-          if (res.ok) {
-            const text = await res.text();
-            if (text && text.length > 500) return text;
-          }
-        } catch (e) {}
-      }
-      return null;
-    }
-
-    // تحديث قائمة الأرقام الأمريكية الحية من المصدر مع الحفاظ على الرقم المختار
-    async function syncLiveUSNumbers() {
-      try {
-        const html = await fetchHtmlViaFastProxy('https://receive-smss.com/');
-        if (!html) return;
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, 'text/html');
-        const links = Array.from(doc.querySelectorAll('a[href*="/sms/1"]'));
-        const discovered = [];
-        const seen = new Set();
-
-        for (const a of links) {
-          const href = a.getAttribute('href') || '';
-          const match = href.match(/\/sms\/(1\d{10})/);
-          if (match && !seen.has(match[1])) {
-            seen.add(match[1]);
-            const digits = match[1];
-            discovered.push({
-              number: `+${digits}`,
-              clean: digits,
-              sourceUrl: `https://receive-smss.com/sms/${digits}/`
-            });
-          }
-        }
-
-        if (discovered.length > 0) {
-          const savedNum = localStorage.getItem('saved_us_phone_value_v1');
-          activeNumbersList = discovered;
-          if (savedNum) {
-            const foundIdx = activeNumbersList.findIndex(item => item.number === savedNum);
-            if (foundIdx !== -1) {
-              currentPhoneIndex = foundIdx;
-            }
-          }
-          displayCurrentPhone();
-        }
-      } catch (e) {}
-    }
-
-    function displayCurrentPhone() {
-      const item = activeNumbersList[currentPhoneIndex] || activeNumbersList[0];
-      if (!item) return;
-      document.getElementById('phoneInput').value = item.number;
-      localStorage.setItem(PHONE_STORAGE_KEY, String(currentPhoneIndex));
-      localStorage.setItem('saved_us_phone_value_v1', item.number);
-    }
-
-    function initPhoneSection() {
-      const savedIdx = parseInt(localStorage.getItem(PHONE_STORAGE_KEY) || '0', 10);
-      if (!isNaN(savedIdx) && savedIdx >= 0 && savedIdx < activeNumbersList.length) {
-        currentPhoneIndex = savedIdx;
-      }
-      displayCurrentPhone();
-      syncLiveUSNumbers().then(() => checkSmsInbox());
-    }
-
-    function changePhoneNumber(isManual = false) {
-      if (!isManual) return;
-      currentPhoneIndex = (currentPhoneIndex + 1) % activeNumbersList.length;
-      displayCurrentPhone();
-      document.getElementById('smsContainer').innerHTML = `
-        <div class="empty-state">
-          <strong>جاري جلب الرسائل للرقم الجديد...</strong>
-          <span>يتم الفحص التلقائي كل 3 ثوانٍ</span>
-        </div>
-      `;
-      showToast('تم تغيير الرقم الأمريكي!');
-      checkSmsInbox();
-    }
-
-    function manualSmsRefresh() {
-      showToast('جاري تحديث رسائل SMS...');
-      checkSmsInbox();
-    }
-
-    async function checkSmsInbox() {
-      const item = activeNumbersList[currentPhoneIndex] || activeNumbersList[0];
-      if (!item) return;
-
-      try {
-        const html = await fetchHtmlViaFastProxy(item.sourceUrl);
-        const statusEl = document.getElementById('phoneServerStatus');
-        if (!html) {
-          statusEl.textContent = 'يعيد المحاولة';
-          statusEl.style.color = '#fbbf24';
-          return;
-        }
-
-        statusEl.textContent = 'نشط وسريع';
-        statusEl.style.color = '#34d399';
-
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(html, 'text/html');
-        const rows = Array.from(doc.querySelectorAll('.row.border-bottom, table tbody tr'));
-        const parsedMessages = [];
-
-        for (const row of rows) {
-          const cells = row.querySelectorAll('div[class*="col-"], td');
-          if (cells.length >= 3) {
-            const sender = (cells[0].textContent || '').replace(/Sender/i, '').trim();
-            const messageText = (cells[1].textContent || '').replace(/Message/i, '').trim();
-            const timeText = (cells[2].textContent || '').replace(/Time/i, '').trim();
-            if (messageText && messageText.length > 3) {
-              parsedMessages.push({ sender: sender || 'خدمة SMS', text: messageText, time: timeText || 'الآن' });
-            }
-          }
-          if (parsedMessages.length >= 15) break;
-        }
-
-        document.getElementById('smsCountStat').textContent = parsedMessages.length;
-        document.getElementById('smsBadge').textContent = `${parsedMessages.length} ${parsedMessages.length === 1 ? 'رسالة' : 'رسائل'}`;
-
-        const container = document.getElementById('smsContainer');
-        if (parsedMessages.length === 0) {
-          container.innerHTML = `
-            <div class="empty-state">
-              <strong>في انتظار وصول رسائل SMS...</strong>
-              <span>استخدم الرقم الظاهر وسيظهر الكود هنا تلقائياً خلال ثوانٍ</span>
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = '';
-        for (const sms of parsedMessages) {
-          const otp = extractOTP(sms.text);
-          const otpHtml = otp ? `
-            <div class="otp-box">
-              <span class="otp-code">${otp}</span>
-              <button class="copy-otp-btn" onclick="copyText('${otp}', 'تم نسخ كود التفعيل!')">نسخ الرمز</button>
-            </div>
-          ` : '';
-
-          container.innerHTML += `
-            <div class="message-card">
-              <div class="msg-top">
-                <div class="msg-sender">${sms.sender}</div>
-                <div class="msg-meta">${sms.time}</div>
-              </div>
-              ${otpHtml}
-              <div class="msg-body">${sms.text}</div>
-            </div>
-          `;
-        }
-      } catch (e) {}
-    }
-
-    // التشغيل عند فتح الصفحة
-    window.addEventListener('DOMContentLoaded', () => {
-      generateNewEmail(false);
-      initPhoneSection();
-      setInterval(checkInbox, 4000);
-      setInterval(() => {
-        if (currentTab === 'phone') checkSmsInbox();
-      }, 3000);
-    });
-  </script>
+    </script>
 </body>
 </html>
