@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>استوديو قصص الأطفال (أصوات عربية طبيعية مدمجة) - YouTube Shorts</title>
+    <title>استوديو الشرح البصري السريع - YouTube Shorts</title>
     <style>
         :root {
-            --primary: #ff6b6b;
-            --secondary: #38bdf8;
-            --accent: #facc15;
-            --card: #ffffff;
-            --text: #1e293b;
+            --primary: #f59e0b;
+            --secondary: #0ea5e9;
+            --bg: #090d16;
+            --card: #111827;
+            --border: #1f2937;
+            --text: #f8fafc;
         }
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body {
-            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+            background-color: var(--bg);
             color: var(--text);
             margin: 0;
             padding: 20px;
@@ -24,151 +25,107 @@
             min-height: 100vh;
         }
         .container {
-            max-width: 980px;
+            max-width: 1020px;
             width: 100%;
             display: grid;
             grid-template-columns: 1fr 350px;
             gap: 24px;
             margin-top: 10px;
         }
-        @media (max-width: 820px) {
+        @media (max-width: 850px) {
             .container { grid-template-columns: 1fr; }
         }
         .controls {
             background: var(--card);
             padding: 24px;
-            border-radius: 24px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-            border: 3px solid #bae6fd;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
         }
-        h1 { margin: 0 0 6px 0; font-size: 1.55rem; color: #0284c7; }
-        p.subtitle { color: #64748b; font-size: 0.92rem; margin-bottom: 18px; }
-        label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 0.92rem; color: #334155; }
-        
-        .ai-bar {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-        .ai-bar input {
-            flex: 1;
-            padding: 10px 14px;
-            border: 2px solid #cbd5e1;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            background: #f8fafc;
-        }
-        .btn-generate-story {
-            background: #8b5cf6;
-            color: white;
-            border: none;
-            border-radius: 12px;
-            padding: 10px 16px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 3px 0 #6d28d9;
-            white-space: nowrap;
-        }
-        .btn-generate-story:hover { background: #7c3aed; }
+        h1 { margin: 0 0 6px 0; font-size: 1.5rem; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
+        p.subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 0.9rem; color: #e2e8f0; }
 
         textarea {
             width: 100%;
-            height: 130px;
-            background: #f8fafc;
-            border: 2px solid #cbd5e1;
-            border-radius: 14px;
-            color: #1e293b;
-            padding: 12px;
+            height: 165px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: #fff;
+            padding: 14px;
             font-size: 1rem;
             resize: vertical;
             margin-bottom: 14px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
-        textarea:focus, input:focus, select:focus { outline: none; border-color: #38bdf8; background: #fff; }
-        
+        textarea:focus, select:focus, input:focus { outline: none; border-color: #38bdf8; }
+
         .options-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
         select, input[type="file"] {
             width: 100%;
             padding: 10px;
-            background: #f8fafc;
-            border: 2px solid #cbd5e1;
-            border-radius: 12px;
-            color: #1e293b;
-            font-size: 0.9rem;
-        }
-
-        .audio-studio {
-            background: #f0fdf4;
-            border: 2px solid #86efac;
-            padding: 14px;
-            border-radius: 16px;
-            margin-bottom: 16px;
-        }
-        .voice-row {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 8px;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-        .btn-test {
-            background: #10b981;
-            color: white;
-            border: none;
-            padding: 10px 14px;
+            background: #0f172a;
+            border: 1px solid #334155;
             border-radius: 10px;
-            font-weight: bold;
+            color: #fff;
             font-size: 0.9rem;
-            cursor: pointer;
-            box-shadow: 0 3px 0 #059669;
-            white-space: nowrap;
         }
-        .btn-test:hover { background: #059669; }
-        .hint { font-size: 0.82rem; color: #065f46; line-height: 1.5; }
+        .info-box {
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #bae6fd;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
 
         .btn-group { display: flex; flex-direction: column; gap: 10px; }
-        button.action-btn {
+        button {
             width: 100%;
             padding: 14px;
             border: none;
-            border-radius: 14px;
+            border-radius: 12px;
             font-size: 1.05rem;
             font-weight: bold;
             cursor: pointer;
-            transition: transform 0.15s;
+            transition: 0.2s;
         }
-        button.action-btn:active { transform: scale(0.98); }
-        .btn-preview { background: #38bdf8; color: white; box-shadow: 0 4px 0 #0284c7; }
-        .btn-export { background: #ff6b6b; color: white; box-shadow: 0 4px 0 #e11d48; }
-        button:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
-        
+        .btn-preview { background: #0ea5e9; color: white; }
+        .btn-preview:hover { background: #0284c7; }
+        .btn-export { background: linear-gradient(135deg, #f59e0b, #ea580c); color: white; }
+        .btn-export:hover { filter: brightness(1.1); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+
         .preview-box {
             display: flex;
             flex-direction: column;
             align-items: center;
             background: var(--card);
             padding: 18px;
-            border-radius: 24px;
-            border: 3px solid #fde047;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
         }
         canvas {
             width: 270px;
             height: 480px;
-            border-radius: 18px;
-            background: #38bdf8;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-radius: 14px;
+            background: #000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
         }
         .status {
             margin-top: 12px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: bold;
-            color: #0284c7;
+            color: #38bdf8;
             text-align: center;
             min-height: 22px;
         }
@@ -178,69 +135,62 @@
 
     <div class="container">
         <div class="controls">
-            <h1>🧸 استوديو قصص الأطفال (Shorts)</h1>
-            <p class="subtitle">صوت عربي سحابي طبيعي مدمج مباشرة بدون تحميل ملفات وبدون تقطيع!</p>
+            <h1>⚙️ مولّد مقاطع الشرح السريع (Shorts)</h1>
+            <p class="subtitle">اكتب نص الشرح (كل جملة في سطر)، وسيقوم التطبيق برسم المشاهد تلقائياً وتوليد الصوت ودمجهما معاً.</p>
             
-            <label for="storyTopic">✨ توليد قصة جديدة بضغطة زر:</label>
-            <div class="ai-bar">
-                <input type="text" id="storyTopic" placeholder="اكتب موضوع القصة (مثال: الأمانة، الفضاء، الأسد)...">
-                <button class="btn-generate-story" onclick="generateNewStory()">🎲 قصة جديدة مجانية</button>
-            </div>
-
-            <label for="scriptInput">نص القصة (كل سطر يمثل مشهداً):</label>
-            <textarea id="scriptInput">كان يا مكان، أرنب صغير يحب أكل الجزر الطازج! 🐰🥕
-في كل صباح، يخرج الأرنب ليلعب مع الفراشات الملونة. 🦋🌸
-تعلم الأرنب أن مساعدة الأصدقاء تجعل الجميع سعداء! 🌟❤️
-هل تحبون مساعدة أصدقائكم يا أبطال؟ 👏😊</textarea>
-
-            <!-- قسم الأصوات السحابية الطبيعية المدمجة -->
-            <div class="audio-studio">
-                <label for="neuralVoiceSelect">🎙️ اختر الصوت الطبيعي المدمج (بدون تحميل):</label>
-                <div class="voice-row">
-                    <select id="neuralVoiceSelect">
-                        <option value="ar-SA-HamedNeural" selected>🇸🇦 حامد - السعودية (شبيه يوسف / صوت دافئ وواضح)</option>
-                        <option value="ar-SA-ZariyahNeural">🇸🇦 زارية - السعودية (صوت نسائي ناعم للأطفال)</option>
-                        <option value="ar-EG-ShakirNeural">🇪🇬 شاكر - مصر (راوي قصص مشوق)</option>
-                        <option value="ar-EG-SalmaNeural">🇪🇬 سلمى - مصر (صوت قصصي هادئ)</option>
-                        <option value="ar-AE-HamdanNeural">🇦🇪 حمدان - الإمارات (صوت خليجي طبيعي)</option>
-                        <option value="ar-KW-FahedNeural">🇰🇼 فهد - الكويت (صوت خليجي واضح)</option>
-                    </select>
-                    <button class="btn-test" onclick="testNeuralVoice()">🔊 اسمع الصوت</button>
-                </div>
-                <div class="hint">
-                    ✨ <b>ميزة الدمج المباشر:</b> هذه الأصوات تعمل بتقنية <b>Neural AI</b> السحابية (نفس التقنية المستخدمة في TTSMaker)، وتعمل بضغطة زر واحدة بدون تأتأة وبدون الحاجة لرفع أي ملفات خارجية!
-                </div>
-            </div>
+            <label for="scriptInput">✍️ نص الشرح (كل سطر يمثل مشهداً بصرياً مستقلاً):</label>
+            <textarea id="scriptInput">لو مديت ماسورة في قاع البحر من شاطئ لشاطئ تقدر تعدي بدون ما تتبلل!
+بس المشكلة إن الماسورة مليانة هواء فتطفو فوق زي الفلينة.
+ولو نزلتها على عمق 40 متر كل متر مربع فوقه 40 طن موية فتنعفس زي العلبة!
+عشان كذا تبني نفق خرسانة مسلحة جدرانه سميكة على البر في حوض ناشف.
+وتقفل طرفيه بجدارين حديد وتفتح البحر عليه فيطفو وتسحبه القاطرات لمكانه!
+وتعبي خزاناته موية فيغوص بدقة مليمترات ويضغط البحر المطاط لين يقفل النفق!</textarea>
 
             <div class="options-grid">
                 <div>
-                    <label for="bgVideoInput">🎥 فيديو خلفية للقصة (اختياري):</label>
-                    <input type="file" id="bgVideoInput" accept="video/*" onchange="handleVideoUpload(event)">
+                    <label for="visualMode">🎬 أسلوب المشاهد البصرية:</label>
+                    <select id="visualMode">
+                        <option value="auto_ai" selected>✨ توليد مشاهد تلقائية من النص (مجاني)</option>
+                        <option value="custom_media">🖼️ استخدام صور/فيديوهات أرفعها بنفسي</option>
+                    </select>
                 </div>
                 <div>
-                    <label for="themeSelect">🎨 أو اختر خلفية كرتونية:</label>
-                    <select id="themeSelect">
-                        <option value="sky" selected>☀️ السماء والغيوم المرحة</option>
-                        <option value="forest">🌳 الغابة السعيدة</option>
-                        <option value="space">🚀 الفضاء والنجوم</option>
-                        <option value="ocean">🐠 أعماق البحار</option>
+                    <label for="voiceSelect">🎙️ صوت المعلّق العربي:</label>
+                    <select id="voiceSelect">
+                        <option value="ar-SA-HamedNeural" selected>🇸🇦 حامد - السعودية (سرد حماسي)</option>
+                        <option value="ar-SA-ZariyahNeural">🇸🇦 زارية - السعودية</option>
+                        <option value="ar-EG-ShakirNeural">🇪🇬 شاكر - مصر</option>
+                        <option value="ar-AE-HamdanNeural">🇦🇪 حمدان - الإمارات</option>
                     </select>
+                </div>
+                <div>
+                    <label for="paceSelect">⚡ إيقاع وسرعة الشرح:</label>
+                    <select id="paceSelect">
+                        <option value="fast" selected>سريع ومشدود (أسلوب الشورتس)</option>
+                        <option value="normal">متوسط (شرح هادئ)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="mediaUpload">📁 رفع صور/مقاطع إضافية (اختياري):</label>
+                    <input type="file" id="mediaUpload" accept="image/*" multiple onchange="handleImagesUpload(event)">
                 </div>
             </div>
 
+            <div class="info-box">
+                💡 <b>كيف يعمل التوليد التلقائي؟</b> يقرأ التطبيق كلمات كل جملة (مثل: <i>بحر، نفق، خرسانة، طن، سيارات، فضاء، كهرباء</i>)، ويجلب مشاهد بصرية مطابقة لكل جملة تلقائياً مع حركة تقريب سينمائية (Ken Burns Zoom) وصوت معلق عربي متزامن!
+            </div>
+
             <div class="btn-group">
-                <button class="action-btn btn-preview" id="previewBtn" onclick="startVideo(false)">▶️ معاينة القصة بالصوت المباشر</button>
-                <button class="action-btn btn-export" id="exportBtn" onclick="startVideo(true)">🎁 حفظ الفيديو النهائي (مدمج بالصوت)</button>
+                <button class="btn-preview" id="previewBtn" onclick="buildAndPlay(false)">▶️ توليد ومعاينة الفيديو الآن</button>
+                <button class="btn-export" id="exportBtn" onclick="buildAndPlay(true)">⬇️ توليد وحفظ الفيديو النهائي (MP4/WebM)</button>
             </div>
         </div>
 
         <div class="preview-box">
             <canvas id="videoCanvas" width="720" height="1280"></canvas>
-            <div class="status" id="statusText">جاهز لصنع قصة بصوت طبيعي ✨</div>
+            <div class="status" id="statusText">جاهز لتحويل شرحك إلى فيديو ✨</div>
         </div>
     </div>
-
-    <video id="hiddenBgVideo" loop muted playsinline style="display:none;"></video>
 
     <script>
         const canvas = document.getElementById('videoCanvas');
@@ -248,31 +198,95 @@
         const statusText = document.getElementById('statusText');
         const previewBtn = document.getElementById('previewBtn');
         const exportBtn = document.getElementById('exportBtn');
-        const hiddenVideo = document.getElementById('hiddenBgVideo');
+        let uploadedImages = [];
 
-        let hasCustomVideo = false;
-        let storyIndex = 0;
+        function handleImagesUpload(e) {
+            const files = Array.from(e.target.files);
+            uploadedImages = [];
+            files.forEach(file => {
+                const img = new Image();
+                img.src = URL.createObjectURL(file);
+                uploadedImages.push(img);
+            });
+            if (uploadedImages.length > 0) {
+                document.getElementById('visualMode').value = 'custom_media';
+                statusText.innerText = `🖼️ تم تحميل ${uploadedImages.length} صور بنجاح!`;
+            }
+        }
 
-        // دالة جلب الصوت السحابي الطبيعي (Neural TTS) بدون تقطيع أو تحميل
-        async function fetchNaturalAudioBlob(text, voiceName) {
+        // ترجمة الكلمات المفتاحية العربية في الجملة إلى وصف بصري إنجليزي لتوليد صورة مطابقة مجاناً
+        function extractVisualPrompt(arabicSentence) {
+            const dictionary = {
+                'بحر': 'underwater ocean deep sea engineering 3d render',
+                'موية': 'water pressure waves underwater 3d simulation',
+                'نفق': 'underwater tunnel cross section engineering 3d cutaway',
+                'ماسورة': 'giant steel pipe underwater pipeline 3d visualization',
+                'خرسانة': 'massive concrete construction structure engineering 3d',
+                'حديد': 'heavy steel industrial wall construction 3d',
+                'سفن': 'cargo ship sailing on ocean surface 3d render',
+                'سيارات': 'cars driving inside modern illuminated tunnel 3d',
+                'فضاء': 'outer space rocket planets galaxy 3d render',
+                'قمر': 'moon surface astronaut space exploration 3d',
+                'شمس': 'sun solar energy flares space 3d render',
+                'كهرباء': 'high voltage electricity power grid 3d visualization',
+                'طائرة': 'airplane aerodynamics wind tunnel 3d simulation',
+                'محرك': 'mechanical engine gears cutaway 3d render',
+                'جسم': 'human body anatomy medical 3d visualization',
+                'قلب': 'human heart blood flow 3d medical animation',
+                'دماغ': 'human brain neurons glowing 3d render',
+                'أرض': 'planet earth layers core cutaway 3d',
+                'بركان': 'volcano eruption magma cross section 3d',
+                'برج': 'skyscraper engineering structure architecture 3d',
+                'جسر': 'suspension bridge engineering ocean 3d render'
+            };
+
+            let matchedKeywords = [];
+            for (const [arKey, enVal] of Object.entries(dictionary)) {
+                if (arabicSentence.includes(arKey)) {
+                    matchedKeywords.push(enVal);
+                }
+            }
+
+            if (matchedKeywords.length > 0) {
+                return matchedKeywords.slice(0, 2).join(', ') + ', cinematic lighting, unreal engine 5, vertical 9:16';
+            }
+            return 'futuristic 3d scientific engineering illustration, glowing dark blue background, cinematic lighting, high detail';
+        }
+
+        // جلب صورة مولدة بالذكاء الاصطناعي مجاناً (Pollinations AI) لكل مشهد
+        function loadSceneImage(prompt, seed) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                const encodedPrompt = encodeURIComponent(prompt);
+                img.src = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=720&height=1280&nologo=true&seed=${seed}`;
+                
+                const timeout = setTimeout(() => resolve(null), 8000); // حد أقصى 8 ثواني للصورة
+                img.onload = () => {
+                    clearTimeout(timeout);
+                    resolve(img);
+                };
+                img.onerror = () => {
+                    clearTimeout(timeout);
+                    resolve(null);
+                };
+            });
+        }
+
+        // جلب الصوت العربي الطبيعي
+        async function fetchArabicAudio(text, voiceName) {
             const cleanText = text.replace(/[^\u0600-\u06FFa-zA-Z0-9\s؟!،.]/g, '').trim();
             if (!cleanText) return null;
 
-            // المحاولة 1: الاتصال بمحرك الأصوات السحابية المجاني (StreamElements / Neural Proxy)
             try {
-                const url = `https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=${encodeURIComponent(cleanText)}`;
-                // استخدام بوابة أصوات مايكروسوفت السحابية المجانية عبر وسيط مفتوح
                 const ttsUrl = `https://tts.travisvn.com/api/tts?text=${encodeURIComponent(cleanText)}&voice=${voiceName}`;
                 const response = await fetch(ttsUrl);
                 if (response.ok) {
                     const blob = await response.blob();
                     if (blob.size > 500) return blob;
                 }
-            } catch (e) {
-                console.warn("Switching to backup natural engine...");
-            }
+            } catch (e) {}
 
-            // المحاولة 2: محرك Google Translate TTS عالي الوضوح بدون تقطيع
             try {
                 const gUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=${encodeURIComponent(cleanText)}`;
                 const res = await fetch(gUrl);
@@ -280,162 +294,130 @@
                     const blob = await res.blob();
                     if (blob.size > 500) return blob;
                 }
-            } catch (e) {
-                console.warn("Backup TTS fallback");
-            }
+            } catch (e) {}
+
             return null;
         }
 
-        // تجربة الصوت مباشرة بضغطة زر
-        async function testNeuralVoice() {
-            const voice = document.getElementById('neuralVoiceSelect').value;
-            statusText.innerText = "⏳ جاري تحضير الصوت الطبيعي...";
-            const sampleText = "مرحباً يا أصدقاء! أنا الراوي حامد، هيا نستمع معاً إلى قصة جميلة وممتعة!";
-            const blob = await fetchNaturalAudioBlob(sampleText, voice);
-            if (blob) {
-                const audioUrl = URL.createObjectURL(blob);
-                const audio = new Audio(audioUrl);
-                audio.play();
-                statusText.innerText = "🔊 يتم تشغيل الصوت الطبيعي الآن!";
-            } else {
-                // في حال حظر الشبكة للطلب الخارجي، نستخدم محرك المتصفح المحسن بدون تقطيع
-                fallbackSmoothSpeech(sampleText);
-            }
-        }
-
-        function fallbackSmoothSpeech(text) {
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            const voices = window.speechSynthesis.getVoices();
-            const naturalAr = voices.find(v => v.lang.includes('ar') && (v.name.includes('Natural') || v.name.includes('Hamed') || v.name.includes('Google')));
-            if (naturalAr) utterance.voice = naturalAr;
-            utterance.lang = 'ar-SA';
-            utterance.rate = 0.95;
-            utterance.pitch = 1.0;
-            window.speechSynthesis.speak(utterance);
-            statusText.innerText = "🔊 تم تشغيل الصوت المدمج!";
-        }
-
-        const freeStories = [
-            "في غابة بعيدة، عاش فيل صغير اسمه فلفول يحب الرسم! 🐘🎨\nرسم فلفول قوس قزح جميلاً في السماء ففرحت كل الحيوانات! 🌈🦁\nتعلم الجميع أن الموهبة الجميلة تسعد من حولنا! ✨💖\nما هي هوايتكم المفضلة يا أصدقاء؟ 🌟😊",
-            "ذهب الدب الصغير في رحلة للبحث عن العسل اللذيذ! 🐻🍯\nوجد خلية نحل، فاستأذن من النحلة النشيطة قبل أن يأخذ العسل! 🐝🌸\nشكرته النحلة على أدبه وأعطته أطيب عسل في الغابة! 🎁💛\nالاستئذان والأدب صفة الأبطال الصغار! 👏🌟",
-            "انطلقت السلحفاة الصغيرة في سباق مع الأرنب السريع! 🐢🐇\nلم تستسلم السلحفاة وواصلت المشي بخطوات ثابتة وذكية! 🏁💪\nفي النهاية، فازت السلحفاة بالسباق لأنها لم تتكاسل أبداً! 🏆🎉\nتذكروا يا أبطال: المثابرة تصنع النجاح! ⭐❤️",
-            "في أعماق البحر الأزرق، كانت هناك سمكة فضية لامعة! 🐟🌊\nشاركت السمكة قشورها اللامعة مع أصدقائها الأسماك الصغيرة! ✨🐠\nأصبح البحر مليئاً بالألوان والسعادة والمحبة! 💙🐙\nمشاركة الأشياء الجميلة تزيد المحبة بين الأصدقاء! 🤗🎈"
-        ];
-
-        function generateNewStory() {
-            const topic = document.getElementById('storyTopic').value.trim();
-            if (topic) {
-                document.getElementById('scriptInput').value = `كان يا مكان، في عالم مليء بالمغامرات حول ${topic}! ✨🌟\nتعلم بطلنا الصغير درساً رائعاً في التعاون والشجاعة! 💪😊\nفرح الجميع بالنتيجة الجميلة واحتفلوا معاً! 🎉🎈\nماذا تعلمتم من قصة ${topic} يا أبطال؟ 👏❤️`;
-                statusText.innerText = `🎲 تم توليد قصة جديدة عن "${topic}"!`;
-            } else {
-                document.getElementById('scriptInput').value = freeStories[storyIndex % freeStories.length];
-                storyIndex++;
-                statusText.innerText = "🎲 تم اختيار قصة جديدة من المكتبة المجانية!";
-            }
-        }
-
-        function handleVideoUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                hiddenVideo.src = URL.createObjectURL(file);
-                hiddenVideo.play();
-                hasCustomVideo = true;
-                statusText.innerText = "🎥 تم تحميل فيديو الخلفية بنجاح!";
-            }
-        }
-
-        const themes = {
-            sky: { top: '#38bdf8', bottom: '#bae6fd', emojis: ['☁️', '☀️', '🎈', '🦋'], cardBg: 'rgba(255, 255, 255, 0.88)', textCol: '#0369a1', borderCol: '#facc15' },
-            forest: { top: '#4ade80', bottom: '#fef08a', emojis: ['🌳', '🌻', '🐰', '🐝'], cardBg: 'rgba(255, 255, 255, 0.88)', textCol: '#15803d', borderCol: '#fb923c' },
-            space: { top: '#1e1b4b', bottom: '#4c1d95', emojis: ['⭐', '🚀', '🌕', '🪐'], cardBg: 'rgba(30, 27, 75, 0.85)', textCol: '#fde047', borderCol: '#38bdf8' },
-            ocean: { top: '#0284c7', bottom: '#2dd4bf', emojis: ['🐠', '🐙', '🫧', '🐢'], cardBg: 'rgba(255, 255, 255, 0.88)', textCol: '#0f766e', borderCol: '#f472b6' }
-        };
-
         function drawInitialScreen() {
-            ctx.fillStyle = '#38bdf8';
+            ctx.fillStyle = '#0f172a';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = '#38bdf8';
             ctx.font = 'bold 38px Tahoma';
             ctx.textAlign = 'center';
-            ctx.fillText('🇸🇦 صوت حامد الطبيعي (مدمج)', canvas.width / 2, canvas.height / 2 - 20);
-            ctx.font = '28px Tahoma';
-            ctx.fillText('اضغط اسمع الصوت أو معاينة للبدء!', canvas.width / 2, canvas.height / 2 + 40);
+            ctx.fillText('🎬 استوديو الشرح البصري', canvas.width / 2, canvas.height / 2 - 20);
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '26px Tahoma';
+            ctx.fillText('اكتب شرحك واضغط توليد الفيديو', canvas.width / 2, canvas.height / 2 + 35);
         }
         drawInitialScreen();
 
-        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+        // تقسيم النص وعرضه بأسلوب الترجمة السريعة (Captions) في منتصف الشاشة
+        function drawDynamicCaptions(context, text, progress) {
             const words = text.split(' ');
-            let line = '';
-            let lines = [];
-            for (let n = 0; n < words.length; n++) {
-                let testLine = line + words[n] + ' ';
-                let metrics = context.measureText(testLine);
-                if (metrics.width > maxWidth && n > 0) {
-                    lines.push(line);
-                    line = words[n] + ' ';
+            const lines = [];
+            let currentLine = '';
+
+            context.font = 'bold 48px Tahoma';
+            for (let i = 0; i < words.length; i++) {
+                const testLine = currentLine + words[i] + ' ';
+                if (context.measureText(testLine).width > 600 && i > 0) {
+                    lines.push(currentLine.trim());
+                    currentLine = words[i] + ' ';
                 } else {
-                    line = testLine;
+                    currentLine = testLine;
                 }
             }
-            lines.push(line);
-            let startY = y - ((lines.length - 1) * lineHeight) / 2;
+            lines.push(currentLine.trim());
+
+            const lineHeight = 72;
+            const boxHeight = (lines.length * lineHeight) + 50;
+            const centerY = canvas.height * 0.55;
+
+            // خلفية داكنة أنيقة خلف الكلام لسهولة القراءة
+            context.fillStyle = 'rgba(9, 13, 22, 0.78)';
+            context.beginPath();
+            context.roundRect(40, centerY - (boxHeight / 2), canvas.width - 80, boxHeight, 24);
+            context.fill();
+            context.lineWidth = 3;
+            context.strokeStyle = 'rgba(245, 158, 11, 0.6)';
+            context.stroke();
+
+            // تمييز الكلمات تدريجياً مع تقدم الصوت (أسلوب الشورتس الاحترافي)
+            const activeWordIndex = Math.floor(progress * words.length);
+            let wordCounter = 0;
+
+            context.textAlign = 'center';
             for (let i = 0; i < lines.length; i++) {
-                context.fillText(lines[i], x, startY + (i * lineHeight));
+                const lineY = centerY - ((lines.length - 1) * lineHeight) / 2 + (i * lineHeight) + 15;
+                // تلوين السطر النشط باللون الأصفر الذهبي لجذب الانتباه
+                const lineWordsCount = lines[i].split(' ').length;
+                if (activeWordIndex >= wordCounter && activeWordIndex < wordCounter + lineWordsCount) {
+                    context.fillStyle = '#fbbf24';
+                } else {
+                    context.fillStyle = '#ffffff';
+                }
+                context.fillText(lines[i], canvas.width / 2, lineY);
+                wordCounter += lineWordsCount;
             }
         }
 
-        async function startVideo(isExporting) {
+        async function buildAndPlay(isExporting) {
             const rawText = document.getElementById('scriptInput').value.trim();
             if (!rawText) {
-                alert('يرجى كتابة قصة أولاً!');
+                alert('يرجى كتابة نص الشرح أولاً!');
                 return;
             }
 
             const scenes = rawText.split('\n').map(s => s.trim()).filter(s => s.length > 0);
-            const theme = themes[document.getElementById('themeSelect').value];
-            const voiceName = document.getElementById('neuralVoiceSelect').value;
+            const visualMode = document.getElementById('visualMode').value;
+            const voiceName = document.getElementById('voiceSelect').value;
+            const pace = document.getElementById('paceSelect').value;
+            const playbackRate = pace === 'fast' ? 1.15 : 1.0;
 
             previewBtn.disabled = true;
             exportBtn.disabled = true;
-            statusText.innerText = '⏳ جاري تجهيز الصوت الطبيعي لكل مشهد بدون تقطيع...';
 
-            // تجهيز مقاطع الصوت مسبقاً قبل بدء التسجيل لمنع أي تأتأة أو تأخير
-            const sceneAudios = [];
+            const sceneData = [];
+
+            // 1. توليد الصور والصوت لكل جملة مسبقاً
             for (let i = 0; i < scenes.length; i++) {
-                const blob = await fetchNaturalAudioBlob(scenes[i], voiceName);
-                if (blob) {
-                    const url = URL.createObjectURL(blob);
-                    const audio = new Audio(url);
-                    audio.crossOrigin = "anonymous";
-                    await new Promise(r => {
-                        audio.onloadedmetadata = r;
-                        audio.onerror = r;
-                    });
-                    sceneAudios.push(audio);
-                } else {
-                    sceneAudios.push(null);
+                statusText.innerText = `⏳ جاري توليد مشهد (${i + 1} من ${scenes.length}): الصوت والصورة...`;
+                
+                // جلب الصوت
+                const audioBlob = await fetchArabicAudio(scenes[i], voiceName);
+                let audioObj = null;
+                if (audioBlob) {
+                    audioObj = new Audio(URL.createObjectURL(audioBlob));
+                    audioObj.crossOrigin = "anonymous";
+                    audioObj.playbackRate = playbackRate;
+                    await new Promise(r => { audioObj.onloadedmetadata = r; audioObj.onerror = r; });
                 }
+
+                // جلب أو اختيار الصورة
+                let sceneImg = null;
+                if (visualMode === 'custom_media' && uploadedImages.length > 0) {
+                    sceneImg = uploadedImages[i % uploadedImages.length];
+                } else {
+                    const prompt = extractVisualPrompt(scenes[i]);
+                    sceneImg = await loadSceneImage(prompt, 100 + i);
+                }
+
+                sceneData.push({ text: scenes[i], audio: audioObj, image: sceneImg });
             }
 
-            if (hasCustomVideo) {
-                hiddenVideo.currentTime = 0;
-                hiddenVideo.play();
-            }
-
-            // إعداد دمج الصوت مع الفيديو
+            // 2. تجهيز التسجيل والدمج
             const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             const audioDest = audioCtx.createMediaStreamDestination();
-
             let mediaRecorder;
             let recordedChunks = [];
 
             if (isExporting) {
-                statusText.innerText = '🎬 جاري تسجيل الفيديو بالصوت الطبيعي...';
+                statusText.innerText = '🎬 جاري تجميع وتصدير الفيديو النهائي...';
                 const canvasStream = canvas.captureStream(30);
                 const combinedTracks = [...canvasStream.getVideoTracks(), ...audioDest.stream.getAudioTracks()];
                 const finalStream = new MediaStream(combinedTracks);
-                
+
                 mediaRecorder = new MediaRecorder(finalStream, { mimeType: 'video/webm' });
                 mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
                 mediaRecorder.onstop = () => {
@@ -443,44 +425,49 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'kids-story-natural-' + Date.now() + '.webm';
+                    a.download = 'explainer-short-' + Date.now() + '.webm';
                     a.click();
-                    statusText.innerText = '🎉 تم حفظ الفيديو بالصوت الطبيعي بنجاح!';
+                    statusText.innerText = '✅ تم توليد وتحميل الفيديو بنجاح!';
                     previewBtn.disabled = false;
                     exportBtn.disabled = false;
                 };
                 mediaRecorder.start();
             } else {
-                statusText.innerText = '▶️ جاري عرض القصة...';
+                statusText.innerText = '▶️ جاري عرض الفيديو المُولّد...';
             }
 
-            for (let i = 0; i < scenes.length; i++) {
-                const audioObj = sceneAudios[i];
-                let duration = 4000;
+            // 3. تشغيل المشاهد المتتابعة
+            for (let i = 0; i < sceneData.length; i++) {
+                const item = sceneData[i];
+                let duration = 3500;
 
-                if (audioObj && audioObj.duration && !isNaN(audioObj.duration)) {
-                    duration = (audioObj.duration * 1000) + 400; // إضافة 0.4 ثانية راحة طبيعية بين الجمل
-                    const source = audioCtx.createMediaElementSource(audioObj);
+                if (item.audio && item.audio.duration && !isNaN(item.audio.duration)) {
+                    duration = ((item.audio.duration / playbackRate) * 1000) + 150;
+                    const source = audioCtx.createMediaElementSource(item.audio);
                     source.connect(audioDest);
                     source.connect(audioCtx.destination);
-                    audioObj.play();
-                } else {
-                    fallbackSmoothSpeech(scenes[i]);
+                    item.audio.play();
+                } else if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(item.text);
+                    u.lang = 'ar-SA';
+                    u.rate = playbackRate;
+                    window.speechSynthesis.speak(u);
                 }
 
-                await renderScene(scenes[i], i + 1, scenes.length, theme, duration);
+                await renderExplainerScene(item.text, item.image, i + 1, sceneData.length, duration);
             }
 
             if (isExporting && mediaRecorder.state !== 'inactive') {
                 mediaRecorder.stop();
             } else {
-                statusText.innerText = '✨ انتهت القصة!';
+                statusText.innerText = '✨ اكتمل العرض!';
                 previewBtn.disabled = false;
                 exportBtn.disabled = false;
             }
         }
 
-        function renderScene(text, sceneNum, totalScenes, theme, duration) {
+        function renderExplainerScene(text, image, sceneNum, totalScenes, duration) {
             return new Promise(resolve => {
                 const startTime = performance.now();
 
@@ -488,67 +475,36 @@
                     const elapsed = currentTime - startTime;
                     const progress = Math.min(elapsed / duration, 1);
 
-                    if (hasCustomVideo && hiddenVideo.readyState >= 2) {
-                        const vRatio = hiddenVideo.videoWidth / hiddenVideo.videoHeight;
-                        const cRatio = canvas.width / canvas.height;
-                        let drawW, drawH, offsetX, offsetY;
-                        if (vRatio > cRatio) {
-                            drawH = canvas.height;
-                            drawW = canvas.height * vRatio;
-                            offsetX = -(drawW - canvas.width) / 2;
-                            offsetY = 0;
-                        } else {
-                            drawW = canvas.width;
-                            drawH = canvas.width / vRatio;
-                            offsetX = 0;
-                            offsetY = -(drawH - canvas.height) / 2;
-                        }
-                        ctx.drawImage(hiddenVideo, offsetX, offsetY, drawW, drawH);
-                        ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
-                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    // رسم الخلفية مع حركة تقريب سينمائية بطيئة (Zoom In)
+                    if (image && image.complete && image.naturalWidth > 0) {
+                        const scale = 1.0 + (progress * 0.12); // تكبير تدريجي بنسبة 12%
+                        const w = canvas.width * scale;
+                        const h = canvas.height * scale;
+                        const x = -(w - canvas.width) / 2;
+                        const y = -(h - canvas.height) / 2;
+                        ctx.drawImage(image, x, y, w, h);
                     } else {
-                        const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
-                        gradient.addColorStop(0, theme.top);
-                        gradient.addColorStop(1, theme.bottom);
-                        ctx.fillStyle = gradient;
+                        // خلفية هندسية احتياطية متدرجة إذا تعذر تحميل الصورة
+                        const grad = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 50, canvas.width/2, canvas.height/2, 800);
+                        grad.addColorStop(0, '#1e3a8a');
+                        grad.addColorStop(1, '#090d16');
+                        ctx.fillStyle = grad;
                         ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                        ctx.font = '85px Tahoma';
-                        ctx.textAlign = 'center';
-                        const floatY = Math.sin(progress * Math.PI * 2) * 25;
-                        ctx.fillText(theme.emojis[0], 140, 220 + floatY);
-                        ctx.fillText(theme.emojis[1], 580, 260 - floatY);
-                        ctx.fillText(theme.emojis[2], 150, 1080 - floatY);
-                        ctx.fillText(theme.emojis[3], 570, 1040 + floatY);
                     }
 
-                    ctx.fillStyle = 'rgba(255,255,255,0.4)';
-                    ctx.roundRect(50, 50, canvas.width - 100, 16, 8);
-                    ctx.fill();
-                    ctx.fillStyle = theme.borderCol;
+                    // تظليل خفيف لزيادة تباين النص
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // شريط التقدم العلوي
+                    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+                    ctx.fillRect(30, 40, canvas.width - 60, 8);
+                    ctx.fillStyle = '#f59e0b';
                     const totalProgress = ((sceneNum - 1) + progress) / totalScenes;
-                    ctx.roundRect(50, 50, (canvas.width - 100) * totalProgress, 16, 8);
-                    ctx.fill();
+                    ctx.fillRect(30, 40, (canvas.width - 60) * totalProgress, 8);
 
-                    ctx.save();
-                    const bounce = Math.sin(Math.min(progress * 3, 1) * (Math.PI / 2));
-                    const scale = 0.85 + (0.15 * bounce);
-                    const cardCenterY = hasCustomVideo ? canvas.height * 0.72 : canvas.height * 0.5;
-                    
-                    ctx.translate(canvas.width / 2, cardCenterY);
-                    ctx.scale(scale, scale);
-
-                    ctx.fillStyle = theme.cardBg;
-                    ctx.roundRect(-320, -190, 640, 380, 40);
-                    ctx.fill();
-                    ctx.lineWidth = 8;
-                    ctx.strokeStyle = theme.borderCol;
-                    ctx.stroke();
-
-                    ctx.fillStyle = theme.textCol;
-                    ctx.font = 'bold 46px Tahoma';
-                    wrapText(ctx, text, 0, 0, 560, 72);
-                    ctx.restore();
+                    // كتابة النص بأسلوب الشورتس الديناميكي
+                    drawDynamicCaptions(ctx, text, progress);
 
                     if (progress < 1) {
                         requestAnimationFrame(animate);
