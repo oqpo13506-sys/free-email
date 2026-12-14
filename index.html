@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>استوديو قصص الأطفال (صوت مجاني وواقعي) - YouTube Shorts</title>
+    <title>استوديو قصص الأطفال (صوت يوسف السعودية - 700612)</title>
     <style>
         :root {
             --primary: #ff6b6b;
@@ -101,31 +101,66 @@
             color: #1e293b;
             font-size: 0.9rem;
         }
-        .voice-box {
-            background: #f0fdf4;
-            border: 2px solid #86efac;
-            padding: 12px;
-            border-radius: 14px;
+
+        .audio-studio {
+            background: #ecfdf5;
+            border: 2px solid #6ee7b7;
+            padding: 14px;
+            border-radius: 16px;
             margin-bottom: 16px;
         }
-        .voice-row {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 8px;
-            align-items: center;
+        .voice-badge {
+            display: inline-block;
+            background: #059669;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
         }
-        .btn-test-voice {
-            background: #22c55e;
+        .quick-steps {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-copy-open {
+            flex: 1;
+            background: #0ea5e9;
             color: white;
             border: none;
-            padding: 10px 14px;
+            padding: 10px 12px;
             border-radius: 10px;
             font-weight: bold;
+            font-size: 0.88rem;
             cursor: pointer;
-            box-shadow: 0 3px 0 #15803d;
+            box-shadow: 0 3px 0 #0284c7;
+            text-align: center;
         }
-        .btn-test-voice:hover { background: #16a34a; }
-        .hint { font-size: 0.82rem; color: #166534; margin-top: 6px; }
+        .btn-copy-open:hover { background: #0284c7; }
+        
+        .btn-record {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #b91c1c;
+        }
+        .btn-record.recording {
+            background: #1e293b;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+        .hint { font-size: 0.82rem; color: #065f46; margin-top: 8px; line-height: 1.5; }
 
         .btn-group { display: flex; flex-direction: column; gap: 10px; }
         button.action-btn {
@@ -174,46 +209,36 @@
 
     <div class="container">
         <div class="controls">
-            <h1>🧸 استوديو قصص الأطفال (مجاني 100%)</h1>
-            <p class="subtitle">ولّد قصصاً جديدة، أضف فيديو كرتوني، واختر من بين الأصوات العربية الطبيعية المجانية في جهازك.</p>
+            <h1>🧸 استوديو قصص الأطفال (Shorts)</h1>
+            <p class="subtitle">مُجهّز للعمل مع صوت <b>يوسف - السعودية (رقم 700612)</b> لدمج الصوت الواقعي مع الفيديو.</p>
             
             <label for="storyTopic">✨ توليد قصة جديدة بضغطة زر:</label>
             <div class="ai-bar">
-                <input type="text" id="storyTopic" placeholder="اكتب موضوعاً أو اضغط توليد مباشرة...">
+                <input type="text" id="storyTopic" placeholder="اكتب موضوع القصة (مثال: الأمانة، الفضاء، الأسد)...">
                 <button class="btn-generate-story" onclick="generateNewStory()">🎲 قصة جديدة مجانية</button>
             </div>
 
-            <label for="scriptInput">نص القصة (كل سطر يمثل مشهداً في الفيديو):</label>
+            <label for="scriptInput">نص القصة (كل سطر يمثل مشهداً):</label>
             <textarea id="scriptInput">كان يا مكان، أرنب صغير يحب أكل الجزر الطازج! 🐰🥕
 في كل صباح، يخرج الأرنب ليلعب مع الفراشات الملونة. 🦋🌸
 تعلم الأرنب أن مساعدة الأصدقاء تجعل الجميع سعداء! 🌟❤️
 هل تحبون مساعدة أصدقائكم يا أبطال؟ 👏😊</textarea>
 
-            <div class="voice-box">
-                <label for="voiceList">🗣️ اختر صوت الراوي المجاني (الأصوات الطبيعية في جهازك):</label>
-                <div class="voice-row">
-                    <select id="voiceList"></select>
-                    <button class="btn-test-voice" onclick="testSelectedVoice()">🔊 تجربة الصوت</button>
+            <!-- قسم صوت يوسف السعودية 700612 -->
+            <div class="audio-studio">
+                <div class="voice-badge">🇸🇦 الصوت المعتمد: يوسف - السعودية (ID: 700612)</div>
+                
+                <div class="quick-steps">
+                    <button class="btn-copy-open" onclick="copyStoryAndOpenTTS()">📋 1. نسخ النص وفتح TTSMaker (صوت 700612)</button>
+                    <button class="btn-record" id="recordBtn" onclick="toggleRecording()">🎤 أو سجل بصوتك</button>
                 </div>
-                <div class="options-grid" style="margin-top: 10px; margin-bottom: 0;">
-                    <div>
-                        <label for="voiceTone">نبرة الصوت:</label>
-                        <select id="voiceTone">
-                            <option value="kid" selected>🎈 نبرة مرحة للأطفال</option>
-                            <option value="storyteller">📖 راوي قصص دافئ</option>
-                            <option value="normal">🎙️ نبرة طبيعية</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="voiceSpeed">سرعة القراءة:</label>
-                        <select id="voiceSpeed">
-                            <option value="0.85">هادئة (مناسبة للصغار)</option>
-                            <option value="0.95" selected>متوسطة وواضحة</option>
-                            <option value="1.1">سريعة</option>
-                        </select>
-                    </div>
+
+                <label for="customAudioInput">📥 2. ارفع ملف صوت يوسف (700612) المحمّل هنا:</label>
+                <input type="file" id="customAudioInput" accept="audio/*" onchange="handleAudioUpload(event)">
+                
+                <div class="hint">
+                    💡 <b>طريقة الدمج السريعة:</b> اضغط على زر <b>(نسخ النص وفتح TTSMaker)</b>، اختر الصوت رقم <b>700612 (يوسف - السعودية)</b> وحمّل الملف الصوتي، ثم ارفعه في الخانة أعلاه ليُدمج تلقائياً مع الفيديو!
                 </div>
-                <div class="hint">💡 نصيحة: إذا كنت تستخدم متصفح Microsoft Edge أو Chrome، اختر الأصوات التي تحتوي على كلمة (Natural) أو (Google) للحصول على صوت بشري واقعي مجاناً!</div>
             </div>
 
             <div class="options-grid">
@@ -233,18 +258,19 @@
             </div>
 
             <div class="btn-group">
-                <button class="action-btn btn-preview" id="previewBtn" onclick="startVideo(false)">▶️ معاينة القصة بالفيديو والصوت</button>
-                <button class="action-btn btn-export" id="exportBtn" onclick="startVideo(true)">🎁 حفظ الفيديو النهائي لليوتيوب</button>
+                <button class="action-btn btn-preview" id="previewBtn" onclick="startVideo(false)">▶️ معاينة القصة بصوت يوسف</button>
+                <button class="action-btn btn-export" id="exportBtn" onclick="startVideo(true)">🎁 حفظ الفيديو النهائي (مدمج بالصوت)</button>
             </div>
         </div>
 
         <div class="preview-box">
             <canvas id="videoCanvas" width="720" height="1280"></canvas>
-            <div class="status" id="statusText">جاهز لصنع قصة ممتعة! ✨</div>
+            <div class="status" id="statusText">جاهز لصنع قصة بصوت يوسف (700612) ✨</div>
         </div>
     </div>
 
     <video id="hiddenBgVideo" loop muted playsinline style="display:none;"></video>
+    <audio id="storyAudioPlayer" crossorigin="anonymous" style="display:none;"></audio>
 
     <script>
         const canvas = document.getElementById('videoCanvas');
@@ -253,100 +279,89 @@
         const previewBtn = document.getElementById('previewBtn');
         const exportBtn = document.getElementById('exportBtn');
         const hiddenVideo = document.getElementById('hiddenBgVideo');
-        const voiceListSelect = document.getElementById('voiceList');
+        const storyAudioPlayer = document.getElementById('storyAudioPlayer');
+
         let hasCustomVideo = false;
-        let availableVoices = [];
+        let hasCustomAudio = false;
         let storyIndex = 0;
 
-        // مكتبة قصص أطفال مجانية متنوعة
+        let mediaRecorderMic;
+        let micChunks = [];
+        let isRecording = false;
+
+        // نسخ نص القصة بدون إيموجي وفتح موقع TTSMaker مباشرة
+        function copyStoryAndOpenTTS() {
+            const rawText = document.getElementById('scriptInput').value.trim();
+            if (!rawText) {
+                alert('يرجى كتابة قصة أولاً!');
+                return;
+            }
+            const cleanText = rawText.replace(/[^\u0600-\u06FFa-zA-Z0-9\s؟!،.]/g, '').trim();
+            navigator.clipboard.writeText(cleanText).then(() => {
+                statusText.innerText = "📋 تم نسخ النص! الصقه في TTSMaker واختر صوت يوسف (700612)";
+                window.open('https://ttsmaker.com/ar', '_blank');
+            }).catch(() => {
+                window.open('https://ttsmaker.com/ar', '_blank');
+            });
+        }
+
+        // رفع ملف صوت يوسف (700612)
+        function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                storyAudioPlayer.src = url;
+                hasCustomAudio = true;
+                storyAudioPlayer.onloadedmetadata = () => {
+                    const dur = Math.round(storyAudioPlayer.duration);
+                    statusText.innerText = `✅ تم تحميل صوت يوسف 700612 (${dur} ثانية) وجاهز للدمج!`;
+                };
+            }
+        }
+
+        // تسجيل الصوت عبر الميكروفون كخيار بديل
+        async function toggleRecording() {
+            const recBtn = document.getElementById('recordBtn');
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorderMic = new MediaRecorder(stream);
+                    micChunks = [];
+                    mediaRecorderMic.ondataavailable = e => { if (e.data.size > 0) micChunks.push(e.data); };
+                    mediaRecorderMic.onstop = () => {
+                        const blob = new Blob(micChunks, { type: 'audio/webm' });
+                        storyAudioPlayer.src = URL.createObjectURL(blob);
+                        hasCustomAudio = true;
+                        statusText.innerText = "✅ تم حفظ تسجيلك الصوتي بنجاح!";
+                        stream.getTracks().forEach(track => track.stop());
+                    };
+                    mediaRecorderMic.start();
+                    isRecording = true;
+                    recBtn.classList.add('recording');
+                    recBtn.innerText = "⏹️ إيقاف التسجيل وحفظه";
+                    statusText.innerText = "🎙️ جاري التسجيل... اقرأ القصة الآن";
+                } catch (err) {
+                    alert("يرجى السماح للمتصفح بالوصول إلى الميكروفون.");
+                }
+            } else {
+                mediaRecorderMic.stop();
+                isRecording = false;
+                recBtn.classList.remove('recording');
+                recBtn.innerText = "🎤 أو سجل بصوتك";
+            }
+        }
+
         const freeStories = [
             "في غابة بعيدة، عاش فيل صغير اسمه فلفول يحب الرسم! 🐘🎨\nرسم فلفول قوس قزح جميلاً في السماء ففرحت كل الحيوانات! 🌈🦁\nتعلم الجميع أن الموهبة الجميلة تسعد من حولنا! ✨💖\nما هي هوايتكم المفضلة يا أصدقاء؟ 🌟😊",
             "ذهب الدب الصغير في رحلة للبحث عن العسل اللذيذ! 🐻🍯\nوجد خلية نحل، فاستأذن من النحلة النشيطة قبل أن يأخذ العسل! 🐝🌸\nشكرته النحلة على أدبه وأعطته أطيب عسل في الغابة! 🎁💛\nالاستئذان والأدب صفة الأبطال الصغار! 👏🌟",
             "انطلقت السلحفاة الصغيرة في سباق مع الأرنب السريع! 🐢🐇\nلم تستسلم السلحفاة وواصلت المشي بخطوات ثابتة وذكية! 🏁💪\nفي النهاية، فازت السلحفاة بالسباق لأنها لم تتكاسل أبداً! 🏆🎉\nتذكروا يا أبطال: المثابرة تصنع النجاح! ⭐❤️",
-            "في أعماق البحر الأزرق، كانت هناك سمكة فضية لامعة! 🐟🌊\nشاركت السمكة قشورها اللامعة مع أصدقائها الأسماك الصغيرة! ✨🐠\nأصبح البحر مليئاً بالألوان والسعادة والمحبة! 💙🐙\nمشاركة الأشياء الجميلة تزيد المحبة بين الأصدقاء! 🤗🎈",
-            "هيا نركب الصاروخ وننطلق في رحلة إلى الفضاء الواسع! 🚀✨\nانظروا! هذا هو القمر المضيء يبتسم لنا في الليل! 🌕😊\nوهذه النجوم اللامعة تزين السماء الجميلة! ⭐💫\nإلى اللقاء في مغامرة فضائية جديدة! 👋🛸",
-            "استيقظ العصفور الصغير مبكراً وغرد بأجمل الألحان! 🐦🎶\nساعد العصفور أصدقاءه في تنظيف الحديقة الجميلة! 🌳🌼\nأصبحت الحديقة نظيفة ومليئة بالزهور العطرة! 🌺🦋\nالنظافة من الإيمان وتجعل عالمنا أجمل! ✨👏"
+            "في أعماق البحر الأزرق، كانت هناك سمكة فضية لامعة! 🐟🌊\nشاركت السمكة قشورها اللامعة مع أصدقائها الأسماك الصغيرة! ✨🐠\nأصبح البحر مليئاً بالألوان والسعادة والمحبة! 💙🐙\nمشاركة الأشياء الجميلة تزيد المحبة بين الأصدقاء! 🤗🎈"
         ];
-
-        // تحميل جميع الأصوات المجانية المتوفرة في المتصفح وترتيب العربية أولاً
-        function populateVoices() {
-            availableVoices = window.speechSynthesis.getVoices();
-            voiceListSelect.innerHTML = '';
-
-            // فصل الأصوات العربية عن غيرها
-            const arabicVoices = availableVoices.filter(v => v.lang.toLowerCase().includes('ar'));
-            const otherVoices = availableVoices.filter(v => !v.lang.toLowerCase().includes('ar'));
-
-            // ترتيب الأصوات العربية بحيث تظهر الأصوات الطبيعية (Natural / Google) في الأعلى
-            arabicVoices.sort((a, b) => {
-                const aScore = (a.name.includes('Natural') || a.name.includes('Google')) ? 1 : 0;
-                const bScore = (b.name.includes('Natural') || b.name.includes('Google')) ? 1 : 0;
-                return bScore - aScore;
-            });
-
-            if (arabicVoices.length > 0) {
-                const groupAr = document.createElement('optgroup');
-                groupAr.label = "الأصوات العربية المجانية المتوفرة";
-                arabicVoices.forEach(voice => {
-                    const option = document.createElement('option');
-                    option.value = voice.name;
-                    option.textContent = `${voice.name} (${voice.lang})`;
-                    groupAr.appendChild(option);
-                });
-                voiceListSelect.appendChild(groupAr);
-            } else {
-                const option = document.createElement('option');
-                option.value = "";
-                option.textContent = "الصوت الافتراضي للنظام";
-                voiceListSelect.appendChild(option);
-            }
-
-            const muteOption = document.createElement('option');
-            muteOption.value = "MUTE";
-            muteOption.textContent = "🔇 بدون صوت (صامت)";
-            voiceListSelect.appendChild(muteOption);
-        }
-
-        if ('speechSynthesis' in window) {
-            populateVoices();
-            window.speechSynthesis.onvoiceschanged = populateVoices;
-        }
-
-        function getPitchValue() {
-            const tone = document.getElementById('voiceTone').value;
-            if (tone === 'kid') return 1.22;
-            if (tone === 'storyteller') return 0.92;
-            return 1.0;
-        }
-
-        function speakText(text) {
-            if (!('speechSynthesis' in window)) return;
-            const selectedName = voiceListSelect.value;
-            if (selectedName === "MUTE") return;
-
-            window.speechSynthesis.cancel();
-            const cleanText = text.replace(/[^\u0600-\u06FFa-zA-Z0-9\s؟!،.]/g, '').trim();
-            if (!cleanText) return;
-
-            const utterance = new SpeechSynthesisUtterance(cleanText);
-            const chosenVoice = availableVoices.find(v => v.name === selectedName);
-            if (chosenVoice) utterance.voice = chosenVoice;
-            utterance.lang = 'ar-SA';
-            utterance.pitch = getPitchValue();
-            utterance.rate = parseFloat(document.getElementById('voiceSpeed').value);
-            window.speechSynthesis.speak(utterance);
-        }
-
-        function testSelectedVoice() {
-            speakText("مرحباً يا أصدقاء! هيا نستمع معاً إلى قصة جميلة وممتعة!");
-        }
 
         function generateNewStory() {
             const topic = document.getElementById('storyTopic').value.trim();
             if (topic) {
-                // توليد قصة مخصصة حول الكلمة التي كتبها المستخدم
-                const customStory = `كان يا مكان، في عالم مليء بالمغامرات حول ${topic}! ✨🌟\nتعلم بطلنا الصغير درساً رائعاً في التعاون والشجاعة! 💪😊\nفرح الجميع بالنتيجة الجميلة واحتفلوا معاً! 🎉🎈\nماذا تعلمتم من قصة ${topic} يا أبطال؟ 👏❤️`;
-                document.getElementById('scriptInput').value = customStory;
+                document.getElementById('scriptInput').value = `كان يا مكان، في عالم مليء بالمغامرات حول ${topic}! ✨🌟\nتعلم بطلنا الصغير درساً رائعاً في التعاون والشجاعة! 💪😊\nفرح الجميع بالنتيجة الجميلة واحتفلوا معاً! 🎉🎈\nماذا تعلمتم من قصة ${topic} يا أبطال؟ 👏❤️`;
                 statusText.innerText = `🎲 تم توليد قصة جديدة عن "${topic}"!`;
             } else {
                 document.getElementById('scriptInput').value = freeStories[storyIndex % freeStories.length];
@@ -358,8 +373,7 @@
         function handleVideoUpload(event) {
             const file = event.target.files[0];
             if (file) {
-                const url = URL.createObjectURL(file);
-                hiddenVideo.src = url;
+                hiddenVideo.src = URL.createObjectURL(file);
                 hiddenVideo.play();
                 hasCustomVideo = true;
                 statusText.innerText = "🎥 تم تحميل فيديو الخلفية بنجاح!";
@@ -377,11 +391,11 @@
             ctx.fillStyle = '#38bdf8';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 40px Tahoma';
+            ctx.font = 'bold 38px Tahoma';
             ctx.textAlign = 'center';
-            ctx.fillText('🎬 شاشة عرض القصة', canvas.width / 2, canvas.height / 2 - 20);
-            ctx.font = '30px Tahoma';
-            ctx.fillText('اختر الصوت والقصة واضغط معاينة!', canvas.width / 2, canvas.height / 2 + 40);
+            ctx.fillText('🇸🇦 صوت يوسف (700612)', canvas.width / 2, canvas.height / 2 - 20);
+            ctx.font = '28px Tahoma';
+            ctx.fillText('ارفع ملف الصوت ثم اضغط معاينة!', canvas.width / 2, canvas.height / 2 + 40);
         }
         drawInitialScreen();
 
@@ -389,7 +403,6 @@
             const words = text.split(' ');
             let line = '';
             let lines = [];
-
             for (let n = 0; n < words.length; n++) {
                 let testLine = line + words[n] + ' ';
                 let metrics = context.measureText(testLine);
@@ -401,23 +414,46 @@
                 }
             }
             lines.push(line);
-
             let startY = y - ((lines.length - 1) * lineHeight) / 2;
             for (let i = 0; i < lines.length; i++) {
                 context.fillText(lines[i], x, startY + (i * lineHeight));
             }
         }
 
+        let audioCtx, audioSource, audioDest;
+        function setupAudioStream() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                audioSource = audioCtx.createMediaElementSource(storyAudioPlayer);
+                audioDest = audioCtx.createMediaStreamDestination();
+                audioSource.connect(audioDest);
+                audioSource.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioDest.stream.getAudioTracks();
+        }
+
         async function startVideo(isExporting) {
             const rawText = document.getElementById('scriptInput').value.trim();
             if (!rawText) {
-                alert('يرجى كتابة قصة أو توليد واحدة أولاً!');
+                alert('يرجى كتابة قصة أولاً!');
                 return;
+            }
+
+            if (!hasCustomAudio) {
+                const proceed = confirm('لم تقم برفع ملف صوت يوسف (700612) بعد. هل تريد متابعة العرض بدون صوت أم تفضل رفعه أولاً؟');
+                if (!proceed) return;
             }
 
             const scenes = rawText.split('\n').map(s => s.trim()).filter(s => s.length > 0);
             const theme = themes[document.getElementById('themeSelect').value];
-            const sceneDuration = 4500;
+            
+            let sceneDuration = 4500;
+            if (hasCustomAudio && storyAudioPlayer.duration && !isNaN(storyAudioPlayer.duration)) {
+                sceneDuration = (storyAudioPlayer.duration * 1000) / scenes.length;
+            }
 
             previewBtn.disabled = true;
             exportBtn.disabled = true;
@@ -431,29 +467,46 @@
             let recordedChunks = [];
 
             if (isExporting) {
-                statusText.innerText = '🎬 جاري تسجيل وتصدير الفيديو... انتظر قليلاً';
-                const stream = canvas.captureStream(30);
-                mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+                statusText.innerText = '🎬 جاري دمج الفيديو مع صوت يوسف (700612)...';
+                const canvasStream = canvas.captureStream(30);
+                let combinedTracks = [...canvasStream.getVideoTracks()];
+
+                if (hasCustomAudio) {
+                    const audioTracks = setupAudioStream();
+                    combinedTracks = [...combinedTracks, ...audioTracks];
+                }
+
+                const finalStream = new MediaStream(combinedTracks);
+                mediaRecorder = new MediaRecorder(finalStream, { mimeType: 'video/webm' });
                 mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
                 mediaRecorder.onstop = () => {
                     const blob = new Blob(recordedChunks, { type: 'video/webm' });
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'kids-story-video-' + Date.now() + '.webm';
+                    a.download = 'kids-story-yousef-700612-' + Date.now() + '.webm';
                     a.click();
-                    statusText.innerText = '🎉 تم حفظ الفيديو بنجاح!';
+                    statusText.innerText = '🎉 تم حفظ الفيديو بصوت يوسف بنجاح!';
                     previewBtn.disabled = false;
                     exportBtn.disabled = false;
                 };
                 mediaRecorder.start();
             } else {
-                statusText.innerText = '▶️ جاري تشغيل القصة...';
+                statusText.innerText = '▶️ جاري تشغيل القصة بصوت يوسف...';
+            }
+
+            if (hasCustomAudio) {
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+                storyAudioPlayer.currentTime = 0;
+                storyAudioPlayer.play();
             }
 
             for (let i = 0; i < scenes.length; i++) {
-                speakText(scenes[i]);
                 await renderScene(scenes[i], i + 1, scenes.length, theme, sceneDuration);
+            }
+
+            if (hasCustomAudio) {
+                storyAudioPlayer.pause();
             }
 
             if (isExporting && mediaRecorder.state !== 'inactive') {
