@@ -227,14 +227,107 @@
       background: var(--gold-hover);
     }
 
+    /* Destinations Section */
+    .destinations-section {
+      padding: 55px 0 20px;
+    }
+
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .dest-card {
+      position: relative;
+      height: 155px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      background: var(--bg-card);
+    }
+
+    .dest-card:hover,
+    .dest-card.active {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.22);
+    }
+
+    .dest-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .dest-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .dest-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 12, 16, 0.92) 10%, rgba(10, 12, 16, 0.2) 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      text-align: right;
+    }
+
+    .dest-name {
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .dest-count {
+      color: #e5e7eb;
+      font-size: 0.76rem;
+      margin-top: 2px;
+    }
+
+    .dest-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .filter-chip {
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      background: var(--gold);
+      color: #0a0c10;
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
     /* Rooms Section */
     .rooms-section {
-      padding: 60px 0 80px;
+      padding: 40px 0 80px;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 38px;
+      margin-bottom: 32px;
     }
 
     .section-header h2 {
@@ -322,7 +415,7 @@
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(10, 12, 16, 0.8);
+      background: rgba(10, 12, 16, 0.82);
       color: #e5e7eb;
       font-size: 0.72rem;
       padding: 3px 8px;
@@ -396,7 +489,7 @@
       background: var(--gold-hover);
     }
 
-    /* Booking Modal (Prevents sub-errors after room selection) */
+    /* Booking Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -588,8 +681,8 @@
       </a>
       <ul class="nav-links">
         <li><a href="#" class="active">الرئيسية</a></li>
-        <li><a href="#rooms">الفنادق</a></li>
-        <li><a href="#rooms">الأجنحة والغرف</a></li>
+        <li><a href="#destinations">وجهات سياحية</a></li>
+        <li><a href="#rooms">الفنادق والأجنحة</a></li>
         <li><a href="#rooms">العروض الخاصة</a></li>
         <li><a href="#footer">تواصل معنا</a></li>
       </ul>
@@ -608,7 +701,7 @@
       <form class="search-box" id="searchForm">
         <div class="field">
           <label for="destination">الوجهة أو الفندق</label>
-          <input type="text" id="destination" placeholder="الرياض، جدة، دبي، باريس..." />
+          <input type="text" id="destination" placeholder="المالديف، تايلند، سويسرا، النرويج، إيطاليا، تركيا..." />
         </div>
         <div class="field">
           <label for="checkin">تاريخ الوصول</label>
@@ -631,6 +724,20 @@
     </div>
   </section>
 
+  <!-- خانة الوجهات السياحية -->
+  <section class="container destinations-section" id="destinations">
+    <div class="section-header" style="margin-bottom: 24px;">
+      <h2>وجهات سياحية عالمية</h2>
+      <div class="live-pill">
+        <span>اختر وجهتك لاستعراض الفنادق والمنتجعات الرسمية المعتمدة</span>
+      </div>
+    </div>
+
+    <div class="destinations-grid" id="destinationsGrid"></div>
+
+    <div class="dest-filter-bar" id="destFilterBar"></div>
+  </section>
+
   <main class="container rooms-section" id="rooms">
     <div class="section-header">
       <h2>الأجنحة والغرف الفاخرة المتاحة</h2>
@@ -643,7 +750,6 @@
     <div class="rooms-grid" id="roomsGrid"></div>
   </main>
 
-  <!-- نافذة إتمام اختيار الغرفة والتحقق من التواريخ والبيانات لمنع أي أخطاء فرعية -->
   <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
@@ -690,7 +796,6 @@
   </footer>
 
   <script>
-    // صورة بديلة احتياطية مضمونة في حال تعذر تحميل أي صورة خارجية
     const FALLBACK_ROOM_IMAGE =
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
@@ -702,61 +807,240 @@
         </svg>`
       );
 
-    // رابط API خارجي اختياري لجلب الغرف (إذا تُرك فارغاً يستخدم البيانات العالمية المحدثة أدناه)
     const GLOBAL_ROOMS_API = "";
 
-    // بيانات غرف حقيقية بصور عالية الدقة من فنادق ومنتجعات عالمية
+    const touristDestinations = [
+      {
+        country: "المالديف",
+        subtitle: "فلل فوق الماء ومنتجعات خاصة",
+        image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        country: "تايلند",
+        subtitle: "بوكيت وكوه ساموي وبانكوك",
+        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        country: "سويسرا",
+        subtitle: "إنترلاكن وزرمات وجبال الألب",
+        image: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        country: "النرويج",
+        subtitle: "المضايق البحرية وأوسلو وبيرغن",
+        image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        country: "إيطاليا",
+        subtitle: "بحيرة كومو وأمالفي وروما",
+        image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        country: "تركيا",
+        subtitle: "إسطنبول والبوسفور وأنطاليا",
+        image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
     const globalRoomsCatalog = [
       {
         id: "GLB-01",
-        title: "جناح ديلوكس بإطلالة بحرية",
-        hotel: "فندق فورسيزونز • جدة",
-        price: 1950,
+        country: "السعودية",
+        title: "غرفة سوبيريور بإطلالة بحرية",
+        hotel: "فندق ريتز كارلتون • جدة",
+        price: 2350,
         currency: "ر.س",
         badge: "★★★★★",
-        source: "Global Hotel Feed",
-        image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80",
-        amenities: ["إطلالة بحرية", "Wi-Fi مجاني", "جاكوزي", "إفطار عالمي"]
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+        amenities: ["إطلالة البحر الأحمر", "Wi-Fi مجاني", "سرير King", "نادي صحي"]
       },
       {
         id: "GLB-02",
-        title: "جناح بنتهاوس ملكي",
+        country: "الإمارات",
+        title: "غرفة أرماني ديلوكس • برج خليفة",
         hotel: "فندق أرماني • دبي",
-        price: 3600,
+        price: 2880,
         currency: "ر.س",
-        badge: "VIP",
-        source: "Global Hotel Feed",
-        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
-        amenities: ["إطلالة برج خليفة", "خدمة خادم شخصي", "Wi-Fi", "تراس خاص"]
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80",
+        amenities: ["تصميم جورجيو أرماني", "دخول دبي مول", "Wi-Fi", "سبا أرماني"]
       },
       {
         id: "GLB-03",
-        title: "جناح رئاسي فاخر مع مسبح خاص",
+        country: "السعودية",
+        title: "فيلا الكثبان الصحراوية بمسبح خاص",
         hotel: "منتجع بانيان تري • العلا",
-        price: 4800,
+        price: 5645,
         currency: "ر.س",
         badge: "VIP",
-        source: "Global Hotel Feed",
-        image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80",
-        amenities: ["مسبح خاص مدفأ", "إطلالة جبلية", "سرير King", "نقل خاص"]
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80",
+        amenities: ["مسبح خاص", "وادي عشار", "إفطار مشمول", "نقل عربة خاصة"]
       },
       {
         id: "GLB-04",
-        title: "جناح ملكي بإطلالة بانورامية",
+        country: "فرنسا",
+        title: "جناح كلاسيكي • شارع مونتين",
         hotel: "فندق بلازا أثينيه • باريس",
-        price: 2450,
+        price: 9850,
+        currency: "ر.س",
+        badge: "Palace ★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=900&q=80",
+        amenities: ["طراز باريسي كلاسيكي", "Dior Spa", "Wi-Fi", "خدمة كونسيرج"]
+      },
+      {
+        id: "MLD-01",
+        country: "المالديف",
+        title: "فيلا فوق الماء بمسبح خاص وإطلالة شروق الشمس",
+        hotel: "منتجع والدورف أستوريا • إيثافوشي، المالديف",
+        price: 8950,
         currency: "ر.س",
         badge: "★★★★★",
-        source: "Global Hotel Feed",
-        image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
-        amenities: ["إطلالة برج إيفل", "سبا فاخر", "Wi-Fi", "إفطار فرنسي"]
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80",
+        amenities: ["مسبح لا متناهي", "نفاذ مباشر للبحيرة", "إفطار مشمول", "نقل باليخت"]
+      },
+      {
+        id: "MLD-02",
+        country: "المالديف",
+        title: "فيلا مائية فاخرة بغرفة نوم واحدة",
+        hotel: "منتجع فور سيزونز • لاندا جيرافارو، المالديف",
+        price: 7420,
+        currency: "ر.س",
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&w=900&q=80",
+        amenities: ["شرفة تشمس خاصة", "شعاب مرجانية", "Wi-Fi", "خادم شخصي"]
+      },
+      {
+        id: "THL-01",
+        country: "تايلند",
+        title: "جناح بريمير بإطلالة على نهر تشاو فرايا",
+        hotel: "فندق ماندارين أورينتال • بانكوك، تايلند",
+        price: 2690,
+        currency: "ر.س",
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+        amenities: ["إطلالة النهر", "خدمة خادم شخصي", "سبا تايلندي", "Wi-Fi مجاني"]
+      },
+      {
+        id: "THL-02",
+        country: "تايلند",
+        title: "فيلا تلالية بمسبح خاص وإطلالة خليج تايلند",
+        hotel: "منتجع فور سيزونز • كوه ساموي، تايلند",
+        price: 4480,
+        currency: "ر.س",
+        badge: "VIP",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
+        amenities: ["مسبح خاص", "شاطئ خاص", "إفطار آسيوي وعالمي", "Wi-Fi"]
+      },
+      {
+        id: "SWZ-01",
+        country: "سويسرا",
+        title: "غرفة ديلوكس بإطلالة جبل يونغفراو",
+        hotel: "فندق فيكتوريا يونغفراو جراند • إنترلاكن، سويسرا",
+        price: 3420,
+        currency: "ر.س",
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80",
+        amenities: ["إطلالة جبال الألب", "سبا Nescens", "إفطار سويسري", "Wi-Fi مجاني"]
+      },
+      {
+        id: "SWZ-02",
+        country: "سويسرا",
+        title: "جناح ألبيني فاخر بإطلالة قمة ماترهورن",
+        hotel: "فندق ذا أومنيا • زرمات، سويسرا",
+        price: 4190,
+        currency: "ر.س",
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",
+        amenities: ["شرفة على ماترهورن", "مسبح داخلي وخارجي", "نقل كهربائي", "Wi-Fi"]
+      },
+      {
+        id: "NOR-01",
+        country: "النرويج",
+        title: "غرفة ديلوكس بإطلالة بانورامية على مضيق أوسلو",
+        hotel: "فندق ذا ثيف • أوسلو، النرويج",
+        price: 2180,
+        currency: "ر.س",
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
+        amenities: ["واجهة بحرية", "سبا اسكندنافي", "إفطار عضوي", "Wi-Fi مجاني"]
+      },
+      {
+        id: "NOR-02",
+        country: "النرويج",
+        title: "جناح مطل على مضيق يونيون الجبلي",
+        hotel: "فندق يونيون • جيرانجير، النرويج",
+        price: 1960,
+        currency: "ر.س",
+        badge: "★★★★☆",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+        amenities: ["إطلالة الفيورد", "حمامات حرارية", "إفطار مشمول", "Wi-Fi"]
+      },
+      {
+        id: "ITY-01",
+        country: "إيطاليا",
+        title: "جناح كلاسيكي بإطلالة مباشرة على بحيرة كومو",
+        hotel: "فندق فيلا ديستي • بحيرة كومو، إيطاليا",
+        price: 5390,
+        currency: "ر.س",
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80",
+        amenities: ["حدائق تاريخية", "مسبح عائم بالبحيرة", "إفطار إيطالي", "Wi-Fi"]
+      },
+      {
+        id: "ITY-02",
+        country: "إيطاليا",
+        title: "غرفة ديلوكس بشرفة مطلة على ساحل أمالفي",
+        hotel: "فندق سانتا كاترينا • أمالفي، إيطاليا",
+        price: 4650,
+        currency: "ر.س",
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1533676802871-eca1ae998cd5?auto=format&fit=crop&w=900&q=80",
+        amenities: ["مصعد خاص للشاطئ", "شرفة بحرية", "إفطار مشمول", "Wi-Fi"]
+      },
+      {
+        id: "TRK-01",
+        country: "تركيا",
+        title: "غرفة ديلوكس بإطلالة مباشرة على مضيق البوسفور",
+        hotel: "فندق فور سيزونز البوسفور • إسطنبول، تركيا",
+        price: 3150,
+        currency: "ر.س",
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=900&q=80",
+        amenities: ["إطلالة البوسفور", "حمام تركي فاخر", "تراس خارجي", "Wi-Fi مجاني"]
+      },
+      {
+        id: "TRK-02",
+        country: "تركيا",
+        title: "جناح جونيور بإطلالة البحر المتوسط",
+        hotel: "منتجع ماكس رويال • بيليك أنطاليا، تركيا",
+        price: 2790,
+        currency: "ر.س",
+        badge: "★★★★★",
+        source: "Official Rate • SAR",
+        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+        amenities: ["شاطئ خاص", "مسابح متعددة", "إقامة شاملة فاخرة", "Wi-Fi"]
       }
     ];
 
     let activeRoomsList = [...globalRoomsCatalog];
     let selectedRoom = null;
+    let selectedCountry = "الكل";
 
-    // تهيئة التواريخ الافتراضية بشكل صحيح (اليوم وغداً)
     function initDefaultDates() {
       const today = new Date();
       const tomorrow = new Date(today);
@@ -781,7 +1065,6 @@
       });
     }
 
-    // دالة آمنة لتنسيق النصوص لمنع أي أخطاء XSS أو رموز غير صالحة
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -791,7 +1074,57 @@
         .replace(/'/g, "&#039;");
     }
 
-    // جلب الغرف من API عالمي أو القائمة المحلية المحدثة مع التحقق من صحة البيانات
+    function renderDestinationsSection() {
+      const destGrid = document.getElementById("destinationsGrid");
+      const filterBar = document.getElementById("destFilterBar");
+
+      destGrid.innerHTML = touristDestinations
+        .map((dest) => {
+          const count = globalRoomsCatalog.filter((r) => r.country === dest.country).length;
+          const isActive = selectedCountry === dest.country ? "active" : "";
+          return `
+            <div class="dest-card ${isActive}" data-country="${escapeHtml(dest.country)}">
+              <img src="${escapeHtml(dest.image)}" alt="${escapeHtml(dest.country)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_ROOM_IMAGE}';" />
+              <div class="dest-overlay">
+                <div class="dest-name">${escapeHtml(dest.country)}</div>
+                <div class="dest-count">${escapeHtml(dest.subtitle)} (${count} فنادق)</div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const chips = ["الكل", ...touristDestinations.map((d) => d.country)];
+      filterBar.innerHTML = chips
+        .map((c) => {
+          const activeClass = selectedCountry === c ? "active" : "";
+          return `<button type="button" class="filter-chip ${activeClass}" data-filter-country="${escapeHtml(c)}">${escapeHtml(c)}</button>`;
+        })
+        .join("");
+    }
+
+    document.getElementById("destinationsGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".dest-card");
+      if (!card) return;
+      const country = card.getAttribute("data-country");
+      selectDestinationCountry(country);
+      document.getElementById("rooms").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("destFilterBar").addEventListener("click", (e) => {
+      const chip = e.target.closest(".filter-chip");
+      if (!chip) return;
+      const country = chip.getAttribute("data-filter-country");
+      selectDestinationCountry(country);
+    });
+
+    function selectDestinationCountry(country) {
+      selectedCountry = country;
+      document.getElementById("destination").value = country === "الكل" ? "" : country;
+      renderDestinationsSection();
+      loadRooms(country === "الكل" ? "" : country);
+    }
+
     async function loadRooms(searchTerm = "") {
       const grid = document.getElementById("roomsGrid");
       const statusEl = document.getElementById("feedStatus");
@@ -817,7 +1150,8 @@
         ? activeRoomsList.filter(
             (r) =>
               (r.title && r.title.toLowerCase().includes(query)) ||
-              (r.hotel && r.hotel.toLowerCase().includes(query))
+              (r.hotel && r.hotel.toLowerCase().includes(query)) ||
+              (r.country && r.country.toLowerCase().includes(query))
           )
         : activeRoomsList;
 
@@ -873,11 +1207,12 @@
     }
 
     function resetSearch() {
+      selectedCountry = "الكل";
       document.getElementById("destination").value = "";
+      renderDestinationsSection();
       loadRooms("");
     }
 
-    // ربط أزرار الحجز عبر Event Delegation لتفادي أخطاء علامات التنصيص في الأسماء
     document.getElementById("roomsGrid").addEventListener("click", (e) => {
       const btn = e.target.closest(".btn-book");
       if (!btn) return;
@@ -1017,10 +1352,13 @@
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const q = document.getElementById("destination").value;
+      selectedCountry = "الكل";
+      renderDestinationsSection();
       loadRooms(q);
     });
 
     initDefaultDates();
+    renderDestinationsSection();
     loadRooms();
   </script>
 </body>
