@@ -1,520 +1,554 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>استوديو الشرح البصري السريع - YouTube Shorts</title>
-    <style>
-        :root {
-            --primary: #f59e0b;
-            --secondary: #0ea5e9;
-            --bg: #090d16;
-            --card: #111827;
-            --border: #1f2937;
-            --text: #f8fafc;
-        }
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 1020px;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 350px;
-            gap: 24px;
-            margin-top: 10px;
-        }
-        @media (max-width: 850px) {
-            .container { grid-template-columns: 1fr; }
-        }
-        .controls {
-            background: var(--card);
-            padding: 24px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-        h1 { margin: 0 0 6px 0; font-size: 1.5rem; color: #38bdf8; display: flex; align-items: center; gap: 8px; }
-        p.subtitle { color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px; }
-        label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 0.9rem; color: #e2e8f0; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد علي - وجهتك حول العالم</title>
+  <style>
+    :root {
+      --bg-primary: #0b0d12;
+      --bg-secondary: #131722;
+      --bg-card: #181d2a;
+      --gold: #d4af37;
+      --gold-hover: #e5c158;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text-main: #f5f5f7;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(212, 175, 55, 0.25);
+      --badge-green: #16a34a;
+    }
 
-        textarea {
-            width: 100%;
-            height: 165px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            color: #fff;
-            padding: 14px;
-            font-size: 1rem;
-            resize: vertical;
-            margin-bottom: 14px;
-            line-height: 1.7;
-        }
-        textarea:focus, select:focus, input:focus { outline: none; border-color: #38bdf8; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
 
-        .options-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-        select, input[type="file"] {
-            width: 100%;
-            padding: 10px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 0.9rem;
-        }
-        .info-box {
-            background: rgba(14, 165, 233, 0.1);
-            border: 1px solid rgba(14, 165, 233, 0.3);
-            padding: 12px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            color: #bae6fd;
-            margin-bottom: 16px;
-            line-height: 1.5;
-        }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
 
-        .btn-group { display: flex; flex-direction: column; gap: 10px; }
-        button {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
-            font-size: 1.05rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-preview { background: #0ea5e9; color: white; }
-        .btn-preview:hover { background: #0284c7; }
-        .btn-export { background: linear-gradient(135deg, #f59e0b, #ea580c); color: white; }
-        .btn-export:hover { filter: brightness(1.1); }
-        button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-        .preview-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            background: var(--card);
-            padding: 18px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
-        canvas {
-            width: 270px;
-            height: 480px;
-            border-radius: 14px;
-            background: #000;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-        }
-        .status {
-            margin-top: 12px;
-            font-size: 0.9rem;
-            font-weight: bold;
-            color: #38bdf8;
-            text-align: center;
-            min-height: 22px;
-        }
-    </style>
+    /* Header */
+    header {
+      background-color: rgba(11, 13, 18, 0.95);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-crest {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: var(--gold-soft);
+    }
+
+    .brand-title {
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .btn-login {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-login:hover {
+      background: var(--gold);
+      color: #0b0d12;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 90px 20px 70px;
+      text-align: center;
+      background: radial-gradient(circle at top, #1f2638 0%, #0b0d12 75%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    /* Search Bar */
+    .search-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr auto;
+      gap: 12px;
+      max-width: 1050px;
+      margin: 0 auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      background: var(--bg-primary);
+      border: 1px solid #262d3d;
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+
+    .field label {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .field input,
+    .field select {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .field select option {
+      background: var(--bg-secondary);
+      color: var(--text-main);
+    }
+
+    .btn-search {
+      background: var(--gold);
+      color: #0b0d12;
+      border: none;
+      border-radius: 10px;
+      padding: 0 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-search:hover {
+      background: var(--gold-hover);
+    }
+
+    /* Rooms Section */
+    .rooms-section {
+      padding: 60px 0 80px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      color: var(--text-main);
+    }
+
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      display: inline-block;
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 24px;
+    }
+
+    .room-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .room-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .room-visual {
+      height: 185px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+    }
+
+    .badge-live {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(22, 163, 74, 0.92);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .room-destination {
+      background: rgba(11, 13, 18, 0.8);
+      color: var(--gold);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .room-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .room-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .room-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .room-price span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .amenity-tag {
+      background: var(--bg-primary);
+      color: var(--text-muted);
+      border: 1px solid #262d3d;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .btn-book {
+      margin-top: auto;
+      width: 100%;
+      background: var(--gold);
+      color: #0b0d12;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-book:hover {
+      background: var(--gold-hover);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .search-box {
+        grid-template-columns: 1fr;
+      }
+      .btn-search {
+        padding: 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="container navbar">
+      <a href="#" class="brand">
+        <div class="brand-crest">م ع</div>
+        <span class="brand-title">محمد علي - وجهتك حول العالم</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">الرئيسية</a></li>
+        <li><a href="#rooms">الفنادق</a></li>
+        <li><a href="#rooms">الغرف والأجنحة</a></li>
+        <li><a href="#rooms">العروض</a></li>
+        <li><a href="#footer">اتصل بنا</a></li>
+      </ul>
+      <button class="btn-login" onclick="alert('مرحباً بك في بوابة محمد علي - وجهتك حول العالم')">تسجيل الدخول</button>
+    </div>
+  </header>
 
+  <section class="hero">
     <div class="container">
-        <div class="controls">
-            <h1>⚙️ مولّد مقاطع الشرح السريع (Shorts)</h1>
-            <p class="subtitle">اكتب نص الشرح (كل جملة في سطر)، وسيقوم التطبيق برسم المشاهد تلقائياً وتوليد الصوت ودمجهما معاً.</p>
-            
-            <label for="scriptInput">✍️ نص الشرح (كل سطر يمثل مشهداً بصرياً مستقلاً):</label>
-            <textarea id="scriptInput">لو مديت ماسورة في قاع البحر من شاطئ لشاطئ تقدر تعدي بدون ما تتبلل!
-بس المشكلة إن الماسورة مليانة هواء فتطفو فوق زي الفلينة.
-ولو نزلتها على عمق 40 متر كل متر مربع فوقه 40 طن موية فتنعفس زي العلبة!
-عشان كذا تبني نفق خرسانة مسلحة جدرانه سميكة على البر في حوض ناشف.
-وتقفل طرفيه بجدارين حديد وتفتح البحر عليه فيطفو وتسحبه القاطرات لمكانه!
-وتعبي خزاناته موية فيغوص بدقة مليمترات ويضغط البحر المطاط لين يقفل النفق!</textarea>
+      <h1>محمد علي - وجهتك حول العالم</h1>
+      <p>اكتشف أرقى الفنادق والأجنحة الفاخرة حول العالم بتجربة حجز استثنائية وتحديث فوري لتوافر الغرف</p>
 
-            <div class="options-grid">
-                <div>
-                    <label for="visualMode">🎬 أسلوب المشاهد البصرية:</label>
-                    <select id="visualMode">
-                        <option value="auto_ai" selected>✨ توليد مشاهد تلقائية من النص (مجاني)</option>
-                        <option value="custom_media">🖼️ استخدام صور/فيديوهات أرفعها بنفسي</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="voiceSelect">🎙️ صوت المعلّق العربي:</label>
-                    <select id="voiceSelect">
-                        <option value="ar-SA-HamedNeural" selected>🇸🇦 حامد - السعودية (سرد حماسي)</option>
-                        <option value="ar-SA-ZariyahNeural">🇸🇦 زارية - السعودية</option>
-                        <option value="ar-EG-ShakirNeural">🇪🇬 شاكر - مصر</option>
-                        <option value="ar-AE-HamdanNeural">🇦🇪 حمدان - الإمارات</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="paceSelect">⚡ إيقاع وسرعة الشرح:</label>
-                    <select id="paceSelect">
-                        <option value="fast" selected>سريع ومشدود (أسلوب الشورتس)</option>
-                        <option value="normal">متوسط (شرح هادئ)</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="mediaUpload">📁 رفع صور/مقاطع إضافية (اختياري):</label>
-                    <input type="file" id="mediaUpload" accept="image/*" multiple onchange="handleImagesUpload(event)">
-                </div>
-            </div>
-
-            <div class="info-box">
-                💡 <b>كيف يعمل التوليد التلقائي؟</b> يقرأ التطبيق كلمات كل جملة (مثل: <i>بحر، نفق، خرسانة، طن، سيارات، فضاء، كهرباء</i>)، ويجلب مشاهد بصرية مطابقة لكل جملة تلقائياً مع حركة تقريب سينمائية (Ken Burns Zoom) وصوت معلق عربي متزامن!
-            </div>
-
-            <div class="btn-group">
-                <button class="btn-preview" id="previewBtn" onclick="buildAndPlay(false)">▶️ توليد ومعاينة الفيديو الآن</button>
-                <button class="btn-export" id="exportBtn" onclick="buildAndPlay(true)">⬇️ توليد وحفظ الفيديو النهائي (MP4/WebM)</button>
-            </div>
+      <form class="search-box" id="searchForm">
+        <div class="field">
+          <label for="destination">الوجهة أو الفندق</label>
+          <input type="text" id="destination" placeholder="مثال: الرياض، دبي، جدة، باريس..." />
         </div>
-
-        <div class="preview-box">
-            <canvas id="videoCanvas" width="720" height="1280"></canvas>
-            <div class="status" id="statusText">جاهز لتحويل شرحك إلى فيديو ✨</div>
+        <div class="field">
+          <label for="checkin">تاريخ الوصول</label>
+          <input type="date" id="checkin" />
         </div>
+        <div class="field">
+          <label for="checkout">تاريخ المغادرة</label>
+          <input type="date" id="checkout" />
+        </div>
+        <div class="field">
+          <label for="guests">النزلاء والغرف</label>
+          <select id="guests">
+            <option value="2">2 بالغين • غرفة واحدة</option>
+            <option value="1">1 بالغ • غرفة واحدة</option>
+            <option value="4">4 نزلاء • جناح عائلي</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-search">ابحث الآن</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="container rooms-section" id="rooms">
+    <div class="section-header">
+      <h2>تحديث بيانات جلب الغرف المتاحة</h2>
+      <div class="live-status">
+        <span class="dot"></span>
+        <span id="lastUpdated">جاري جلب أحدث البيانات...</span>
+      </div>
     </div>
 
-    <script>
-        const canvas = document.getElementById('videoCanvas');
-        const ctx = canvas.getContext('2d');
-        const statusText = document.getElementById('statusText');
-        const previewBtn = document.getElementById('previewBtn');
-        const exportBtn = document.getElementById('exportBtn');
-        let uploadedImages = [];
+    <div class="rooms-grid" id="roomsGrid"></div>
+  </main>
 
-        function handleImagesUpload(e) {
-            const files = Array.from(e.target.files);
-            uploadedImages = [];
-            files.forEach(file => {
-                const img = new Image();
-                img.src = URL.createObjectURL(file);
-                uploadedImages.push(img);
-            });
-            if (uploadedImages.length > 0) {
-                document.getElementById('visualMode').value = 'custom_media';
-                statusText.innerText = `🖼️ تم تحميل ${uploadedImages.length} صور بنجاح!`;
-            }
+  <footer id="footer">
+    <div class="container">
+      <p>© 2026 محمد علي - وجهتك حول العالم. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    // مصدر بيانات جلب الغرف المحدث (قابل للربط المباشر مع أي API خارجي)
+    const ROOMS_API_ENDPOINT = ""; // ضع رابط الـ API هنا عند الربط الفعلي
+
+    const updatedRoomsDataset = [
+      {
+        id: "RM-101",
+        title: "غرفة ديلوكس بإطلالة بانورامية",
+        destination: "الرياض • برج المملكة",
+        price: 1600,
+        currency: "ر.س",
+        status: "متاح الآن - تحديث فوري",
+        amenities: ["Wi-Fi فائق السرعة", "سرير King", "جاكوزي", "إفطار ملكي"],
+        gradient: "linear-gradient(135deg, #2b2316 0%, #141926 100%)"
+      },
+      {
+        id: "RM-102",
+        title: "جناح رئاسي خاص مع مسبح",
+        destination: "جدة • كورنيش أبحر",
+        price: 5200,
+        currency: "ر.س",
+        status: "متاح الآن - تحديث فوري",
+        amenities: ["مسبح خاص", "Wi-Fi", "سرير King", "خدمة كونسيرج"],
+        gradient: "linear-gradient(135deg, #1b2838 0%, #0f131c 100%)"
+      },
+      {
+        id: "RM-103",
+        title: "جناح بنتهاوس فاخر",
+        destination: "دبي • وسط المدينة",
+        price: 3800,
+        currency: "ر.س",
+        status: "متاح الآن - تحديث فوري",
+        amenities: ["إطلالة برج خليفة", "جاكوزي", "سرير King", "نقل VIP"],
+        gradient: "linear-gradient(135deg, #332614 0%, #161b29 100%)"
+      },
+      {
+        id: "RM-104",
+        title: "جناح ملكي بإطلالة بحرية",
+        destination: "العلا • منتجع الوادي",
+        price: 2450,
+        currency: "ر.س",
+        status: "متاح الآن - تحديث فوري",
+        amenities: ["شرفة خاصة", "Wi-Fi", "سرير King", "جلسة خارجية"],
+        gradient: "linear-gradient(135deg, #1e293b 0%, #0d1117 100%)"
+      }
+    ];
+
+    async function fetchAndRenderRooms(filterQuery = "") {
+      const grid = document.getElementById("roomsGrid");
+      const statusLabel = document.getElementById("lastUpdated");
+      let rooms = updatedRoomsDataset;
+
+      if (ROOMS_API_ENDPOINT) {
+        try {
+          const response = await fetch(ROOMS_API_ENDPOINT);
+          if (response.ok) {
+            rooms = await response.json();
+          }
+        } catch (err) {
+          console.warn("تعذر الاتصال بالـ API، تم استخدام البيانات المحلية المحدثة.", err);
         }
+      }
 
-        // ترجمة الكلمات المفتاحية العربية في الجملة إلى وصف بصري إنجليزي لتوليد صورة مطابقة مجاناً
-        function extractVisualPrompt(arabicSentence) {
-            const dictionary = {
-                'بحر': 'underwater ocean deep sea engineering 3d render',
-                'موية': 'water pressure waves underwater 3d simulation',
-                'نفق': 'underwater tunnel cross section engineering 3d cutaway',
-                'ماسورة': 'giant steel pipe underwater pipeline 3d visualization',
-                'خرسانة': 'massive concrete construction structure engineering 3d',
-                'حديد': 'heavy steel industrial wall construction 3d',
-                'سفن': 'cargo ship sailing on ocean surface 3d render',
-                'سيارات': 'cars driving inside modern illuminated tunnel 3d',
-                'فضاء': 'outer space rocket planets galaxy 3d render',
-                'قمر': 'moon surface astronaut space exploration 3d',
-                'شمس': 'sun solar energy flares space 3d render',
-                'كهرباء': 'high voltage electricity power grid 3d visualization',
-                'طائرة': 'airplane aerodynamics wind tunnel 3d simulation',
-                'محرك': 'mechanical engine gears cutaway 3d render',
-                'جسم': 'human body anatomy medical 3d visualization',
-                'قلب': 'human heart blood flow 3d medical animation',
-                'دماغ': 'human brain neurons glowing 3d render',
-                'أرض': 'planet earth layers core cutaway 3d',
-                'بركان': 'volcano eruption magma cross section 3d',
-                'برج': 'skyscraper engineering structure architecture 3d',
-                'جسر': 'suspension bridge engineering ocean 3d render'
-            };
+      const normalized = filterQuery.trim().toLowerCase();
+      const filteredRooms = normalized
+        ? rooms.filter(
+            (r) =>
+              r.title.toLowerCase().includes(normalized) ||
+              r.destination.toLowerCase().includes(normalized)
+          )
+        : rooms;
 
-            let matchedKeywords = [];
-            for (const [arKey, enVal] of Object.entries(dictionary)) {
-                if (arabicSentence.includes(arKey)) {
-                    matchedKeywords.push(enVal);
-                }
-            }
+      grid.innerHTML = filteredRooms
+        .map(
+          (room) => `
+          <article class="room-card">
+            <div class="room-visual" style="background: ${room.gradient};">
+              <span class="badge-live">${room.status}</span>
+              <span class="room-destination">${room.destination}</span>
+            </div>
+            <div class="room-body">
+              <h3 class="room-title">${room.title}</h3>
+              <div class="room-price">${room.price.toLocaleString("ar-SA")} ${room.currency} <span>/ ليلة</span></div>
+              <div class="amenities">
+                ${room.amenities.map((item) => `<span class="amenity-tag">${item}</span>`).join("")}
+              </div>
+              <button class="btn-book" onclick="bookRoom('${room.title}', ${room.price})">احجز الآن</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
 
-            if (matchedKeywords.length > 0) {
-                return matchedKeywords.slice(0, 2).join(', ') + ', cinematic lighting, unreal engine 5, vertical 9:16';
-            }
-            return 'futuristic 3d scientific engineering illustration, glowing dark blue background, cinematic lighting, high detail';
-        }
+      const now = new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
+      statusLabel.textContent = `مُحدّث تلقائياً (${filteredRooms.length} غرف متاحة • ${now})`;
+    }
 
-        // جلب صورة مولدة بالذكاء الاصطناعي مجاناً (Pollinations AI) لكل مشهد
-        function loadSceneImage(prompt, seed) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.crossOrigin = "anonymous";
-                const encodedPrompt = encodeURIComponent(prompt);
-                img.src = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=720&height=1280&nologo=true&seed=${seed}`;
-                
-                const timeout = setTimeout(() => resolve(null), 8000); // حد أقصى 8 ثواني للصورة
-                img.onload = () => {
-                    clearTimeout(timeout);
-                    resolve(img);
-                };
-                img.onerror = () => {
-                    clearTimeout(timeout);
-                    resolve(null);
-                };
-            });
-        }
+    function bookRoom(title, price) {
+      alert(`تم اختيار: ${title}
+السعر: ${price} ر.س / ليلة
+شكراً لاختيارك محمد علي - وجهتك حول العالم.`);
+    }
 
-        // جلب الصوت العربي الطبيعي
-        async function fetchArabicAudio(text, voiceName) {
-            const cleanText = text.replace(/[^\u0600-\u06FFa-zA-Z0-9\s؟!،.]/g, '').trim();
-            if (!cleanText) return null;
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = document.getElementById("destination").value;
+      fetchAndRenderRooms(query);
+    });
 
-            try {
-                const ttsUrl = `https://tts.travisvn.com/api/tts?text=${encodeURIComponent(cleanText)}&voice=${voiceName}`;
-                const response = await fetch(ttsUrl);
-                if (response.ok) {
-                    const blob = await response.blob();
-                    if (blob.size > 500) return blob;
-                }
-            } catch (e) {}
-
-            try {
-                const gUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=${encodeURIComponent(cleanText)}`;
-                const res = await fetch(gUrl);
-                if (res.ok) {
-                    const blob = await res.blob();
-                    if (blob.size > 500) return blob;
-                }
-            } catch (e) {}
-
-            return null;
-        }
-
-        function drawInitialScreen() {
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#38bdf8';
-            ctx.font = 'bold 38px Tahoma';
-            ctx.textAlign = 'center';
-            ctx.fillText('🎬 استوديو الشرح البصري', canvas.width / 2, canvas.height / 2 - 20);
-            ctx.fillStyle = '#94a3b8';
-            ctx.font = '26px Tahoma';
-            ctx.fillText('اكتب شرحك واضغط توليد الفيديو', canvas.width / 2, canvas.height / 2 + 35);
-        }
-        drawInitialScreen();
-
-        // تقسيم النص وعرضه بأسلوب الترجمة السريعة (Captions) في منتصف الشاشة
-        function drawDynamicCaptions(context, text, progress) {
-            const words = text.split(' ');
-            const lines = [];
-            let currentLine = '';
-
-            context.font = 'bold 48px Tahoma';
-            for (let i = 0; i < words.length; i++) {
-                const testLine = currentLine + words[i] + ' ';
-                if (context.measureText(testLine).width > 600 && i > 0) {
-                    lines.push(currentLine.trim());
-                    currentLine = words[i] + ' ';
-                } else {
-                    currentLine = testLine;
-                }
-            }
-            lines.push(currentLine.trim());
-
-            const lineHeight = 72;
-            const boxHeight = (lines.length * lineHeight) + 50;
-            const centerY = canvas.height * 0.55;
-
-            // خلفية داكنة أنيقة خلف الكلام لسهولة القراءة
-            context.fillStyle = 'rgba(9, 13, 22, 0.78)';
-            context.beginPath();
-            context.roundRect(40, centerY - (boxHeight / 2), canvas.width - 80, boxHeight, 24);
-            context.fill();
-            context.lineWidth = 3;
-            context.strokeStyle = 'rgba(245, 158, 11, 0.6)';
-            context.stroke();
-
-            // تمييز الكلمات تدريجياً مع تقدم الصوت (أسلوب الشورتس الاحترافي)
-            const activeWordIndex = Math.floor(progress * words.length);
-            let wordCounter = 0;
-
-            context.textAlign = 'center';
-            for (let i = 0; i < lines.length; i++) {
-                const lineY = centerY - ((lines.length - 1) * lineHeight) / 2 + (i * lineHeight) + 15;
-                // تلوين السطر النشط باللون الأصفر الذهبي لجذب الانتباه
-                const lineWordsCount = lines[i].split(' ').length;
-                if (activeWordIndex >= wordCounter && activeWordIndex < wordCounter + lineWordsCount) {
-                    context.fillStyle = '#fbbf24';
-                } else {
-                    context.fillStyle = '#ffffff';
-                }
-                context.fillText(lines[i], canvas.width / 2, lineY);
-                wordCounter += lineWordsCount;
-            }
-        }
-
-        async function buildAndPlay(isExporting) {
-            const rawText = document.getElementById('scriptInput').value.trim();
-            if (!rawText) {
-                alert('يرجى كتابة نص الشرح أولاً!');
-                return;
-            }
-
-            const scenes = rawText.split('\n').map(s => s.trim()).filter(s => s.length > 0);
-            const visualMode = document.getElementById('visualMode').value;
-            const voiceName = document.getElementById('voiceSelect').value;
-            const pace = document.getElementById('paceSelect').value;
-            const playbackRate = pace === 'fast' ? 1.15 : 1.0;
-
-            previewBtn.disabled = true;
-            exportBtn.disabled = true;
-
-            const sceneData = [];
-
-            // 1. توليد الصور والصوت لكل جملة مسبقاً
-            for (let i = 0; i < scenes.length; i++) {
-                statusText.innerText = `⏳ جاري توليد مشهد (${i + 1} من ${scenes.length}): الصوت والصورة...`;
-                
-                // جلب الصوت
-                const audioBlob = await fetchArabicAudio(scenes[i], voiceName);
-                let audioObj = null;
-                if (audioBlob) {
-                    audioObj = new Audio(URL.createObjectURL(audioBlob));
-                    audioObj.crossOrigin = "anonymous";
-                    audioObj.playbackRate = playbackRate;
-                    await new Promise(r => { audioObj.onloadedmetadata = r; audioObj.onerror = r; });
-                }
-
-                // جلب أو اختيار الصورة
-                let sceneImg = null;
-                if (visualMode === 'custom_media' && uploadedImages.length > 0) {
-                    sceneImg = uploadedImages[i % uploadedImages.length];
-                } else {
-                    const prompt = extractVisualPrompt(scenes[i]);
-                    sceneImg = await loadSceneImage(prompt, 100 + i);
-                }
-
-                sceneData.push({ text: scenes[i], audio: audioObj, image: sceneImg });
-            }
-
-            // 2. تجهيز التسجيل والدمج
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const audioDest = audioCtx.createMediaStreamDestination();
-            let mediaRecorder;
-            let recordedChunks = [];
-
-            if (isExporting) {
-                statusText.innerText = '🎬 جاري تجميع وتصدير الفيديو النهائي...';
-                const canvasStream = canvas.captureStream(30);
-                const combinedTracks = [...canvasStream.getVideoTracks(), ...audioDest.stream.getAudioTracks()];
-                const finalStream = new MediaStream(combinedTracks);
-
-                mediaRecorder = new MediaRecorder(finalStream, { mimeType: 'video/webm' });
-                mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
-                mediaRecorder.onstop = () => {
-                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'explainer-short-' + Date.now() + '.webm';
-                    a.click();
-                    statusText.innerText = '✅ تم توليد وتحميل الفيديو بنجاح!';
-                    previewBtn.disabled = false;
-                    exportBtn.disabled = false;
-                };
-                mediaRecorder.start();
-            } else {
-                statusText.innerText = '▶️ جاري عرض الفيديو المُولّد...';
-            }
-
-            // 3. تشغيل المشاهد المتتابعة
-            for (let i = 0; i < sceneData.length; i++) {
-                const item = sceneData[i];
-                let duration = 3500;
-
-                if (item.audio && item.audio.duration && !isNaN(item.audio.duration)) {
-                    duration = ((item.audio.duration / playbackRate) * 1000) + 150;
-                    const source = audioCtx.createMediaElementSource(item.audio);
-                    source.connect(audioDest);
-                    source.connect(audioCtx.destination);
-                    item.audio.play();
-                } else if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const u = new SpeechSynthesisUtterance(item.text);
-                    u.lang = 'ar-SA';
-                    u.rate = playbackRate;
-                    window.speechSynthesis.speak(u);
-                }
-
-                await renderExplainerScene(item.text, item.image, i + 1, sceneData.length, duration);
-            }
-
-            if (isExporting && mediaRecorder.state !== 'inactive') {
-                mediaRecorder.stop();
-            } else {
-                statusText.innerText = '✨ اكتمل العرض!';
-                previewBtn.disabled = false;
-                exportBtn.disabled = false;
-            }
-        }
-
-        function renderExplainerScene(text, image, sceneNum, totalScenes, duration) {
-            return new Promise(resolve => {
-                const startTime = performance.now();
-
-                function animate(currentTime) {
-                    const elapsed = currentTime - startTime;
-                    const progress = Math.min(elapsed / duration, 1);
-
-                    // رسم الخلفية مع حركة تقريب سينمائية بطيئة (Zoom In)
-                    if (image && image.complete && image.naturalWidth > 0) {
-                        const scale = 1.0 + (progress * 0.12); // تكبير تدريجي بنسبة 12%
-                        const w = canvas.width * scale;
-                        const h = canvas.height * scale;
-                        const x = -(w - canvas.width) / 2;
-                        const y = -(h - canvas.height) / 2;
-                        ctx.drawImage(image, x, y, w, h);
-                    } else {
-                        // خلفية هندسية احتياطية متدرجة إذا تعذر تحميل الصورة
-                        const grad = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 50, canvas.width/2, canvas.height/2, 800);
-                        grad.addColorStop(0, '#1e3a8a');
-                        grad.addColorStop(1, '#090d16');
-                        ctx.fillStyle = grad;
-                        ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    }
-
-                    // تظليل خفيف لزيادة تباين النص
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                    // شريط التقدم العلوي
-                    ctx.fillStyle = 'rgba(255,255,255,0.25)';
-                    ctx.fillRect(30, 40, canvas.width - 60, 8);
-                    ctx.fillStyle = '#f59e0b';
-                    const totalProgress = ((sceneNum - 1) + progress) / totalScenes;
-                    ctx.fillRect(30, 40, (canvas.width - 60) * totalProgress, 8);
-
-                    // كتابة النص بأسلوب الشورتس الديناميكي
-                    drawDynamicCaptions(ctx, text, progress);
-
-                    if (progress < 1) {
-                        requestAnimationFrame(animate);
-                    } else {
-                        resolve();
-                    }
-                }
-                requestAnimationFrame(animate);
-            });
-        }
-    </script>
+    fetchAndRenderRooms();
+  </script>
 </body>
 </html>
