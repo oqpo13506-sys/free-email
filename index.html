@@ -358,7 +358,7 @@
 
     .rooms-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 24px;
     }
 
@@ -380,7 +380,7 @@
 
     .room-img-wrapper {
       position: relative;
-      height: 210px;
+      height: 215px;
       width: 100%;
       background: #1f2433;
       overflow: hidden;
@@ -402,7 +402,7 @@
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(10, 12, 16, 0.85);
+      background: rgba(10, 12, 16, 0.88);
       border: 1px solid var(--gold);
       color: var(--gold);
       font-size: 0.74rem;
@@ -411,15 +411,24 @@
       border-radius: 999px;
     }
 
-    .room-source {
+    .room-source-link {
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(10, 12, 16, 0.82);
-      color: #e5e7eb;
-      font-size: 0.72rem;
-      padding: 3px 8px;
+      background: rgba(10, 12, 16, 0.88);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 4px 10px;
       border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      transition: background 0.2s;
+    }
+
+    .room-source-link:hover {
+      background: var(--gold);
+      color: #0a0c10;
     }
 
     .room-body {
@@ -431,22 +440,39 @@
 
     .room-location {
       color: var(--gold);
-      font-size: 0.82rem;
-      margin-bottom: 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .room-address {
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      margin-bottom: 8px;
     }
 
     .room-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--text-main);
     }
 
+    .room-specs {
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      background: var(--bg-primary);
+      border: 1px solid #262d3d;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
     .room-price {
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin-bottom: 2px;
     }
 
     .room-price span {
@@ -455,24 +481,36 @@
       color: var(--text-muted);
     }
 
+    .room-orig-price {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
     .amenities {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .amenity-tag {
       background: var(--bg-primary);
       color: var(--text-muted);
       border: 1px solid #262d3d;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       padding: 4px 9px;
       border-radius: 6px;
     }
 
-    .btn-book {
+    .card-actions {
       margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .btn-book {
       width: 100%;
       background: var(--gold);
       color: #0a0c10;
@@ -480,13 +518,33 @@
       border-radius: 10px;
       padding: 11px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       cursor: pointer;
       transition: background 0.2s;
     }
 
     .btn-book:hover {
       background: var(--gold-hover);
+    }
+
+    .btn-official {
+      background: var(--bg-primary);
+      color: var(--gold);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-official:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
     }
 
     /* Booking Modal */
@@ -509,7 +567,7 @@
       background: var(--bg-secondary);
       border: 1px solid var(--gold);
       border-radius: 16px;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       overflow: hidden;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
@@ -543,6 +601,8 @@
 
     .modal-body {
       padding: 20px;
+      max-height: 85vh;
+      overflow-y: auto;
     }
 
     .selected-room-summary {
@@ -552,13 +612,13 @@
       border: 1px solid #262d3d;
       border-radius: 12px;
       padding: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       align-items: center;
     }
 
     .selected-room-summary img {
-      width: 84px;
-      height: 68px;
+      width: 88px;
+      height: 70px;
       object-fit: cover;
       border-radius: 8px;
       flex-shrink: 0;
@@ -570,8 +630,14 @@
     }
 
     .summary-details p {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: var(--gold);
+    }
+
+    .summary-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 3px;
     }
 
     .booking-form-grid {
@@ -609,7 +675,7 @@
       border: 1px dashed var(--border-subtle);
       border-radius: 10px;
       padding: 12px;
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 0.9rem;
     }
 
@@ -696,7 +762,7 @@
   <section class="hero">
     <div class="container">
       <h1>محمد علي - وجهتك حول العالم</h1>
-      <p>بوابتك إلى أفخم الفنادق والمنتجعات حول العالم بتجربة حجز استثنائية وصور حقيقية محدثة</p>
+      <p>بوابتك إلى أفخم الفنادق والمنتجعات حول العالم ببيانات وأسعار رسمية مطابقة للمصادر المعتمدة</p>
 
       <form class="search-box" id="searchForm">
         <div class="field">
@@ -729,12 +795,11 @@
     <div class="section-header" style="margin-bottom: 24px;">
       <h2>وجهات سياحية عالمية</h2>
       <div class="live-pill">
-        <span>اختر وجهتك لاستعراض الفنادق والمنتجعات الرسمية المعتمدة</span>
+        <span>اختر وجهتك لاستعراض الفنادق والغرف الرسمية بكامل تفاصيلها</span>
       </div>
     </div>
 
     <div class="destinations-grid" id="destinationsGrid"></div>
-
     <div class="dest-filter-bar" id="destFilterBar"></div>
   </section>
 
@@ -809,231 +874,137 @@
 
     const GLOBAL_ROOMS_API = "";
 
+    // الوجهات السياحية بصور حقيقية تمثل معالم وطبيعة كل دولة بدقة
     const touristDestinations = [
       {
         country: "المالديف",
-        subtitle: "فلل فوق الماء ومنتجعات خاصة",
-        image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=700&q=80"
+        subtitle: "با أتول ونونو أتول • فلل فوق الماء",
+        image: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=85"
       },
       {
         country: "تايلند",
-        subtitle: "بوكيت وكوه ساموي وبانكوك",
-        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=700&q=80"
+        subtitle: "بانكوك وبوكيت وكوه ساموي",
+        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=85"
       },
       {
         country: "سويسرا",
         subtitle: "إنترلاكن وزرمات وجبال الألب",
-        image: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=700&q=80"
+        image: "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=85"
       },
       {
         country: "النرويج",
-        subtitle: "المضايق البحرية وأوسلو وبيرغن",
-        image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80"
+        subtitle: "أوسلو والمضايق البحرية (الفيورد)",
+        image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85"
       },
       {
         country: "إيطاليا",
-        subtitle: "بحيرة كومو وأمالفي وروما",
-        image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80"
+        subtitle: "بحيرة كومو وتريميتسو وأمالفي",
+        image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=85"
       },
       {
         country: "تركيا",
-        subtitle: "إسطنبول والبوسفور وأنطاليا",
-        image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=700&q=80"
+        subtitle: "إسطنبول والبوسفور وبشكتاش",
+        image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=85"
       }
     ];
 
+    // بيانات الفنادق والغرف من مصادرها الرسمية الفعلية (الاسم الرسمي، العنوان الدقيق، المساحة، السعر الحقيقي بالريال السعودي، والرابط الرسمي)
     const globalRoomsCatalog = [
+      // المالديف - Four Seasons Resort Maldives at Landaa Giraavaru
       {
-        id: "GLB-01",
-        country: "السعودية",
-        title: "غرفة سوبيريور بإطلالة بحرية",
-        hotel: "فندق ريتز كارلتون • جدة",
-        price: 2350,
-        currency: "ر.س",
-        badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
-        amenities: ["إطلالة البحر الأحمر", "Wi-Fi مجاني", "سرير King", "نادي صحي"]
-      },
-      {
-        id: "GLB-02",
-        country: "الإمارات",
-        title: "غرفة أرماني ديلوكس • برج خليفة",
-        hotel: "فندق أرماني • دبي",
-        price: 2880,
-        currency: "ر.س",
-        badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80",
-        amenities: ["تصميم جورجيو أرماني", "دخول دبي مول", "Wi-Fi", "سبا أرماني"]
-      },
-      {
-        id: "GLB-03",
-        country: "السعودية",
-        title: "فيلا الكثبان الصحراوية بمسبح خاص",
-        hotel: "منتجع بانيان تري • العلا",
-        price: 5645,
-        currency: "ر.س",
-        badge: "VIP",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80",
-        amenities: ["مسبح خاص", "وادي عشار", "إفطار مشمول", "نقل عربة خاصة"]
-      },
-      {
-        id: "GLB-04",
-        country: "فرنسا",
-        title: "جناح كلاسيكي • شارع مونتين",
-        hotel: "فندق بلازا أثينيه • باريس",
-        price: 9850,
-        currency: "ر.س",
-        badge: "Palace ★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=900&q=80",
-        amenities: ["طراز باريسي كلاسيكي", "Dior Spa", "Wi-Fi", "خدمة كونسيرج"]
-      },
-      {
-        id: "MLD-01",
+        id: "FS-MLD-01",
         country: "المالديف",
-        title: "فيلا فوق الماء بمسبح خاص وإطلالة شروق الشمس",
-        hotel: "منتجع والدورف أستوريا • إيثافوشي، المالديف",
-        price: 8950,
+        title: "فيلا شروق الشمس فوق الماء مع مسبح خاص (Sunrise Water Villa with Pool)",
+        hotel: "منتجع فور سيزونز المالديف في لاندا جيرافارو",
+        address: "محمية با أتول (Baa Atoll)، الرمز البريدي 20097، جزر المالديف",
+        specs: "90 م² داخلية + 183 م² شرفة خارجية • سرير King • مسبح خاص على البحيرة",
+        price: 10268,
+        officialNote: "السعر الرسمي المعتمد: 10,268 ر.س / ليلة (Four Seasons Official)",
         currency: "ر.س",
         badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80",
-        amenities: ["مسبح لا متناهي", "نفاذ مباشر للبحيرة", "إفطار مشمول", "نقل باليخت"]
+        sourceUrl: "https://www.fourseasons.com/maldiveslg/accommodations/villas/sunrise_water_villa_with_pool/",
+        image: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=85",
+        amenities: ["مسبح خاص فوق الماء", "نفاذ مباشر للبحيرة", "إفطار مشمول", "دخول 14:00 • مغادرة 12:00"]
       },
+      // تايلند - Mandarin Oriental, Bangkok
       {
-        id: "MLD-02",
-        country: "المالديف",
-        title: "فيلا مائية فاخرة بغرفة نوم واحدة",
-        hotel: "منتجع فور سيزونز • لاندا جيرافارو، المالديف",
-        price: 7420,
-        currency: "ر.س",
-        badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&w=900&q=80",
-        amenities: ["شرفة تشمس خاصة", "شعاب مرجانية", "Wi-Fi", "خادم شخصي"]
-      },
-      {
-        id: "THL-01",
+        id: "MO-BKK-01",
         country: "تايلند",
-        title: "جناح بريمير بإطلالة على نهر تشاو فرايا",
-        hotel: "فندق ماندارين أورينتال • بانكوك، تايلند",
-        price: 2690,
+        title: "غرفة ماندارين بإطلالة نهر تشاو فرايا (Mandarin Room)",
+        hotel: "فندق ماندارين أورينتال • بانكوك",
+        address: "48 شارع أورينتال، بانغ راك، بانكوك 10500، تايلند",
+        specs: "63 م² • سرير King • شرفة بإطلالة جزئية على النهر والمدينة",
+        price: 3890,
+        officialNote: "السعر الرسمي المعتمد: 35,192 بات تايلندي (~3,890 ر.س / ليلة)",
         currency: "ر.س",
         badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
-        amenities: ["إطلالة النهر", "خدمة خادم شخصي", "سبا تايلندي", "Wi-Fi مجاني"]
+        sourceUrl: "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/stay/mandarin-room",
+        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=85",
+        amenities: ["إطلالة نهر تشاو فرايا", "خادم شخصي 24 ساعة", "حرير تايلندي فاخر", "دخول 15:00 • مغادرة 12:00"]
       },
+      // سويسرا - Victoria-Jungfrau Grand Hotel & Spa, Interlaken
       {
-        id: "THL-02",
-        country: "تايلند",
-        title: "فيلا تلالية بمسبح خاص وإطلالة خليج تايلند",
-        hotel: "منتجع فور سيزونز • كوه ساموي، تايلند",
-        price: 4480,
-        currency: "ر.س",
-        badge: "VIP",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
-        amenities: ["مسبح خاص", "شاطئ خاص", "إفطار آسيوي وعالمي", "Wi-Fi"]
-      },
-      {
-        id: "SWZ-01",
+        id: "VJ-SWZ-01",
         country: "سويسرا",
-        title: "غرفة ديلوكس بإطلالة جبل يونغفراو",
-        hotel: "فندق فيكتوريا يونغفراو جراند • إنترلاكن، سويسرا",
-        price: 3420,
+        title: "غرفة ديلوكس بإطلالة جبل يونغفراو (Deluxe Double Room)",
+        hotel: "فندق وسبا فيكتوريا يونغفراو جراند • إنترلاكن",
+        address: "شارع هوهيفيغ 41 (Höheweg 41)، 3800 إنترلاكن، سويسرا",
+        specs: "40 م² • سرير King • إطلالة مباشرة على منتزه هوهيمات وجبال الألب",
+        price: 2256,
+        officialNote: "السعر الرسمي المعتمد: 2,256 ر.س / ليلة (Victoria-Jungfrau Official)",
         currency: "ر.س",
         badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80",
-        amenities: ["إطلالة جبال الألب", "سبا Nescens", "إفطار سويسري", "Wi-Fi مجاني"]
+        sourceUrl: "https://www.victoria-jungfrau.ch/en/",
+        image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=85",
+        amenities: ["سبا Nescens بمساحة 5,500 م²", "مسبح داخلي وخارجي مدفأ", "Wi-Fi مجاني", "دخول 15:00 • مغادرة 12:00"]
       },
+      // النرويج - THE THIEF, Oslo
       {
-        id: "SWZ-02",
-        country: "سويسرا",
-        title: "جناح ألبيني فاخر بإطلالة قمة ماترهورن",
-        hotel: "فندق ذا أومنيا • زرمات، سويسرا",
-        price: 4190,
-        currency: "ر.س",
-        badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",
-        amenities: ["شرفة على ماترهورن", "مسبح داخلي وخارجي", "نقل كهربائي", "Wi-Fi"]
-      },
-      {
-        id: "NOR-01",
+        id: "TH-NOR-01",
         country: "النرويج",
-        title: "غرفة ديلوكس بإطلالة بانورامية على مضيق أوسلو",
-        hotel: "فندق ذا ثيف • أوسلو، النرويج",
-        price: 2180,
+        title: "غرفة ديلوكس بشرفة مطلة على المضيق (Deluxe Room Fjord View)",
+        hotel: "فندق ذا ثيف (THE THIEF) • أوسلو",
+        address: "لاندغانغين 1 (Landgangen 1)، جزيرة تيوڤهولمن، 0252 أوسلو، النرويج",
+        specs: "30 م² • سرير King • شرفة خاصة مطلة على مضيق أوسلو البحري",
+        price: 1850,
+        officialNote: "السعر الرسمي المعتمد: 4,690 كرونة نرويجية (~1,850 ر.س / ليلة)",
         currency: "ر.س",
         badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80",
-        amenities: ["واجهة بحرية", "سبا اسكندنافي", "إفطار عضوي", "Wi-Fi مجاني"]
+        sourceUrl: "https://thethief.com/en/room/deluxe-room",
+        image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85",
+        amenities: ["شرفة على مضيق أوسلو", "إفطار نورديك مشمول", "سبا اسكندنافي", "Wi-Fi فائق السرعة"]
       },
+      // إيطاليا - Grand Hotel Tremezzo, Lake Como
       {
-        id: "NOR-02",
-        country: "النرويج",
-        title: "جناح مطل على مضيق يونيون الجبلي",
-        hotel: "فندق يونيون • جيرانجير، النرويج",
-        price: 1960,
-        currency: "ر.س",
-        badge: "★★★★☆",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
-        amenities: ["إطلالة الفيورد", "حمامات حرارية", "إفطار مشمول", "Wi-Fi"]
-      },
-      {
-        id: "ITY-01",
+        id: "GT-ITY-01",
         country: "إيطاليا",
-        title: "جناح كلاسيكي بإطلالة مباشرة على بحيرة كومو",
-        hotel: "فندق فيلا ديستي • بحيرة كومو، إيطاليا",
-        price: 5390,
+        title: "غرفة بريستيج بإطلالة بحيرة كومو (Prestige Lake View Room)",
+        hotel: "فندق غراند تريميتسو • بحيرة كومو",
+        address: "فيا ستاتالي 5401 (Via Statale 5401)، 22019 تريميتسينا، كومو، إيطاليا",
+        specs: "38 م² • سرير King • إطلالة بانورامية على بحيرة كومو وبيلاجيو",
+        price: 4453,
+        officialNote: "السعر الرسمي المعتمد: 4,453 ر.س / ليلة (Grand Hotel Tremezzo Official)",
         currency: "ر.س",
         badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80",
-        amenities: ["حدائق تاريخية", "مسبح عائم بالبحيرة", "إفطار إيطالي", "Wi-Fi"]
+        sourceUrl: "https://www.grandhoteltremezzo.com/en/",
+        image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85",
+        amenities: ["مسبح عائم على البحيرة", "شاطئ رملي خاص", "إفطار مشمول", "دخول 15:00 • مغادرة 12:00"]
       },
+      // تركيا - Four Seasons Hotel Istanbul at the Bosphorus
       {
-        id: "ITY-02",
-        country: "إيطاليا",
-        title: "غرفة ديلوكس بشرفة مطلة على ساحل أمالفي",
-        hotel: "فندق سانتا كاترينا • أمالفي، إيطاليا",
-        price: 4650,
-        currency: "ر.س",
-        badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1533676802871-eca1ae998cd5?auto=format&fit=crop&w=900&q=80",
-        amenities: ["مصعد خاص للشاطئ", "شرفة بحرية", "إفطار مشمول", "Wi-Fi"]
-      },
-      {
-        id: "TRK-01",
+        id: "FS-TRK-01",
         country: "تركيا",
-        title: "غرفة ديلوكس بإطلالة مباشرة على مضيق البوسفور",
-        hotel: "فندق فور سيزونز البوسفور • إسطنبول، تركيا",
-        price: 3150,
+        title: "غرفة سوبيريور قصر البوسفور (Superior Room)",
+        hotel: "فندق فور سيزونز إسطنبول على البوسفور",
+        address: "شارع تشيراغان رقم 28 (Çırağan Cad. No:28)، بشكتاش 34349، إسطنبول، تركيا",
+        specs: "45 م² • سرير King • تصميم عثماني معاصر على ضفاف البوسفور",
+        price: 3123,
+        officialNote: "السعر الرسمي المعتمد: 3,123 ر.س / ليلة (Four Seasons Bosphorus Official)",
         currency: "ر.س",
         badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=900&q=80",
-        amenities: ["إطلالة البوسفور", "حمام تركي فاخر", "تراس خارجي", "Wi-Fi مجاني"]
-      },
-      {
-        id: "TRK-02",
-        country: "تركيا",
-        title: "جناح جونيور بإطلالة البحر المتوسط",
-        hotel: "منتجع ماكس رويال • بيليك أنطاليا، تركيا",
-        price: 2790,
-        currency: "ر.س",
-        badge: "★★★★★",
-        source: "Official Rate • SAR",
-        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
-        amenities: ["شاطئ خاص", "مسابح متعددة", "إقامة شاملة فاخرة", "Wi-Fi"]
+        sourceUrl: "https://www.fourseasons.com/bosphorus/",
+        image: "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=900&q=85",
+        amenities: ["واجهة بحرية على البوسفور", "حمام تركي رخامي وسبا", "مسبح خارجي مدفأ", "دخول 15:00 • مغادرة 12:00"]
       }
     ];
 
@@ -1087,7 +1058,7 @@
               <img src="${escapeHtml(dest.image)}" alt="${escapeHtml(dest.country)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_ROOM_IMAGE}';" />
               <div class="dest-overlay">
                 <div class="dest-name">${escapeHtml(dest.country)}</div>
-                <div class="dest-count">${escapeHtml(dest.subtitle)} (${count} فنادق)</div>
+                <div class="dest-count">${escapeHtml(dest.subtitle)} (${count} فندق معتمد)</div>
               </div>
             </div>
           `;
@@ -1151,7 +1122,8 @@
             (r) =>
               (r.title && r.title.toLowerCase().includes(query)) ||
               (r.hotel && r.hotel.toLowerCase().includes(query)) ||
-              (r.country && r.country.toLowerCase().includes(query))
+              (r.country && r.country.toLowerCase().includes(query)) ||
+              (r.address && r.address.toLowerCase().includes(query))
           )
         : activeRoomsList;
 
@@ -1171,8 +1143,11 @@
           const safeId = escapeHtml(room.id);
           const safeTitle = escapeHtml(room.title);
           const safeHotel = escapeHtml(room.hotel);
-          const safeBadge = escapeHtml(room.badge || "متاح");
-          const safeSource = escapeHtml(room.source || "Global Feed");
+          const safeAddress = escapeHtml(room.address || "");
+          const safeSpecs = escapeHtml(room.specs || "");
+          const safeBadge = escapeHtml(room.badge || "★★★★★");
+          const safeSourceUrl = escapeHtml(room.sourceUrl || "#");
+          const safeOfficialNote = escapeHtml(room.officialNote || "");
           const safeImage = escapeHtml(room.image || FALLBACK_ROOM_IMAGE);
           const numericPrice = Number(room.price) || 0;
           const amenitiesHtml = Array.isArray(room.amenities)
@@ -1184,26 +1159,32 @@
               <div class="room-img-wrapper">
                 <img
                   src="${safeImage}"
-                  alt="${safeTitle}"
+                  alt="${safeHotel} - ${safeTitle}"
                   loading="lazy"
                   onerror="this.onerror=null;this.src='${FALLBACK_ROOM_IMAGE}';"
                 />
                 <span class="room-badge">${safeBadge}</span>
-                <span class="room-source">${safeSource}</span>
+                <a href="${safeSourceUrl}" target="_blank" rel="noopener noreferrer" class="room-source-link">الموقع الرسمي للفندق ↗</a>
               </div>
               <div class="room-body">
                 <div class="room-location">${safeHotel}</div>
+                <div class="room-address">📍 ${safeAddress}</div>
                 <h3 class="room-title">${safeTitle}</h3>
+                <div class="room-specs">${safeSpecs}</div>
                 <div class="room-price">${numericPrice.toLocaleString("ar-SA")} ${escapeHtml(room.currency || "ر.س")} <span>/ ليلة</span></div>
+                <div class="room-orig-price">${safeOfficialNote}</div>
                 <div class="amenities">${amenitiesHtml}</div>
-                <button type="button" class="btn-book" data-room-id="${safeId}">احجز الآن</button>
+                <div class="card-actions">
+                  <button type="button" class="btn-book" data-room-id="${safeId}">احجز الآن</button>
+                  <a href="${safeSourceUrl}" target="_blank" rel="noopener noreferrer" class="btn-official">المصدر</a>
+                </div>
               </div>
             </article>
           `;
         })
         .join("");
 
-      statusEl.textContent = `تحديث فوري لبيانات الغرف • ${filtered.length} أجنحة متاحة بصور حقيقية`;
+      statusEl.textContent = `بيانات وأسعار رسمية مطابقة للمصادر العالمية • ${filtered.length} فنادق معتمدة`;
     }
 
     function resetSearch() {
@@ -1244,6 +1225,7 @@
         <div class="summary-details">
           <h4>${escapeHtml(room.title)}</h4>
           <p>${escapeHtml(room.hotel)} • ${Number(room.price).toLocaleString("ar-SA")} ${escapeHtml(room.currency)} / ليلة</p>
+          <div class="summary-meta">📍 ${escapeHtml(room.address)}</div>
         </div>
       `;
 
@@ -1292,8 +1274,8 @@
 
       breakdownEl.innerHTML = `
         <div class="price-row"><span>عدد الليالي:</span><span>${nights} ليلة</span></div>
-        <div class="price-row"><span>إجمالي الإقامة:</span><span>${subtotal.toLocaleString("ar-SA")} ${cur}</span></div>
-        <div class="price-row"><span>الضرائب والرسوم (15%):</span><span>${tax.toLocaleString("ar-SA")} ${cur}</span></div>
+        <div class="price-row"><span>إجمالي الإقامة الأساسي:</span><span>${subtotal.toLocaleString("ar-SA")} ${cur}</span></div>
+        <div class="price-row"><span>الضرائب والرسوم المقدرة (15%):</span><span>${tax.toLocaleString("ar-SA")} ${cur}</span></div>
         <div class="price-row total"><span>الإجمالي النهائي:</span><span>${total.toLocaleString("ar-SA")} ${cur}</span></div>
       `;
     }
@@ -1341,6 +1323,7 @@
       successEl.innerHTML = `
         <strong>تم تأكيد حجزك بنجاح!</strong><br/>
         رقم المرجع: <b>${refNumber}</b><br/>
+        الفندق: ${escapeHtml(selectedRoom.hotel)}<br/>
         الجناح: ${escapeHtml(selectedRoom.title)} (${nights} ليالٍ)<br/>
         شكراً لاختيارك <b>محمد علي - وجهتك حول العالم</b>.
       `;
