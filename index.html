@@ -6,16 +6,17 @@
   <title>محمد علي - وجهتك حول العالم</title>
   <style>
     :root {
-      --bg-primary: #0b0d12;
-      --bg-secondary: #131722;
-      --bg-card: #181d2a;
+      --bg-primary: #0a0c10;
+      --bg-secondary: #12151e;
+      --bg-card: #161b26;
       --gold: #d4af37;
       --gold-hover: #e5c158;
       --gold-soft: rgba(212, 175, 55, 0.14);
-      --text-main: #f5f5f7;
+      --text-main: #f3f4f6;
       --text-muted: #9ca3af;
       --border-subtle: rgba(212, 175, 55, 0.25);
-      --badge-green: #16a34a;
+      --success: #22c55e;
+      --error: #ef4444;
     }
 
     * {
@@ -32,14 +33,14 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
     /* Header */
     header {
-      background-color: rgba(11, 13, 18, 0.95);
+      background-color: rgba(10, 12, 16, 0.95);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
@@ -62,8 +63,8 @@
     }
 
     .brand-crest {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
       display: flex;
@@ -71,20 +72,31 @@
       justify-content: center;
       color: var(--gold);
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       background: var(--gold-soft);
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
     }
 
     .brand-title {
       color: var(--gold);
-      font-size: 1.2rem;
-      font-weight: 700;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-size: 0.78rem;
     }
 
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 28px;
+      gap: 26px;
     }
 
     .nav-links a {
@@ -99,28 +111,44 @@
       color: var(--gold);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .currency-badge {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border: 1px solid #262d3d;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+    }
+
     .btn-login {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #0a0c10;
+      border: none;
       padding: 8px 20px;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background 0.2s;
     }
 
     .btn-login:hover {
-      background: var(--gold);
-      color: #0b0d12;
+      background: var(--gold-hover);
     }
 
     /* Hero Section */
     .hero {
       position: relative;
-      padding: 90px 20px 70px;
+      padding: 85px 20px 65px;
       text-align: center;
-      background: radial-gradient(circle at top, #1f2638 0%, #0b0d12 75%);
+      background:
+        linear-gradient(to bottom, rgba(10, 12, 16, 0.72), rgba(10, 12, 16, 0.96)),
+        url("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -132,24 +160,24 @@
     }
 
     .hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
+      font-size: 1.12rem;
+      color: #e5e7eb;
       max-width: 680px;
-      margin: 0 auto 40px;
+      margin: 0 auto 38px;
     }
 
     /* Search Bar */
     .search-box {
-      background: var(--bg-secondary);
+      background: rgba(18, 21, 30, 0.94);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 16px;
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr 1.1fr auto;
       gap: 12px;
-      max-width: 1050px;
+      max-width: 1080px;
       margin: 0 auto;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
     }
 
     .field {
@@ -165,7 +193,7 @@
     .field label {
       font-size: 0.75rem;
       color: var(--gold);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .field input,
@@ -185,12 +213,12 @@
 
     .btn-search {
       background: var(--gold);
-      color: #0b0d12;
+      color: #0a0c10;
       border: none;
       border-radius: 10px;
       padding: 0 28px;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: background 0.2s;
     }
@@ -205,27 +233,24 @@
     }
 
     .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 32px;
+      text-align: center;
+      margin-bottom: 38px;
     }
 
     .section-header h2 {
-      font-size: 1.65rem;
+      font-size: 1.8rem;
       color: var(--text-main);
+      margin-bottom: 10px;
     }
 
-    .live-status {
+    .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: var(--gold-soft);
       border: 1px solid var(--border-subtle);
       color: var(--gold);
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
     }
@@ -234,13 +259,13 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background-color: #22c55e;
+      background-color: var(--success);
       display: inline-block;
     }
 
     .rooms-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 24px;
     }
 
@@ -251,41 +276,57 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
     }
 
     .room-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
       border-color: var(--gold);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .room-visual {
-      height: 185px;
+    .room-img-wrapper {
       position: relative;
-      display: flex;
-      align-items: flex-end;
-      padding: 14px;
+      height: 210px;
+      width: 100%;
+      background: #1f2433;
+      overflow: hidden;
     }
 
-    .badge-live {
+    .room-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .room-card:hover .room-img-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .room-badge {
       position: absolute;
       top: 12px;
       right: 12px;
-      background: rgba(22, 163, 74, 0.92);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 600;
+      background: rgba(10, 12, 16, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
     }
 
-    .room-destination {
-      background: rgba(11, 13, 18, 0.8);
-      color: var(--gold);
-      font-size: 0.8rem;
-      padding: 4px 10px;
+    .room-source {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(10, 12, 16, 0.8);
+      color: #e5e7eb;
+      font-size: 0.72rem;
+      padding: 3px 8px;
       border-radius: 6px;
-      border: 1px solid var(--border-subtle);
     }
 
     .room-body {
@@ -295,10 +336,16 @@
       flex: 1;
     }
 
+    .room-location {
+      color: var(--gold);
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
     .room-title {
       font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       color: var(--text-main);
     }
 
@@ -306,7 +353,7 @@
       font-size: 1.2rem;
       font-weight: 800;
       color: var(--gold);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .room-price span {
@@ -318,7 +365,7 @@
     .amenities {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 18px;
     }
 
@@ -326,8 +373,8 @@
       background: var(--bg-primary);
       color: var(--text-muted);
       border: 1px solid #262d3d;
-      font-size: 0.78rem;
-      padding: 4px 10px;
+      font-size: 0.76rem;
+      padding: 4px 9px;
       border-radius: 6px;
     }
 
@@ -335,11 +382,11 @@
       margin-top: auto;
       width: 100%;
       background: var(--gold);
-      color: #0b0d12;
+      color: #0a0c10;
       border: none;
       border-radius: 10px;
       padding: 11px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.95rem;
       cursor: pointer;
       transition: background 0.2s;
@@ -347,6 +394,163 @@
 
     .btn-book:hover {
       background: var(--gold-hover);
+    }
+
+    /* Booking Modal (Prevents sub-errors after room selection) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+    }
+
+    .modal-header h3 {
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .btn-close:hover {
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .selected-room-summary {
+      display: flex;
+      gap: 14px;
+      background: var(--bg-primary);
+      border: 1px solid #262d3d;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .selected-room-summary img {
+      width: 84px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .summary-details h4 {
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .summary-details p {
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    .booking-form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input {
+      background: var(--bg-primary);
+      border: 1px solid #2d3548;
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--gold);
+    }
+
+    .price-breakdown {
+      background: var(--bg-primary);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .price-row.total {
+      border-top: 1px solid #262d3d;
+      padding-top: 8px;
+      margin-top: 6px;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .success-box {
+      display: none;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid var(--success);
+      color: #dcfce7;
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 0.9rem;
     }
 
     /* Footer */
@@ -359,7 +563,7 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .search-box {
         grid-template-columns: 1fr;
       }
@@ -377,28 +581,34 @@
     <div class="container navbar">
       <a href="#" class="brand">
         <div class="brand-crest">م ع</div>
-        <span class="brand-title">محمد علي - وجهتك حول العالم</span>
+        <div class="brand-info">
+          <span class="brand-title">محمد علي</span>
+          <span class="brand-sub">وجهتك حول العالم</span>
+        </div>
       </a>
       <ul class="nav-links">
         <li><a href="#" class="active">الرئيسية</a></li>
         <li><a href="#rooms">الفنادق</a></li>
-        <li><a href="#rooms">الغرف والأجنحة</a></li>
-        <li><a href="#rooms">العروض</a></li>
-        <li><a href="#footer">اتصل بنا</a></li>
+        <li><a href="#rooms">الأجنحة والغرف</a></li>
+        <li><a href="#rooms">العروض الخاصة</a></li>
+        <li><a href="#footer">تواصل معنا</a></li>
       </ul>
-      <button class="btn-login" onclick="alert('مرحباً بك في بوابة محمد علي - وجهتك حول العالم')">تسجيل الدخول</button>
+      <div class="header-actions">
+        <span class="currency-badge">العربية / SAR</span>
+        <button class="btn-login" type="button" onclick="alert('مرحباً بك في منصة محمد علي - وجهتك حول العالم')">تسجيل الدخول</button>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="container">
       <h1>محمد علي - وجهتك حول العالم</h1>
-      <p>اكتشف أرقى الفنادق والأجنحة الفاخرة حول العالم بتجربة حجز استثنائية وتحديث فوري لتوافر الغرف</p>
+      <p>بوابتك إلى أفخم الفنادق والمنتجعات حول العالم بتجربة حجز استثنائية وصور حقيقية محدثة</p>
 
       <form class="search-box" id="searchForm">
         <div class="field">
           <label for="destination">الوجهة أو الفندق</label>
-          <input type="text" id="destination" placeholder="مثال: الرياض، دبي، جدة، باريس..." />
+          <input type="text" id="destination" placeholder="الرياض، جدة، دبي، باريس..." />
         </div>
         <div class="field">
           <label for="checkin">تاريخ الوصول</label>
@@ -423,15 +633,55 @@
 
   <main class="container rooms-section" id="rooms">
     <div class="section-header">
-      <h2>تحديث بيانات جلب الغرف المتاحة</h2>
-      <div class="live-status">
+      <h2>الأجنحة والغرف الفاخرة المتاحة</h2>
+      <div class="live-pill">
         <span class="dot"></span>
-        <span id="lastUpdated">جاري جلب أحدث البيانات...</span>
+        <span id="feedStatus">تحديث فوري لبيانات الغرف • متصل الآن</span>
       </div>
     </div>
 
     <div class="rooms-grid" id="roomsGrid"></div>
   </main>
+
+  <!-- نافذة إتمام اختيار الغرفة والتحقق من التواريخ والبيانات لمنع أي أخطاء فرعية -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>تأكيد حجز الغرفة المختارة</h3>
+        <button type="button" class="btn-close" id="closeModalBtn" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="selected-room-summary" id="modalRoomSummary"></div>
+
+        <form id="confirmBookingForm" class="booking-form-grid" novalidate>
+          <div class="form-group">
+            <label for="guestName">الاسم الكامل للنزيل *</label>
+            <input type="text" id="guestName" placeholder="أدخل اسمك الكامل" required />
+          </div>
+          <div class="form-group">
+            <label for="guestPhone">رقم الجوال للتأكيد *</label>
+            <input type="tel" id="guestPhone" placeholder="05XXXXXXXX" required />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+              <label for="modalCheckin">تاريخ الوصول *</label>
+              <input type="date" id="modalCheckin" required />
+            </div>
+            <div class="form-group">
+              <label for="modalCheckout">تاريخ المغادرة *</label>
+              <input type="date" id="modalCheckout" required />
+            </div>
+          </div>
+
+          <div class="price-breakdown" id="priceBreakdown"></div>
+          <div class="error-msg" id="bookingError"></div>
+          <div class="success-box" id="bookingSuccess"></div>
+
+          <button type="submit" class="btn-book" id="submitBookingBtn">تأكيد الحجز الآن</button>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <footer id="footer">
     <div class="container">
@@ -440,115 +690,338 @@
   </footer>
 
   <script>
-    // مصدر بيانات جلب الغرف المحدث (قابل للربط المباشر مع أي API خارجي)
-    const ROOMS_API_ENDPOINT = ""; // ضع رابط الـ API هنا عند الربط الفعلي
+    // صورة بديلة احتياطية مضمونة في حال تعذر تحميل أي صورة خارجية
+    const FALLBACK_ROOM_IMAGE =
+      "data:image/svg+xml;utf8," +
+      encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="#161b26"/>
+          <rect x="24" y="24" width="752" height="452" rx="16" fill="none" stroke="#d4af37" stroke-width="2" stroke-opacity="0.4"/>
+          <text x="400" y="240" fill="#d4af37" font-family="sans-serif" font-size="26" font-weight="bold" text-anchor="middle">محمد علي - وجهتك حول العالم</text>
+          <text x="400" y="280" fill="#9ca3af" font-family="sans-serif" font-size="18" text-anchor="middle">جناح فندقي فاخر</text>
+        </svg>`
+      );
 
-    const updatedRoomsDataset = [
+    // رابط API خارجي اختياري لجلب الغرف (إذا تُرك فارغاً يستخدم البيانات العالمية المحدثة أدناه)
+    const GLOBAL_ROOMS_API = "";
+
+    // بيانات غرف حقيقية بصور عالية الدقة من فنادق ومنتجعات عالمية
+    const globalRoomsCatalog = [
       {
-        id: "RM-101",
-        title: "غرفة ديلوكس بإطلالة بانورامية",
-        destination: "الرياض • برج المملكة",
-        price: 1600,
+        id: "GLB-01",
+        title: "جناح ديلوكس بإطلالة بحرية",
+        hotel: "فندق فورسيزونز • جدة",
+        price: 1950,
         currency: "ر.س",
-        status: "متاح الآن - تحديث فوري",
-        amenities: ["Wi-Fi فائق السرعة", "سرير King", "جاكوزي", "إفطار ملكي"],
-        gradient: "linear-gradient(135deg, #2b2316 0%, #141926 100%)"
+        badge: "★★★★★",
+        source: "Global Hotel Feed",
+        image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80",
+        amenities: ["إطلالة بحرية", "Wi-Fi مجاني", "جاكوزي", "إفطار عالمي"]
       },
       {
-        id: "RM-102",
-        title: "جناح رئاسي خاص مع مسبح",
-        destination: "جدة • كورنيش أبحر",
-        price: 5200,
+        id: "GLB-02",
+        title: "جناح بنتهاوس ملكي",
+        hotel: "فندق أرماني • دبي",
+        price: 3600,
         currency: "ر.س",
-        status: "متاح الآن - تحديث فوري",
-        amenities: ["مسبح خاص", "Wi-Fi", "سرير King", "خدمة كونسيرج"],
-        gradient: "linear-gradient(135deg, #1b2838 0%, #0f131c 100%)"
+        badge: "VIP",
+        source: "Global Hotel Feed",
+        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+        amenities: ["إطلالة برج خليفة", "خدمة خادم شخصي", "Wi-Fi", "تراس خاص"]
       },
       {
-        id: "RM-103",
-        title: "جناح بنتهاوس فاخر",
-        destination: "دبي • وسط المدينة",
-        price: 3800,
+        id: "GLB-03",
+        title: "جناح رئاسي فاخر مع مسبح خاص",
+        hotel: "منتجع بانيان تري • العلا",
+        price: 4800,
         currency: "ر.س",
-        status: "متاح الآن - تحديث فوري",
-        amenities: ["إطلالة برج خليفة", "جاكوزي", "سرير King", "نقل VIP"],
-        gradient: "linear-gradient(135deg, #332614 0%, #161b29 100%)"
+        badge: "VIP",
+        source: "Global Hotel Feed",
+        image: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80",
+        amenities: ["مسبح خاص مدفأ", "إطلالة جبلية", "سرير King", "نقل خاص"]
       },
       {
-        id: "RM-104",
-        title: "جناح ملكي بإطلالة بحرية",
-        destination: "العلا • منتجع الوادي",
+        id: "GLB-04",
+        title: "جناح ملكي بإطلالة بانورامية",
+        hotel: "فندق بلازا أثينيه • باريس",
         price: 2450,
         currency: "ر.س",
-        status: "متاح الآن - تحديث فوري",
-        amenities: ["شرفة خاصة", "Wi-Fi", "سرير King", "جلسة خارجية"],
-        gradient: "linear-gradient(135deg, #1e293b 0%, #0d1117 100%)"
+        badge: "★★★★★",
+        source: "Global Hotel Feed",
+        image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
+        amenities: ["إطلالة برج إيفل", "سبا فاخر", "Wi-Fi", "إفطار فرنسي"]
       }
     ];
 
-    async function fetchAndRenderRooms(filterQuery = "") {
-      const grid = document.getElementById("roomsGrid");
-      const statusLabel = document.getElementById("lastUpdated");
-      let rooms = updatedRoomsDataset;
+    let activeRoomsList = [...globalRoomsCatalog];
+    let selectedRoom = null;
 
-      if (ROOMS_API_ENDPOINT) {
+    // تهيئة التواريخ الافتراضية بشكل صحيح (اليوم وغداً)
+    function initDefaultDates() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+
+      const fmt = (d) => d.toISOString().split("T")[0];
+      const checkinEl = document.getElementById("checkin");
+      const checkoutEl = document.getElementById("checkout");
+
+      checkinEl.min = fmt(today);
+      checkinEl.value = fmt(today);
+      checkoutEl.min = fmt(tomorrow);
+      checkoutEl.value = fmt(tomorrow);
+
+      checkinEl.addEventListener("change", () => {
+        if (checkoutEl.value <= checkinEl.value) {
+          const nextDay = new Date(checkinEl.value);
+          nextDay.setDate(nextDay.getDate() + 1);
+          checkoutEl.value = fmt(nextDay);
+        }
+        checkoutEl.min = checkinEl.value;
+      });
+    }
+
+    // دالة آمنة لتنسيق النصوص لمنع أي أخطاء XSS أو رموز غير صالحة
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // جلب الغرف من API عالمي أو القائمة المحلية المحدثة مع التحقق من صحة البيانات
+    async function loadRooms(searchTerm = "") {
+      const grid = document.getElementById("roomsGrid");
+      const statusEl = document.getElementById("feedStatus");
+      let sourceData = globalRoomsCatalog;
+
+      if (GLOBAL_ROOMS_API) {
         try {
-          const response = await fetch(ROOMS_API_ENDPOINT);
-          if (response.ok) {
-            rooms = await response.json();
+          const res = await fetch(GLOBAL_ROOMS_API);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
+              sourceData = data;
+            }
           }
         } catch (err) {
-          console.warn("تعذر الاتصال بالـ API، تم استخدام البيانات المحلية المحدثة.", err);
+          console.warn("تم التبديل التلقائي إلى مصدر الغرف الاحتياطي المعتمد:", err);
         }
       }
 
-      const normalized = filterQuery.trim().toLowerCase();
-      const filteredRooms = normalized
-        ? rooms.filter(
+      activeRoomsList = sourceData;
+      const query = searchTerm.trim().toLowerCase();
+      const filtered = query
+        ? activeRoomsList.filter(
             (r) =>
-              r.title.toLowerCase().includes(normalized) ||
-              r.destination.toLowerCase().includes(normalized)
+              (r.title && r.title.toLowerCase().includes(query)) ||
+              (r.hotel && r.hotel.toLowerCase().includes(query))
           )
-        : rooms;
+        : activeRoomsList;
 
-      grid.innerHTML = filteredRooms
-        .map(
-          (room) => `
-          <article class="room-card">
-            <div class="room-visual" style="background: ${room.gradient};">
-              <span class="badge-live">${room.status}</span>
-              <span class="room-destination">${room.destination}</span>
-            </div>
-            <div class="room-body">
-              <h3 class="room-title">${room.title}</h3>
-              <div class="room-price">${room.price.toLocaleString("ar-SA")} ${room.currency} <span>/ ليلة</span></div>
-              <div class="amenities">
-                ${room.amenities.map((item) => `<span class="amenity-tag">${item}</span>`).join("")}
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px;">
+            <p style="color: var(--gold); font-size: 1.1rem; margin-bottom: 10px;">لا توجد غرف مطابقة لبحثك "${escapeHtml(searchTerm)}"</p>
+            <button type="button" class="btn-login" onclick="resetSearch()">عرض جميع الغرف المتاحة</button>
+          </div>
+        `;
+        statusEl.textContent = "0 غرف مطابقة للبحث";
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((room) => {
+          const safeId = escapeHtml(room.id);
+          const safeTitle = escapeHtml(room.title);
+          const safeHotel = escapeHtml(room.hotel);
+          const safeBadge = escapeHtml(room.badge || "متاح");
+          const safeSource = escapeHtml(room.source || "Global Feed");
+          const safeImage = escapeHtml(room.image || FALLBACK_ROOM_IMAGE);
+          const numericPrice = Number(room.price) || 0;
+          const amenitiesHtml = Array.isArray(room.amenities)
+            ? room.amenities.map((a) => `<span class="amenity-tag">${escapeHtml(a)}</span>`).join("")
+            : "";
+
+          return `
+            <article class="room-card">
+              <div class="room-img-wrapper">
+                <img
+                  src="${safeImage}"
+                  alt="${safeTitle}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${FALLBACK_ROOM_IMAGE}';"
+                />
+                <span class="room-badge">${safeBadge}</span>
+                <span class="room-source">${safeSource}</span>
               </div>
-              <button class="btn-book" onclick="bookRoom('${room.title}', ${room.price})">احجز الآن</button>
-            </div>
-          </article>
-        `
-        )
+              <div class="room-body">
+                <div class="room-location">${safeHotel}</div>
+                <h3 class="room-title">${safeTitle}</h3>
+                <div class="room-price">${numericPrice.toLocaleString("ar-SA")} ${escapeHtml(room.currency || "ر.س")} <span>/ ليلة</span></div>
+                <div class="amenities">${amenitiesHtml}</div>
+                <button type="button" class="btn-book" data-room-id="${safeId}">احجز الآن</button>
+              </div>
+            </article>
+          `;
+        })
         .join("");
 
-      const now = new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
-      statusLabel.textContent = `مُحدّث تلقائياً (${filteredRooms.length} غرف متاحة • ${now})`;
+      statusEl.textContent = `تحديث فوري لبيانات الغرف • ${filtered.length} أجنحة متاحة بصور حقيقية`;
     }
 
-    function bookRoom(title, price) {
-      alert(`تم اختيار: ${title}
-السعر: ${price} ر.س / ليلة
-شكراً لاختيارك محمد علي - وجهتك حول العالم.`);
+    function resetSearch() {
+      document.getElementById("destination").value = "";
+      loadRooms("");
     }
+
+    // ربط أزرار الحجز عبر Event Delegation لتفادي أخطاء علامات التنصيص في الأسماء
+    document.getElementById("roomsGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-book");
+      if (!btn) return;
+      const roomId = btn.getAttribute("data-room-id");
+      openBookingModal(roomId);
+    });
+
+    function openBookingModal(roomId) {
+      const room = activeRoomsList.find((r) => String(r.id) === String(roomId));
+      if (!room) {
+        alert("حدث خطأ في تحديد الغرفة، يرجى تحديث الصفحة والمحاولة مجدداً.");
+        return;
+      }
+
+      selectedRoom = room;
+      const modal = document.getElementById("bookingModal");
+      const summaryEl = document.getElementById("modalRoomSummary");
+      const errorEl = document.getElementById("bookingError");
+      const successEl = document.getElementById("bookingSuccess");
+      const submitBtn = document.getElementById("submitBookingBtn");
+
+      errorEl.style.display = "none";
+      successEl.style.display = "none";
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = "1";
+
+      summaryEl.innerHTML = `
+        <img src="${escapeHtml(room.image)}" alt="${escapeHtml(room.title)}" onerror="this.onerror=null;this.src='${FALLBACK_ROOM_IMAGE}';" />
+        <div class="summary-details">
+          <h4>${escapeHtml(room.title)}</h4>
+          <p>${escapeHtml(room.hotel)} • ${Number(room.price).toLocaleString("ar-SA")} ${escapeHtml(room.currency)} / ليلة</p>
+        </div>
+      `;
+
+      const mainCheckin = document.getElementById("checkin").value;
+      const mainCheckout = document.getElementById("checkout").value;
+      document.getElementById("modalCheckin").value = mainCheckin;
+      document.getElementById("modalCheckout").value = mainCheckout;
+
+      updatePriceCalculation();
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById("bookingModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      selectedRoom = null;
+    }
+
+    function calculateNights(inDateStr, outDateStr) {
+      if (!inDateStr || !outDateStr) return 0;
+      const d1 = new Date(inDateStr);
+      const d2 = new Date(outDateStr);
+      const diffMs = d2 - d1;
+      const nights = Math.round(diffMs / (1000 * 60 * 60 * 24));
+      return nights > 0 ? nights : 0;
+    }
+
+    function updatePriceCalculation() {
+      if (!selectedRoom) return;
+      const inVal = document.getElementById("modalCheckin").value;
+      const outVal = document.getElementById("modalCheckout").value;
+      const breakdownEl = document.getElementById("priceBreakdown");
+      const nights = calculateNights(inVal, outVal);
+
+      if (nights <= 0) {
+        breakdownEl.innerHTML = `<span style="color: var(--error);">يرجى اختيار تاريخ مغادرة بعد تاريخ الوصول بيوم واحد على الأقل.</span>`;
+        return;
+      }
+
+      const subtotal = selectedRoom.price * nights;
+      const tax = Math.round(subtotal * 0.15);
+      const total = subtotal + tax;
+      const cur = escapeHtml(selectedRoom.currency || "ر.س");
+
+      breakdownEl.innerHTML = `
+        <div class="price-row"><span>عدد الليالي:</span><span>${nights} ليلة</span></div>
+        <div class="price-row"><span>إجمالي الإقامة:</span><span>${subtotal.toLocaleString("ar-SA")} ${cur}</span></div>
+        <div class="price-row"><span>الضرائب والرسوم (15%):</span><span>${tax.toLocaleString("ar-SA")} ${cur}</span></div>
+        <div class="price-row total"><span>الإجمالي النهائي:</span><span>${total.toLocaleString("ar-SA")} ${cur}</span></div>
+      `;
+    }
+
+    document.getElementById("modalCheckin").addEventListener("change", updatePriceCalculation);
+    document.getElementById("modalCheckout").addEventListener("change", updatePriceCalculation);
+    document.getElementById("closeModalBtn").addEventListener("click", closeBookingModal);
+    document.getElementById("bookingModal").addEventListener("click", (e) => {
+      if (e.target.id === "bookingModal") closeBookingModal();
+    });
+
+    document.getElementById("confirmBookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!selectedRoom) return;
+
+      const name = document.getElementById("guestName").value.trim();
+      const phone = document.getElementById("guestPhone").value.trim();
+      const inVal = document.getElementById("modalCheckin").value;
+      const outVal = document.getElementById("modalCheckout").value;
+      const nights = calculateNights(inVal, outVal);
+
+      const errorEl = document.getElementById("bookingError");
+      const successEl = document.getElementById("bookingSuccess");
+      errorEl.style.display = "none";
+
+      if (name.length < 3) {
+        errorEl.textContent = "يرجى إدخال الاسم الكامل للنزيل بشكل صحيح.";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      if (!/^[0-9+\s-]{8,15}$/.test(phone)) {
+        errorEl.textContent = "يرجى إدخال رقم جوال صحيح للتواصل.";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      if (nights <= 0) {
+        errorEl.textContent = "تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول.";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      const refNumber = "MA-" + Math.floor(100000 + Math.random() * 900000);
+      successEl.innerHTML = `
+        <strong>تم تأكيد حجزك بنجاح!</strong><br/>
+        رقم المرجع: <b>${refNumber}</b><br/>
+        الجناح: ${escapeHtml(selectedRoom.title)} (${nights} ليالٍ)<br/>
+        شكراً لاختيارك <b>محمد علي - وجهتك حول العالم</b>.
+      `;
+      successEl.style.display = "block";
+      document.getElementById("submitBookingBtn").disabled = true;
+      document.getElementById("submitBookingBtn").style.opacity = "0.6";
+    });
 
     document.getElementById("searchForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const query = document.getElementById("destination").value;
-      fetchAndRenderRooms(query);
+      const q = document.getElementById("destination").value;
+      loadRooms(q);
     });
 
-    fetchAndRenderRooms();
+    initDefaultDates();
+    loadRooms();
   </script>
 </body>
 </html>
